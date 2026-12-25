@@ -38,7 +38,8 @@ export default function CardScreenChrome({
         </button>
       </header>
 
-      <div className="flex-1 overflow-y-auto pb-24">{children}</div>
+      {/* Keyed so each card opens at its top instead of the last card's scroll position. */}
+      <div key={cardIndex} className="flex-1 min-h-0 overflow-y-auto pb-24">{children}</div>
 
       <div className="absolute bottom-0 inset-x-0 bg-white border-t border-[#E9E4DB] px-6 py-4 flex items-center justify-between z-20 shadow-[0_-10px_30px_rgba(0,0,0,0.03)]">
         <div className="flex-1 relative h-10 flex items-center">

@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { App as NativeApp } from '@capacitor/app'
+import { Capacitor } from '@capacitor/core'
 import { Compass, Map, Layers } from 'lucide-react'
 import LandingScreen from './screens/LandingScreen'
 import ChartingScreen from './screens/ChartingScreen'
@@ -23,19 +25,26 @@ export default function App() {
   const [journeyReady, setJourneyReady] = useState(false)
   const [constellation, setConstellation] = useState(() => loadConstellation())
 
+  // Bumped on every launch and on leaving the charting screen, so a journey
+  // that arrives after the user has moved on is dropped.
+  const launchId = useRef(0)
+
   function updateCalibration(level: UiCalibration) {
     setCalibration(level)
     saveCalibration(level)
   }
 
   async function launchExpedition(query: string) {
+    const id = ++launchId.current
     setJourneyReady(false)
     setScreen({ kind: 'charting', query })
     try {
       const result = await getJourney(query, calibration)
+      if (id !== launchId.current) return
       setJourney(result)
       setJourneyReady(true)
     } catch (err) {
+      if (id !== launchId.current) return
       // No dedicated error screen exists yet (frontend-owned; out of scope
       // here) — surface the failure and return to the hub rather than
       // leaving the charting screen spinning forever on a real API error.
@@ -62,9 +71,34 @@ export default function App() {
     setScreen({ kind: 'hub' })
   }
 
+  // Android's back button. Without this it closes the app from any screen,
+  // which loses an expedition in progress.
+  function handleBack() {
+    if (screen.kind === 'hub') {
+      if (hubTab === 'explore') NativeApp.minimizeApp()
+      else setHubTab('explore')
+      return
+    }
+    const midExpedition = screen.kind === 'journey' || screen.kind === 'explain'
+    if (midExpedition && !window.confirm('Leave this expedition? Your progress in it will be lost.')) return
+    launchId.current++
+    returnToHub('explore')
+  }
+  const handleBackRef = useRef(handleBack)
+  useEffect(() => {
+    handleBackRef.current = handleBack
+  })
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return
+    const listener = NativeApp.addListener('backButton', () => handleBackRef.current())
+    return () => {
+      listener.then((l) => l.remove())
+    }
+  }, [])
+
   return (
     <div className="min-h-screen w-full flex justify-center bg-[#1A1A1A]">
-      <div className="w-full max-w-md min-h-screen bg-[#F9F6F0] flex flex-col shadow-2xl relative overflow-hidden">
+      <div className="w-full max-w-md h-dvh bg-[#F9F6F0] flex flex-col shadow-2xl relative overflow-hidden">
         {screen.kind === 'hub' && (
           <>
             <div className="flex-1 flex flex-col overflow-hidden">

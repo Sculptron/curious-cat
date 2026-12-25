@@ -4,6 +4,7 @@
 // wraps the AI Engineer's payload/ explain-it-back pipeline unchanged.
 import type { ExplainItBackFeedback } from '../types/journey'
 import type { UiCalibration } from './calibration'
+import { postJson } from './api'
 
 export async function getExplainItBackFeedback(
   userQuery: string,
@@ -11,15 +12,11 @@ export async function getExplainItBackFeedback(
   shareableSynthesis: string,
   userExplanation: string,
 ): Promise<ExplainItBackFeedback> {
-  const res = await fetch('/api/explain-it-back', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      user_query: userQuery,
-      ui_calibration: calibration,
-      shareable_synthesis: shareableSynthesis,
-      user_explanation: userExplanation,
-    }),
+  const res = await postJson('/api/explain-it-back', {
+    user_query: userQuery,
+    ui_calibration: calibration,
+    shareable_synthesis: shareableSynthesis,
+    user_explanation: userExplanation,
   })
   if (!res.ok) {
     const body = await res.json().catch(() => ({}))
