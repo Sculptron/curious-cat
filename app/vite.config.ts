@@ -13,11 +13,15 @@ import { VitePWA } from 'vite-plugin-pwa'
 // restricted to files under root.
 const repoRoot = path.resolve(__dirname, '..')
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  // The Android build ships its files inside the APK, so it gets its own
+  // output folder and no service worker.
+  build: { outDir: mode === 'android' ? 'dist-android' : 'dist' },
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
+      disable: mode === 'android',
       registerType: 'autoUpdate',
       manifest: {
         name: 'Curious Cat',
@@ -34,4 +38,4 @@ export default defineConfig({
       allow: [repoRoot],
     },
   },
-})
+}))

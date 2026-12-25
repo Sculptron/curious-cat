@@ -1,9 +1,11 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "@fontsource-variable/lora/wght.css";
+@import "@fontsource-variable/lora/wght-italic.css";
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
 
 @theme {
-  --font-serif-display: 'Lora', Georgia, serif;
-  --font-sans-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-serif-display: 'Lora Variable', Georgia, serif;
+  --font-sans-body: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
 
   --color-paper: #F9F6F0;
   --color-paper-warm: #FCFAF7;

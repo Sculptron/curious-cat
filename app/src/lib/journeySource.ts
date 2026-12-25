@@ -5,16 +5,13 @@
 // pipeline (fillPrompt -> Claude -> validate.mjs -> retry) unchanged.
 import type { Journey } from '../types/journey'
 import type { UiCalibration } from './calibration'
+import { postJson } from './api'
 
 export async function getJourney(query: string, calibration: UiCalibration, calibrationContext?: string): Promise<Journey> {
-  const res = await fetch('/api/generate-journey', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      user_query: query,
-      ui_calibration: calibration,
-      calibration_context: calibrationContext,
-    }),
+  const res = await postJson('/api/generate-journey', {
+    user_query: query,
+    ui_calibration: calibration,
+    calibration_context: calibrationContext,
   })
   if (!res.ok) {
     const body = await res.json().catch(() => ({}))
