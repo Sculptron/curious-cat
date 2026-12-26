@@ -125,8 +125,8 @@
   {
    "id": "pawprint",
    "shows": "a brown animal paw print",
-   "fits": "mammals with paws such as cats, dogs, bears, wolves; tracking animals; pets",
-   "never": "birds, fish, insects, reptiles, whales, hoofed animals, humans, plants, a journey about one named animal without paws"
+   "fits": "tracking animals, animal footprints, bears, wolves, mammals with paws in general, pets in general",
+   "never": "cats or dogs by name, birds, fish, insects, reptiles, whales, hoofed animals, humans, plants, a journey about one named animal without paws"
   },
   {
    "id": "bird",
@@ -174,7 +174,7 @@
    "id": "leaf",
    "shows": "an orange autumn leaf",
    "fits": "autumn, why leaves change colour or fall, trees",
-   "never": "green plants in spring, tea, cannabis, climate change in general"
+   "never": "green plants in spring, tea, cannabis, climate change in general, forests in the tropics"
   },
   {
    "id": "flower",
@@ -299,7 +299,7 @@
   {
    "id": "apple",
    "shows": "a red apple",
-   "fits": "apples, fruit, why cut apples turn brown, orchards",
+   "fits": "apples, fruit, gravity as told in the story of Newton and the apple, why cut apples turn brown, orchards",
    "never": "the company Apple, other fruit, diets, religious stories"
   },
   {
@@ -497,7 +497,7 @@
   {
    "id": "coins",
    "shows": "stacks of gold coins",
-   "fits": "coins, history of money, gold standard, saving, trade",
+   "fits": "coins, how money began, gold standard, saving, trade",
    "never": "slavery, poverty, banknotes, cryptocurrency"
   },
   {
@@ -521,7 +521,7 @@
   {
    "id": "lightbulb",
    "shows": "a glowing light bulb",
-   "fits": "electric light, Edison, electricity at home, energy use",
+   "fits": "electric light, Edison, how electricity works, electricity at home, power cuts, energy use",
    "never": "ideas in general, the Sun, fire, LEDs in screens"
   },
   {
@@ -973,6 +973,480 @@
    "shows": "a red ladybird with spots",
    "fits": "ladybirds, beetles, insects, garden insects",
    "never": "all other animals, computer bugs, bees, spiders"
+  },
+  {
+   "id": "greycat",
+   "shows": "a sitting grey tabby cat",
+   "fits": "cats, how cats behave, purring, whiskers, cats landing on their feet, Schrödinger's cat",
+   "never": "lions and tigers, other pets, \"curiosity killed the cat\""
+  },
+  {
+   "id": "dog",
+   "shows": "a sitting brown dog",
+   "fits": "dogs, how dogs behave, Pavlov's dogs, wolves becoming pets",
+   "never": "wolves alone, Laika's death, cruelty, dogs as food, other pets"
+  },
+  {
+   "id": "lizard",
+   "shows": "a green gecko with round toes",
+   "fits": "geckos, lizards, how geckos climb, tails growing back, cold-blooded reptiles",
+   "never": "snakes, crocodiles, frogs, dinosaurs, chameleons"
+  },
+  {
+   "id": "shark",
+   "shows": "a grey shark",
+   "fits": "sharks",
+   "never": "whales, dolphins, orcas, a fatal attack, other fish"
+  },
+  {
+   "id": "octopus",
+   "shows": "a pink octopus",
+   "fits": "octopuses, squid ink, animals with many arms, clever sea animals",
+   "never": "jellyfish, fish, food, monsters"
+  },
+  {
+   "id": "butterfly",
+   "shows": "an orange butterfly",
+   "fits": "butterflies, moths, caterpillars, metamorphosis, the butterfly effect",
+   "never": "other insects, birds, change in people"
+  },
+  {
+   "id": "spider",
+   "shows": "a black spider with a red diamond",
+   "fits": "spiders, webs, fear of spiders, venom of spiders",
+   "never": "insects, scorpions, the web as in the internet"
+  },
+  {
+   "id": "penguin",
+   "shows": "a black and white penguin",
+   "fits": "penguins, Antarctic animals, birds that cannot fly in cold places",
+   "never": "the Arctic, the dodo, other birds"
+  },
+  {
+   "id": "monkey",
+   "shows": "a brown monkey",
+   "fits": "monkeys, primates in general",
+   "never": "human evolution, any group of people, apes by name, experiments on animals, politics"
+  },
+  {
+   "id": "flytrap",
+   "shows": "a Venus flytrap",
+   "fits": "the Venus flytrap, meat-eating plants, plants that move",
+   "never": "other plants, flies"
+  },
+  {
+   "id": "rainforest",
+   "shows": "tall tropical palm trees",
+   "fits": "rainforests, the Amazon, the tropics, jungle life",
+   "never": "deforestation as a tragedy, deserts, forests in cool places, wildfires"
+  },
+  {
+   "id": "cactus",
+   "shows": "a green cactus",
+   "fits": "cacti, desert plants, how plants save water",
+   "never": "deserts without plants, Mexico as a country, drought"
+  },
+  {
+   "id": "hand",
+   "shows": "an open human hand, palm forward",
+   "fits": "skin, fingers, fingerprints, wrinkled fingers, left and right hands, goosebumps, touch, knuckles",
+   "never": "greetings, voting, stop signs, injury"
+  },
+  {
+   "id": "kidneys",
+   "shows": "a pair of kidneys",
+   "fits": "kidneys, how the body makes urine, living with one kidney",
+   "never": "other organs, kidney failure as a personal worry, beans"
+  },
+  {
+   "id": "pills",
+   "shows": "a red and white capsule and a round tablet",
+   "fits": "medicines, antibiotics, penicillin, painkillers, vitamins, placebo pills",
+   "never": "drug addiction, overdose, suicide, vaccines, sweets"
+  },
+  {
+   "id": "chocolate",
+   "shows": "an open bar of chocolate",
+   "fits": "chocolate, cocoa",
+   "never": "child labour on cocoa farms, other sweets, allergies"
+  },
+  {
+   "id": "pizza",
+   "shows": "a slice of pizza with tomato and basil",
+   "fits": "pizza, Italian food",
+   "never": "other Italian dishes, religious food rules, diets"
+  },
+  {
+   "id": "birthdaycake",
+   "shows": "an iced cake with three lit candles",
+   "fits": "birthdays, birthday cake, cakes, baking cakes, blowing out candles",
+   "never": "weddings, funerals, ageing as a worry, bread"
+  },
+  {
+   "id": "hotdog",
+   "shows": "a hot dog with mustard",
+   "fits": "hot dogs, sausages, fast food",
+   "never": "dogs, religious food rules, sandwiches of other kinds"
+  },
+  {
+   "id": "teapot",
+   "shows": "a blue teapot",
+   "fits": "tea, drinking tea, tea customs",
+   "never": "coffee, the Boston Tea Party, colonial trade"
+  },
+  {
+   "id": "saltshaker",
+   "shows": "a glass salt shaker",
+   "fits": "salt, why the sea is salty, salt in cooking, salt on icy roads",
+   "never": "sugar, pepper, blood pressure as a worry"
+  },
+  {
+   "id": "lemon",
+   "shows": "a yellow lemon",
+   "fits": "lemons, sour taste, citrus, vitamin C, scurvy, acids in food",
+   "never": "other fruit, a bad car"
+  },
+  {
+   "id": "golfball",
+   "shows": "a golf ball on a tee",
+   "fits": "golf, dimples on golf balls",
+   "never": "other balls, business deals"
+  },
+  {
+   "id": "boxinggloves",
+   "shows": "a pair of red boxing gloves",
+   "fits": "boxing, famous boxers, Muhammad Ali",
+   "never": "street fights, domestic violence, wrestling, brain injury"
+  },
+  {
+   "id": "trophy",
+   "shows": "a gold cup",
+   "fits": "winning, competitions, prizes, championships, being the best",
+   "never": "war, grades at school, the Olympics"
+  },
+  {
+   "id": "teamscarf",
+   "shows": "a red and white striped supporter's scarf",
+   "fits": "sports fans, supporting a team, team loyalty",
+   "never": "winter weather, fashion, a named team with other colours, football violence"
+  },
+  {
+   "id": "laurelwreath",
+   "shows": "a green laurel wreath",
+   "fits": "the ancient Olympic Games, victory in Greece and Rome, Roman emperors, Julius Caesar, Latin phrases about laurels",
+   "never": "Christmas, funerals, Egypt, peace as a symbol"
+  },
+  {
+   "id": "claywarrior",
+   "shows": "a clay soldier with a topknot",
+   "fits": "the Terracotta Army, the first emperor of China",
+   "never": "Japan, modern China, other armies, pottery in general"
+  },
+  {
+   "id": "inscribedstone",
+   "shows": "a dark broken stone slab covered in small writing",
+   "fits": "the Rosetta Stone, ancient inscriptions, decoding lost scripts, ancient law codes",
+   "never": "Sumerian clay tablets, modern languages, gravestones"
+  },
+  {
+   "id": "marblebust",
+   "shows": "a marble bust of a bearded ancient philosopher",
+   "fits": "Socrates, Plato, Aristotle, Greek philosophy, Stoics, ancient thinkers",
+   "never": "Roman emperors, modern philosophers, women, one named modern person, religion"
+  },
+  {
+   "id": "powderedwig",
+   "shows": "a curled white wig on a stand",
+   "fits": "wigs in the 1700s, wigs in court, old fashion",
+   "never": "hair loss, juries, wigs worn for illness"
+  },
+  {
+   "id": "castle",
+   "shows": "a grey stone castle with a gate",
+   "fits": "castles, the Middle Ages, knights, sieges, feudal life",
+   "never": "Rome, palaces, modern armies, fairy tales as fact, Japan"
+  },
+  {
+   "id": "teachest",
+   "shows": "an open wooden chest full of tea leaves",
+   "fits": "the Boston Tea Party, the tea trade, tea and empire",
+   "never": "coffee, opium, slavery, plants in a garden"
+  },
+  {
+   "id": "flags",
+   "shows": "three plain striped flags on poles that belong to no country",
+   "fits": "flags, why countries have flags, international meetings, nationality, what makes a country",
+   "never": "one named country, wars, protests, sport"
+  },
+  {
+   "id": "passport",
+   "shows": "a red passport",
+   "fits": "passports, visas, citizenship, travelling between countries",
+   "never": "refugees and deaths at borders, holidays, identity theft"
+  },
+  {
+   "id": "cargoship",
+   "shows": "a container ship",
+   "fits": "shipping, world trade, canals, the Suez Canal, container ships, how goods travel",
+   "never": "old sailing trade, slavery, the Titanic, cruise ships, migrants"
+  },
+  {
+   "id": "mountain",
+   "shows": "snowy mountain peaks",
+   "fits": "mountains, Everest, the Alps, the Himalayas, altitude, how mountains form, climbing",
+   "never": "volcanoes, climbers' deaths, hills, snow as weather"
+  },
+  {
+   "id": "islandpalm",
+   "shows": "a small sandy island with one palm tree",
+   "fits": "islands, desert islands, coconuts, who owns small islands",
+   "never": "Greenland, Britain, Japan, islands with war or poverty, rising seas, continents"
+  },
+  {
+   "id": "charter",
+   "shows": "a sealed parchment document",
+   "fits": "Magna Carta, constitutions, treaties, founding documents, royal charters, how laws began",
+   "never": "ancient scrolls, modern contracts, peace treaties after a tragedy, school diplomas"
+  },
+  {
+   "id": "taxform",
+   "shows": "a form with tick boxes and a pencil",
+   "fits": "taxes, forms, surveys, tests, the census",
+   "never": "voting, crime, slavery, exams as a worry"
+  },
+  {
+   "id": "camera",
+   "shows": "a camera",
+   "fits": "photography, cameras, who owns a photo, famous photographs",
+   "never": "video calls, spying, films, painting"
+  },
+  {
+   "id": "pricetag",
+   "shows": "a yellow price tag that reads 99",
+   "fits": "prices, why prices end in 99, discounts, shopping",
+   "never": "slavery, what a life is worth, inflation, art prices"
+  },
+  {
+   "id": "bankbuilding",
+   "shows": "a bank building with columns",
+   "fits": "banks, how banks work, central banks, loans, interest rates",
+   "never": "ancient Greece or Rome, a bank crash, courts, river banks"
+  },
+  {
+   "id": "tulip",
+   "shows": "a red tulip",
+   "fits": "tulips, tulip mania, the Netherlands and flowers",
+   "never": "other flowers, romance, funerals"
+  },
+  {
+   "id": "television",
+   "shows": "a flat television with a play button",
+   "fits": "television, streaming, Netflix, how screens work",
+   "never": "cinema history, news, computers, violence"
+  },
+  {
+   "id": "pencil",
+   "shows": "a yellow pencil with a rubber",
+   "fits": "pencils, drawing, erasers, graphite",
+   "never": "pens, exams, painting, school shootings"
+  },
+  {
+   "id": "car",
+   "shows": "a small teal car",
+   "fits": "cars, car engines, driving, seat belts, car factories, Henry Ford, self-driving cars",
+   "never": "crashes and deaths, electric cars, traffic jams, trains, car-free cities"
+  },
+  {
+   "id": "printer3d",
+   "shows": "a 3D printer building a teal block",
+   "fits": "3D printing",
+   "never": "paper printers, the printing press, weapons"
+  },
+  {
+   "id": "cementmixer",
+   "shows": "an orange cement mixer",
+   "fits": "concrete, cement, building work",
+   "never": "ancient Roman concrete, bread mixers, bridges"
+  },
+  {
+   "id": "lift",
+   "shows": "a lift with its doors opening",
+   "fits": "lifts, elevators",
+   "never": "stairs, weightlifting, airplanes, prisons"
+  },
+  {
+   "id": "supersonicjet",
+   "shows": "a slim supersonic airliner",
+   "fits": "Concorde, breaking the sound barrier, sonic booms, supersonic flight",
+   "never": "ordinary airplanes, fighter jets, rockets, the Concorde crash"
+  },
+  {
+   "id": "manhole",
+   "shows": "a round manhole cover",
+   "fits": "manhole covers, sewers, drains, what is under the street",
+   "never": "holes in space, coins, wells"
+  },
+  {
+   "id": "gondola",
+   "shows": "a black gondola on water",
+   "fits": "Venice, gondolas, canals in Venice",
+   "never": "other cities with canals, big ships, ski lifts"
+  },
+  {
+   "id": "latticetower",
+   "shows": "an iron lattice tower like the one in Paris",
+   "fits": "the Eiffel Tower, Paris, iron towers",
+   "never": "other cities, skyscrapers, radio masts, the Leaning Tower"
+  },
+  {
+   "id": "wifi",
+   "shows": "a router with signal waves",
+   "fits": "Wi-Fi, wireless signals, routers, home internet",
+   "never": "satellites, radio stations, health fears about 5G presented as true"
+  },
+  {
+   "id": "brasscalculator",
+   "shows": "a brass calculating machine with number wheels and a crank",
+   "fits": "Ada Lovelace, Charles Babbage, early computers before electricity, mechanical calculators",
+   "never": "modern computers, Alan Turing, the abacus, clocks"
+  },
+  {
+   "id": "gamecontroller",
+   "shows": "a purple game controller",
+   "fits": "video games, consoles, gaming",
+   "never": "gambling, violence, board games, addiction as a worry"
+  },
+  {
+   "id": "webglobe",
+   "shows": "a globe linked to five coloured dots",
+   "fits": "the internet, the web, networks, undersea cables, how websites reach you, online translation",
+   "never": "space, climate, viruses, one named company, social media harm"
+  },
+  {
+   "id": "bluesky",
+   "shows": "a window onto a blue sky with sun and white clouds",
+   "fits": "why the sky is blue, clouds, fine weather, the atmosphere",
+   "never": "rain, night, other planets' skies, heaven"
+  },
+  {
+   "id": "rustynail",
+   "shows": "a rusty iron nail",
+   "fits": "rust, iron, why metal corrodes",
+   "never": "tetanus as a personal worry, building, crucifixion, fingernails"
+  },
+  {
+   "id": "fireworks",
+   "shows": "colourful fireworks",
+   "fits": "fireworks, New Year, gunpowder as invented for fireworks",
+   "never": "bombs, war, stars, a tragedy, atoms"
+  },
+  {
+   "id": "gluebottle",
+   "shows": "a white bottle of glue",
+   "fits": "glue, how glue sticks, adhesives",
+   "never": "horses, drugs, geckos"
+  },
+  {
+   "id": "testtubes",
+   "shows": "three test tubes of coloured liquid in a rack",
+   "fits": "chemistry in general, chemical elements, laboratories, experiments, famous chemists",
+   "never": "chemical weapons, poison, blood tests as a worry, food, whether chemicals are bad"
+  },
+  {
+   "id": "radiodish",
+   "shows": "a white radio telescope dish",
+   "fits": "searching for alien signals, listening to space, radio astronomy, signals from space probes",
+   "never": "satellite TV, whether aliens exist treated as settled, spying, the Moon landing"
+  },
+  {
+   "id": "dwarfplanet",
+   "shows": "a small pale brown world with a heart-shaped patch and a moon",
+   "fits": "Pluto, dwarf planets",
+   "never": "other planets, love, the Moon"
+  },
+  {
+   "id": "canyon",
+   "shows": "a red rock canyon with a river",
+   "fits": "the Grand Canyon, canyons, erosion by rivers",
+   "never": "caves, deserts without rivers, earthquakes"
+  },
+  {
+   "id": "windycloud",
+   "shows": "a cloud with curling lines of wind",
+   "fits": "wind, sea breezes, windmills, why it is windy",
+   "never": "hurricanes with deaths, tornadoes, rain, solar wind"
+  },
+  {
+   "id": "weathermap",
+   "shows": "a screen with a weather map, rain and sun",
+   "fits": "weather forecasts, predicting the weather, El Niño, weather patterns, climate zones",
+   "never": "storm disasters, one named country, wars"
+  },
+  {
+   "id": "musicnotes",
+   "shows": "coral and teal music notes",
+   "fits": "music, songs, melodies, songs stuck in the head, chords, why music moves us, rhythm",
+   "never": "one named instrument, noise, deafness as sadness, birdsong"
+  },
+  {
+   "id": "violin",
+   "shows": "a violin and bow",
+   "fits": "violins, string instruments, orchestras, classical music",
+   "never": "guitars, pianos, pop music, music in the camps"
+  },
+  {
+   "id": "letterblocks",
+   "shows": "wooden blocks with the letters A, B and C",
+   "fits": "the alphabet, spelling, learning to read, babies learning words, English letters",
+   "never": "other scripts, languages without this alphabet, ancient writing, school punishment"
+  },
+  {
+   "id": "forkedtrack",
+   "shows": "a railway track that splits in two beside a lever",
+   "fits": "the trolley problem, hard choices between two options, railway points",
+   "never": "trains in general, train crashes, deportation, free will"
+  },
+  {
+   "id": "mathsigns",
+   "shows": "four tiles with plus, minus, times and equals signs",
+   "fits": "maths, numbers, algebra, who invented the signs, famous mathematicians",
+   "never": "equations of physics, exam worry, money"
+  },
+  {
+   "id": "clover",
+   "shows": "a four-leaf clover",
+   "fits": "luck, superstitions, lucky charms, Saint Patrick's Day",
+   "never": "bad luck, religion, gambling, Friday the 13th, ordinary plants"
+  },
+  {
+   "id": "giftbox",
+   "shows": "a wrapped gift with a red bow",
+   "fits": "presents, surprises, giving, Christmas and birthdays",
+   "never": "bribery, one named religion's holy day, funerals, talent"
+  },
+  {
+   "id": "weddingrings",
+   "shows": "two gold wedding rings",
+   "fits": "weddings, marriage, wedding rings, engagement",
+   "never": "divorce, forced marriage, who may marry as a debate, planets' rings"
+  },
+  {
+   "id": "handshake",
+   "shows": "two hands shaking",
+   "fits": "handshakes, greetings, agreements, manners",
+   "never": "a treaty that hurt people, illness spreading, politics of one side"
+  },
+  {
+   "id": "stampalbum",
+   "shows": "an album of colourful stamps",
+   "fits": "collecting, stamps, hobbies, why people collect things",
+   "never": "post and letters, hoarding as illness"
+  },
+  {
+   "id": "calendar",
+   "shows": "a wall calendar",
+   "fits": "calendars, months, weeks, leap years, dates, New Year",
+   "never": "one named date that was a tragedy, deadlines as a worry, ageing"
   }
  ]
 }

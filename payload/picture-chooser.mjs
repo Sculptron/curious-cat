@@ -45,6 +45,8 @@ const CHECK_SCHEMA = schema({
 // The question is wrapped in tags in the prompt, so it must not be able to close them.
 const asTopic = (question) => `<question>${question.replace(/[<>]/g, " ")}</question>`;
 
+class Refused extends Error {}
+
 async function ask(client, system, content, outputSchema) {
   const response = await client.beta.messages.create({
     model: MODEL,
@@ -55,6 +57,7 @@ async function ask(client, system, content, outputSchema) {
     messages: [{ role: "user", content }],
     output_config: { effort: "low", format: { type: "json_schema", schema: outputSchema } },
   });
+  if (response.stop_reason === "refusal") throw new Refused("refused");
   if (response.stop_reason !== "end_turn") {
     throw new Error(`no usable answer (${response.stop_reason})`);
   }
@@ -74,8 +77,25 @@ export async function checkObject(client, question, objectId) {
   return { verdict: answer.verdict, reason: answer.reason, usage };
 }
 
+const REFUSED_PICTURE = {
+  subject: NEUTRAL_SUBJECT,
+  object: null,
+  serious: true,
+  proposed: null,
+  reason: "The question was declined",
+  check: null,
+  usage: [],
+};
+
 export async function choosePicture(client, question) {
-  const { answer, usage } = await ask(client, CHOOSE_SYSTEM, asTopic(question), CHOOSE_SCHEMA);
+  let chosen;
+  try {
+    chosen = await ask(client, CHOOSE_SYSTEM, asTopic(question), CHOOSE_SCHEMA);
+  } catch (e) {
+    if (e instanceof Refused) return { ...REFUSED_PICTURE };
+    throw e;
+  }
+  const { answer, usage } = chosen;
   const picture = {
     subject: subjects.has(answer.subject) ? answer.subject : NEUTRAL_SUBJECT,
     object: null,
