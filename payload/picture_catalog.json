@@ -1,0 +1,978 @@
+{
+ "subjects": [
+  {
+   "id": "animals",
+   "name": "Animals",
+   "covers": "Living or extinct animals, their bodies and behaviour"
+  },
+  {
+   "id": "living",
+   "name": "Living things",
+   "covers": "Plants, fungi, forests and whole ecosystems"
+  },
+  {
+   "id": "body",
+   "name": "The human body",
+   "covers": "The human body, health, medicine, germs that make people ill"
+  },
+  {
+   "id": "mind",
+   "name": "The mind",
+   "covers": "Thinking, feelings, sleep, behaviour, psychology"
+  },
+  {
+   "id": "food",
+   "name": "Food",
+   "covers": "Food, drink, cooking, farming for food"
+  },
+  {
+   "id": "sport",
+   "name": "Sport and games",
+   "covers": "Sport, games, play"
+  },
+  {
+   "id": "ancient",
+   "name": "Ancient worlds",
+   "covers": "History before about the year 500, and ancient civilisations anywhere, including the Maya and Aztecs"
+  },
+  {
+   "id": "history",
+   "name": "Modern history",
+   "covers": "Events, people and inventions in history after about the year 500"
+  },
+  {
+   "id": "borders",
+   "name": "Borders",
+   "covers": "Countries, place names, maps, borders, relations between countries"
+  },
+  {
+   "id": "law",
+   "name": "Law and society",
+   "covers": "Laws, courts, rights, government, elections, social questions"
+  },
+  {
+   "id": "money",
+   "name": "Money",
+   "covers": "Money, prices, trade, work, economics"
+  },
+  {
+   "id": "industry",
+   "name": "Industry",
+   "covers": "Machines, manufacturing, how everyday things are made or work"
+  },
+  {
+   "id": "cities",
+   "name": "Cities",
+   "covers": "Buildings, bridges, roads, transport, city life"
+  },
+  {
+   "id": "computing",
+   "name": "Computing",
+   "covers": "Computers, phones, the internet, software, AI"
+  },
+  {
+   "id": "physics",
+   "name": "Physics",
+   "covers": "Forces, light, sound, energy, flight, matter in motion"
+  },
+  {
+   "id": "chemistry",
+   "name": "Chemistry",
+   "covers": "Substances, reactions, materials"
+  },
+  {
+   "id": "space",
+   "name": "Space",
+   "covers": "Space, stars, planets, satellites, astronauts"
+  },
+  {
+   "id": "earth",
+   "name": "Earth",
+   "covers": "Rocks, volcanoes, earthquakes, fossils, landforms"
+  },
+  {
+   "id": "weather",
+   "name": "Weather",
+   "covers": "Weather, seasons, climate"
+  },
+  {
+   "id": "sea",
+   "name": "The sea",
+   "covers": "Oceans, ships, coasts, tides"
+  },
+  {
+   "id": "music",
+   "name": "Art and music",
+   "covers": "Music, painting, film, theatre, the arts"
+  },
+  {
+   "id": "language",
+   "name": "Words",
+   "covers": "Words, languages, writing, books"
+  },
+  {
+   "id": "philosophy",
+   "name": "Philosophy",
+   "covers": "Big open questions, ideas, ethics, meaning"
+  },
+  {
+   "id": "any",
+   "name": "Anything",
+   "covers": "Anything that fits no other subject, or a question that makes no sense"
+  }
+ ],
+ "objects": [
+  {
+   "id": "pawprint",
+   "shows": "a brown animal paw print",
+   "fits": "mammals with paws such as cats, dogs, bears, wolves; tracking animals; pets",
+   "never": "birds, fish, insects, reptiles, whales, hoofed animals, humans, plants, a journey about one named animal without paws"
+  },
+  {
+   "id": "bird",
+   "shows": "a small blue songbird",
+   "fits": "birds in general, birdsong, flight in birds, migration, feathers",
+   "never": "flightless birds, extinct birds such as the dodo, birds of prey, chickens as food, airplanes, bird flu"
+  },
+  {
+   "id": "fish",
+   "shows": "an orange and white striped fish",
+   "fits": "fish in general, reef fish, how fish breathe, aquariums",
+   "never": "sharks, whales, dolphins, fish as food, fishing industry, deep sea creatures"
+  },
+  {
+   "id": "elephant",
+   "shows": "a grey elephant with small tusks",
+   "fits": "elephants, ivory and tusks as an animal topic, large land animals, animal memory",
+   "never": "any other named animal, countries named after ivory, politics"
+  },
+  {
+   "id": "bee",
+   "shows": "a bumblebee",
+   "fits": "bees, pollination, honey, hives",
+   "never": "other insects, wasps, allergy and stings as a medical worry"
+  },
+  {
+   "id": "whale",
+   "shows": "a blue whale spouting",
+   "fits": "whales, large sea mammals, whale song",
+   "never": "fish, sharks, dolphins, whaling as a cruel or serious topic"
+  },
+  {
+   "id": "dinosaur",
+   "shows": "a green long-necked dinosaur",
+   "fits": "dinosaurs, extinction of the dinosaurs, prehistoric reptiles",
+   "never": "mammoths, dodos, crocodiles, fossils of shells, human evolution"
+  },
+  {
+   "id": "egg",
+   "shows": "a plain cream egg",
+   "fits": "eggs, birds hatching, cooking eggs, which came first",
+   "never": "human fertility and pregnancy, eggs in a vegan or allergy topic"
+  },
+  {
+   "id": "leaf",
+   "shows": "an orange autumn leaf",
+   "fits": "autumn, why leaves change colour or fall, trees",
+   "never": "green plants in spring, tea, cannabis, climate change in general"
+  },
+  {
+   "id": "flower",
+   "shows": "a coral daisy-like flower",
+   "fits": "flowers, scent, pollination, seasons, gardening",
+   "never": "funerals and grief, named flowers such as roses, poppies or tulips, vegetables"
+  },
+  {
+   "id": "mushroom",
+   "shows": "a red mushroom with white spots",
+   "fits": "mushrooms, fungi, poisonous mushrooms",
+   "never": "edible mushroom cooking, antibiotics, yeast, drugs"
+  },
+  {
+   "id": "seedling",
+   "shows": "a green seedling in soil",
+   "fits": "how plants grow, photosynthesis, seeds, farming, soil",
+   "never": "animals, business growth, human pregnancy"
+  },
+  {
+   "id": "heart",
+   "shows": "a red anatomical-style heart with vessels",
+   "fits": "the heart, blood, circulation, blood pressure, exercise and pulse",
+   "never": "love, romance, emotions, a card game"
+  },
+  {
+   "id": "eye",
+   "shows": "a teal eye with lashes",
+   "fits": "seeing, eye colour, tears, blinking, optical illusions, glasses",
+   "never": "surveillance, blindness as a personal worry"
+  },
+  {
+   "id": "bone",
+   "shows": "a single white bone",
+   "fits": "bones, skeletons, broken bones, calcium, archaeology of human or animal remains",
+   "never": "dog treats, death and burial, dinosaurs"
+  },
+  {
+   "id": "lungs",
+   "shows": "a pair of pink lungs",
+   "fits": "breathing, lungs, coughing, hiccups, altitude",
+   "never": "smoking deaths, trees, fish gills"
+  },
+  {
+   "id": "dna",
+   "shows": "a coloured DNA double helix",
+   "fits": "genes, inheritance, DNA, evolution at gene level, cloning, twins",
+   "never": "race or ancestry disputes, chemistry of other molecules"
+  },
+  {
+   "id": "syringe",
+   "shows": "a syringe with green liquid",
+   "fits": "vaccines, injections, anaesthetic, insulin",
+   "never": "drug abuse, execution, food, animals in general"
+  },
+  {
+   "id": "microbe",
+   "shows": "a round green virus particle with spikes",
+   "fits": "viruses, flu, colds, how infections spread, whether a virus is alive",
+   "never": "bacteria that help food rise, yeast, antibiotics, bacteria in general"
+  },
+  {
+   "id": "tooth",
+   "shows": "a white human tooth",
+   "fits": "teeth, dentists, sugar and cavities, wisdom teeth",
+   "never": "tusks, animal teeth, sharks"
+  },
+  {
+   "id": "ear",
+   "shows": "a human ear",
+   "fits": "hearing, sound in the ear, balance, ears popping, tinnitus",
+   "never": "music as an art, animals' hearing"
+  },
+  {
+   "id": "moonbed",
+   "shows": "a bed under a crescent moon",
+   "fits": "sleep, dreams, insomnia, sleepwalking, jet lag",
+   "never": "the Moon as a place, night sky, furniture history"
+  },
+  {
+   "id": "bread",
+   "shows": "a crusty loaf of bread",
+   "fits": "bread, baking, sourdough, yeast, gluten, wheat",
+   "never": "cakes, famine, rice, other named foods"
+  },
+  {
+   "id": "chili",
+   "shows": "a red chili pepper",
+   "fits": "spicy food, chillies, capsaicin",
+   "never": "black pepper, the country Chile, other vegetables"
+  },
+  {
+   "id": "coffee",
+   "shows": "a cream cup of hot black coffee",
+   "fits": "coffee, caffeine, cafes",
+   "never": "tea, hot chocolate, slavery and coffee plantations"
+  },
+  {
+   "id": "popcorn",
+   "shows": "a striped tub of popcorn",
+   "fits": "popcorn, corn popping, cinema snacks",
+   "never": "other corn uses, theatre"
+  },
+  {
+   "id": "onion",
+   "shows": "a purple onion",
+   "fits": "onions, why onions make you cry, onion family",
+   "never": "other vegetables, sadness"
+  },
+  {
+   "id": "icecream",
+   "shows": "a cone with three scoops of ice cream",
+   "fits": "ice cream, brain freeze, frozen desserts",
+   "never": "cold weather, sugar as a health worry, milk allergy"
+  },
+  {
+   "id": "cookingpot",
+   "shows": "a teal cooking pot with steam",
+   "fits": "cooking, boiling, soup, recipes, how heat cooks food",
+   "never": "baking, religious food laws, raw food, cauldrons and witches"
+  },
+  {
+   "id": "apple",
+   "shows": "a red apple",
+   "fits": "apples, fruit, why cut apples turn brown, orchards",
+   "never": "the company Apple, other fruit, diets, religious stories"
+  },
+  {
+   "id": "football",
+   "shows": "a black and white football (soccer ball)",
+   "fits": "association football, the offside rule, the World Cup, how balls curve",
+   "never": "American football, rugby, cricket, basketball, any other sport"
+  },
+  {
+   "id": "cricket",
+   "shows": "a cricket bat and red ball",
+   "fits": "cricket, swing bowling, the Ashes",
+   "never": "baseball, football, the insect cricket"
+  },
+  {
+   "id": "tennis",
+   "shows": "a tennis racket and ball",
+   "fits": "tennis, tennis scoring, Wimbledon",
+   "never": "badminton, squash, table tennis, other sports"
+  },
+  {
+   "id": "whistle",
+   "shows": "a yellow referee's whistle",
+   "fits": "referees, rules of sport in general, fouls",
+   "never": "music, whistleblowers, police"
+  },
+  {
+   "id": "medal",
+   "shows": "a gold medal on a ribbon",
+   "fits": "the Olympics, competition, winning, records in sport",
+   "never": "war medals, one named sport that has its own object"
+  },
+  {
+   "id": "runningshoe",
+   "shows": "a teal running shoe",
+   "fits": "running, marathons, athletics, how trainers work",
+   "never": "fashion, football, walking for health advice"
+  },
+  {
+   "id": "chesspawn",
+   "shows": "a cream chess pawn",
+   "fits": "chess, strategy, board games",
+   "never": "war, politics, card games"
+  },
+  {
+   "id": "dice",
+   "shows": "a white die and a red die",
+   "fits": "chance, probability, dice, board games, luck",
+   "never": "gambling addiction, chess, statistics about deaths"
+  },
+  {
+   "id": "egyptpyramid",
+   "shows": "sand-coloured Egyptian pyramids",
+   "fits": "the Egyptian pyramids, ancient Egypt, pharaohs, Giza",
+   "never": "Maya, Aztec or Inca pyramids, Rome, Greece, pyramid schemes"
+  },
+  {
+   "id": "steppyramid",
+   "shows": "a Central American step pyramid",
+   "fits": "Maya and Aztec civilisation, Mesoamerica, Chichen Itza",
+   "never": "Egypt, Rome, Greece, Asia, the Inca"
+  },
+  {
+   "id": "greekvase",
+   "shows": "an ancient Greek painted vase",
+   "fits": "ancient Greece, Greek myths, Greek pottery, Athens",
+   "never": "Rome, Egypt, China, modern Greece"
+  },
+  {
+   "id": "column",
+   "shows": "a classical stone column",
+   "fits": "ancient Rome, ancient Greece, classical buildings, the Roman Republic and Empire, democracy in Athens",
+   "never": "Egypt, China, Maya, modern buildings"
+  },
+  {
+   "id": "romanhelmet",
+   "shows": "a Roman soldier's helmet with a red crest",
+   "fits": "the Roman army, gladiators, Roman conquest, why Rome fell",
+   "never": "Greek, Viking or medieval soldiers, modern war"
+  },
+  {
+   "id": "scroll",
+   "shows": "a parchment scroll with lines of writing",
+   "fits": "ancient writing, old documents, libraries of the ancient world, treaties before printing",
+   "never": "modern books, computers, one named holy book"
+  },
+  {
+   "id": "claytablet",
+   "shows": "a clay tablet pressed with cuneiform marks",
+   "fits": "the invention of writing, Mesopotamia, Sumer, Babylon, earliest records",
+   "never": "Egyptian hieroglyphs, alphabets, China, Rome"
+  },
+  {
+   "id": "printingpress",
+   "shows": "a wooden printing press",
+   "fits": "printing, Gutenberg, how books spread, the Reformation and printing",
+   "never": "money printing, 3D printing, computers"
+  },
+  {
+   "id": "crown",
+   "shows": "a gold crown with jewels",
+   "fits": "kings and queens, monarchy, royal succession",
+   "never": "teeth, elections, ancient Egypt, a republic, the Netflix show"
+  },
+  {
+   "id": "letter",
+   "shows": "a sealed envelope",
+   "fits": "post, letters, stamps, messages before phones",
+   "never": "the alphabet, email security, typography"
+  },
+  {
+   "id": "steamtrain",
+   "shows": "a small steam locomotive",
+   "fits": "railways, steam engines, the Industrial Revolution, trains",
+   "never": "modern high-speed trains, wartime deportation, trams"
+  },
+  {
+   "id": "newspaper",
+   "shows": "a folded newspaper",
+   "fits": "news, journalism, the press, propaganda in newspapers, headlines",
+   "never": "books, letters, social media, one political side"
+  },
+  {
+   "id": "globe",
+   "shows": "a desk globe of the Earth",
+   "fits": "the world, continents, geography, time zones, Earth's shape, maps of the world",
+   "never": "one named country, space travel, climate disasters"
+  },
+  {
+   "id": "brickwall",
+   "shows": "a red brick wall",
+   "fits": "walls, the Berlin Wall, borders with a wall, bricks and building",
+   "never": "a border without a wall, houses, prisons"
+  },
+  {
+   "id": "foldedmap",
+   "shows": "a folded paper map with a dotted route",
+   "fits": "maps, exploration, borders, place names, countries' shapes, navigation on land",
+   "never": "sea battles, GPS satellites, war casualties"
+  },
+  {
+   "id": "checkpoint",
+   "shows": "a mountain border crossing with a barrier and two plain flags",
+   "fits": "borders between countries, customs, passports, treaties on borders",
+   "never": "islands, slavery, wars, walls"
+  },
+  {
+   "id": "compass",
+   "shows": "a brass compass",
+   "fits": "navigation, north and south, the magnetic poles, explorers",
+   "never": "drawing circles, GPS, ethics"
+  },
+  {
+   "id": "scales",
+   "shows": "a golden balance",
+   "fits": "justice, courts, law, fairness, weighing evidence",
+   "never": "cooking weights, body weight, star signs, fish scales"
+  },
+  {
+   "id": "gavel",
+   "shows": "a judge's wooden gavel",
+   "fits": "judges, courts, trials, juries, auctions",
+   "never": "police, prisons, British courts as a detail, the death penalty"
+  },
+  {
+   "id": "ballotbox",
+   "shows": "a blue ballot box with a voting paper",
+   "fits": "voting, elections, democracy, referendums",
+   "never": "one political party, monarchy, coups"
+  },
+  {
+   "id": "padlock",
+   "shows": "a yellow padlock",
+   "fits": "encryption, passwords, privacy, security, locks",
+   "never": "prison, chains and slavery"
+  },
+  {
+   "id": "banknote",
+   "shows": "two plain green banknotes",
+   "fits": "cash, banknotes, wages, inflation, money printing, economies",
+   "never": "slavery, one named currency that is not green, cryptocurrency, bribery"
+  },
+  {
+   "id": "piggybank",
+   "shows": "a pink piggy bank with a coin",
+   "fits": "saving, interest, pensions, personal money",
+   "never": "pigs as animals, food laws, poverty, bank crashes, slavery"
+  },
+  {
+   "id": "risingbars",
+   "shows": "a bar chart rising with an arrow",
+   "fits": "inflation, growth, economics data, compound interest, rising prices, population growth",
+   "never": "falls and crashes, recessions, deaths, unemployment"
+  },
+  {
+   "id": "coins",
+   "shows": "stacks of gold coins",
+   "fits": "coins, history of money, gold standard, saving, trade",
+   "never": "slavery, poverty, banknotes, cryptocurrency"
+  },
+  {
+   "id": "marketstall",
+   "shows": "a fruit market stall with a striped awning",
+   "fits": "markets, supply and demand, prices, shops, trade in food",
+   "never": "the stock market, slavery, supermarkets, famine"
+  },
+  {
+   "id": "factory",
+   "shows": "a red brick factory with smoking chimneys",
+   "fits": "the Industrial Revolution, factories, mass production, air pollution",
+   "never": "clean energy, computers, small objects such as zips, concentration camps"
+  },
+  {
+   "id": "gears",
+   "shows": "three meshing gears",
+   "fits": "machines, engines, gears, how mechanisms work",
+   "never": "the economy, chemistry, living things, computers"
+  },
+  {
+   "id": "lightbulb",
+   "shows": "a glowing light bulb",
+   "fits": "electric light, Edison, electricity at home, energy use",
+   "never": "ideas in general, the Sun, fire, LEDs in screens"
+  },
+  {
+   "id": "battery",
+   "shows": "a teal battery with a lightning bolt",
+   "fits": "batteries, phone batteries, electric cars' batteries, charging",
+   "never": "lightning, nuclear power, food energy"
+  },
+  {
+   "id": "clock",
+   "shows": "a red alarm clock",
+   "fits": "clocks, timekeeping, waking up, why hours have 60 minutes",
+   "never": "philosophy of time, ageing, relativity"
+  },
+  {
+   "id": "zipper",
+   "shows": "a blue zip with gold teeth",
+   "fits": "zips, fasteners, clothes",
+   "never": "computer zip files, sewing in general"
+  },
+  {
+   "id": "bicycle",
+   "shows": "a red bicycle",
+   "fits": "bicycles, cycling, balance on a bike",
+   "never": "motorbikes, cars, running"
+  },
+  {
+   "id": "anvil",
+   "shows": "a black anvil and hammer",
+   "fits": "metalworking, blacksmiths, steel, iron, swords",
+   "never": "small modern machines, mining, plastic"
+  },
+  {
+   "id": "bridge",
+   "shows": "a red suspension bridge",
+   "fits": "bridges, engineering of bridges, suspension cables",
+   "never": "tunnels, dental bridges, card games, a bridge disaster"
+  },
+  {
+   "id": "house",
+   "shows": "a small house with a red roof",
+   "fits": "homes, houses, rent, how houses are built",
+   "never": "skyscrapers, homelessness, haunted stories, government"
+  },
+  {
+   "id": "trafficlight",
+   "shows": "a traffic light",
+   "fits": "traffic, roads, traffic jams, why red means stop",
+   "never": "trains, colours in art"
+  },
+  {
+   "id": "skyline",
+   "shows": "city towers with a tram",
+   "fits": "cities, skyscrapers, city planning, urban life",
+   "never": "villages, ancient cities, Venice, floods, one named city"
+  },
+  {
+   "id": "streetlamp",
+   "shows": "an old street lamp",
+   "fits": "street lighting, light pollution, city nights",
+   "never": "the light bulb, traffic, fire"
+  },
+  {
+   "id": "smartphone",
+   "shows": "a smartphone with chat bubbles",
+   "fits": "phones, messaging, social media, apps, screen time",
+   "never": "landline phones, computers before phones, GPS satellites"
+  },
+  {
+   "id": "robot",
+   "shows": "a friendly teal robot",
+   "fits": "robots, artificial intelligence, automation, machine learning",
+   "never": "consciousness treated as settled, war drones, job losses"
+  },
+  {
+   "id": "headphones",
+   "shows": "red headphones",
+   "fits": "headphones, noise cancelling, listening to recorded sound",
+   "never": "hearing loss, musical instruments"
+  },
+  {
+   "id": "oldcomputer",
+   "shows": "a 1980s desktop computer",
+   "fits": "computer history, the 1980s, early video games, old software",
+   "never": "artificial intelligence today, phones, people from the 1800s, encryption"
+  },
+  {
+   "id": "chip",
+   "shows": "a computer chip",
+   "fits": "computer chips, processors, transistors, silicon, how computers think in ones and zeros",
+   "never": "potato chips, phones as a social topic, batteries"
+  },
+  {
+   "id": "magnet",
+   "shows": "a red horseshoe magnet",
+   "fits": "magnets, magnetism, electromagnets",
+   "never": "gravity, static electricity, attraction between people"
+  },
+  {
+   "id": "airplane",
+   "shows": "a passenger airplane",
+   "fits": "airplanes, flight, wings, airports, jet lag",
+   "never": "birds, rockets, plane crashes, terror attacks, warplanes"
+  },
+  {
+   "id": "balloon",
+   "shows": "a red party balloon",
+   "fits": "helium, balloons, air pressure, static from balloons",
+   "never": "hot air balloons, weather, parties in a sad story"
+  },
+  {
+   "id": "atom",
+   "shows": "a colourful atom with orbiting electrons",
+   "fits": "atoms, nuclear energy, particles, quantum physics",
+   "never": "bombs and their victims, chemistry of food, planets"
+  },
+  {
+   "id": "prism",
+   "shows": "a glass prism splitting light into colours",
+   "fits": "light, colour, why the sky is blue, rainbows, Newton's optics",
+   "never": "sound, flight, heat, electricity, pyramids"
+  },
+  {
+   "id": "newtonscradle",
+   "shows": "a Newton's cradle",
+   "fits": "momentum, energy transfer, collisions, laws of motion",
+   "never": "babies, light, electricity, gravity in space"
+  },
+  {
+   "id": "match",
+   "shows": "a burning match",
+   "fits": "fire, burning, matches, combustion",
+   "never": "house fires and deaths, cooking, light bulbs"
+  },
+  {
+   "id": "sodabottle",
+   "shows": "a bottle of brown fizzy drink",
+   "fits": "fizzy drinks, why soda goes flat, carbon dioxide in drinks",
+   "never": "alcohol, medicine, water, sugar as a health worry"
+  },
+  {
+   "id": "drinkingglass",
+   "shows": "a glass of water",
+   "fits": "water, drinking water, glass as a material, evaporation, thirst",
+   "never": "alcohol, windows, the sea, droughts"
+  },
+  {
+   "id": "soapbubbles",
+   "shows": "floating soap bubbles",
+   "fits": "soap, bubbles, why bubbles are round, washing hands",
+   "never": "fizzy drinks, financial bubbles, boiling"
+  },
+  {
+   "id": "diamond",
+   "shows": "a cut diamond",
+   "fits": "diamonds, gemstones, carbon, hardness",
+   "never": "conflict diamonds, glass, ice, playing cards"
+  },
+  {
+   "id": "flask",
+   "shows": "a flask of red bubbling liquid",
+   "fits": "chemistry experiments, reactions, acids, laboratories",
+   "never": "chemical weapons, poison, medicine, cooking"
+  },
+  {
+   "id": "crystals",
+   "shows": "a cluster of coloured crystals",
+   "fits": "crystals, minerals, how crystals grow, salt and sugar crystals",
+   "never": "healing claims, diamonds, ice, medicines"
+  },
+  {
+   "id": "moon",
+   "shows": "the full Moon with craters",
+   "fits": "the Moon, tides, moon landings, eclipses, moon phases",
+   "never": "other planets, sleep, werewolves"
+  },
+  {
+   "id": "sun",
+   "shows": "a bright sun",
+   "fits": "the Sun, sunlight, seasons, solar power, sunburn, heat",
+   "never": "other stars dying, climate disasters, drought"
+  },
+  {
+   "id": "satellite",
+   "shows": "a satellite with solar panels",
+   "fits": "GPS, satellites, satellite TV, space junk",
+   "never": "planets, rockets, spying as an accusation"
+  },
+  {
+   "id": "blackhole",
+   "shows": "a black hole with a glowing ring",
+   "fits": "black holes, event horizons, gravity at extremes",
+   "never": "ordinary planets, holes in the ground, the Black Sea"
+  },
+  {
+   "id": "astronaut",
+   "shows": "an astronaut's helmet and suit",
+   "fits": "astronauts, living in space, space suits, spacewalks",
+   "never": "a space disaster, satellites, aliens"
+  },
+  {
+   "id": "telescope",
+   "shows": "a telescope on a tripod",
+   "fits": "telescopes, Galileo, astronomy, how far we can see, stars",
+   "never": "microscopes, cameras"
+  },
+  {
+   "id": "ringedplanet",
+   "shows": "an orange planet with rings and a moon",
+   "fits": "planets, Saturn, the solar system, exoplanets",
+   "never": "Earth, GPS, black holes, stars, Mars"
+  },
+  {
+   "id": "rocket",
+   "shows": "a red and white rocket",
+   "fits": "rockets, space travel, launching, getting to Mars",
+   "never": "airplanes, weapons, missiles, a space disaster"
+  },
+  {
+   "id": "rocklayers",
+   "shows": "cut layers of rock under grass",
+   "fits": "rock layers, geology, how old the Earth is, mining, where oil comes from",
+   "never": "earthquakes, cakes, deserts"
+  },
+  {
+   "id": "crackedground",
+   "shows": "broken ground with shaking lines",
+   "fits": "earthquakes, tectonic plates, faults",
+   "never": "drought, volcanoes, bomb damage"
+  },
+  {
+   "id": "iceberg",
+   "shows": "an iceberg above and below water",
+   "fits": "icebergs, the Titanic's collision, floating ice, polar seas, melting ice",
+   "never": "snow, glaciers on land, ice cream"
+  },
+  {
+   "id": "volcano",
+   "shows": "an erupting volcano",
+   "fits": "volcanoes, eruptions, lava, Pompeii's volcano as geology",
+   "never": "earthquakes, diamonds, weather, climate change caused by people"
+  },
+  {
+   "id": "ammonite",
+   "shows": "a spiral ammonite fossil",
+   "fits": "fossils, prehistoric sea life, spirals in nature",
+   "never": "dinosaurs, snails, living sea shells, human remains"
+  },
+  {
+   "id": "raincloud",
+   "shows": "a rain cloud",
+   "fits": "rain, clouds, floods from rain, the water cycle",
+   "never": "snow, storms with lightning, sadness"
+  },
+  {
+   "id": "lightning",
+   "shows": "a dark cloud with a lightning bolt",
+   "fits": "lightning, thunder, storms",
+   "never": "electricity at home, batteries, rain only"
+  },
+  {
+   "id": "snowflake",
+   "shows": "a six-sided snowflake",
+   "fits": "snow, snowflakes, winter, ice crystals, freezing",
+   "never": "icebergs, frozen food, avalanches with deaths"
+  },
+  {
+   "id": "tornado",
+   "shows": "a grey tornado",
+   "fits": "tornadoes, extreme wind, how tornadoes form",
+   "never": "hurricanes at sea, rain, wars"
+  },
+  {
+   "id": "thermometer",
+   "shows": "a thermometer with red liquid",
+   "fits": "temperature, heat, climate change, heatwaves, fever, Celsius and Fahrenheit",
+   "never": "cold drinks, earthquakes, weather without temperature"
+  },
+  {
+   "id": "rainbow",
+   "shows": "a rainbow between two clouds",
+   "fits": "rainbows, colours of light, rain and sun",
+   "never": "LGBTQ rights, the sky being blue, promises in religion"
+  },
+  {
+   "id": "oceanliner",
+   "shows": "an ocean liner with four funnels",
+   "fits": "the Titanic, ocean liners, steamships, how big ships float",
+   "never": "sailing ships, warships, cruise holidays today, migrants at sea"
+  },
+  {
+   "id": "bigwave",
+   "shows": "a large curling blue wave",
+   "fits": "waves, tsunamis, surfing, the power of the sea",
+   "never": "tides, light or sound waves, rivers, floods in cities"
+  },
+  {
+   "id": "submarine",
+   "shows": "a yellow submarine",
+   "fits": "submarines, deep sea exploration, water pressure",
+   "never": "a submarine disaster, ships, sea animals"
+  },
+  {
+   "id": "lighthouse",
+   "shows": "a striped lighthouse shining",
+   "fits": "lighthouses, coasts, ships staying safe at night",
+   "never": "street lights, cities, the open sea"
+  },
+  {
+   "id": "coral",
+   "shows": "red branching coral",
+   "fits": "coral, reefs, coral bleaching",
+   "never": "trees, shells, fish in general"
+  },
+  {
+   "id": "seashell",
+   "shows": "a pink scallop shell",
+   "fits": "sea shells, beaches, molluscs",
+   "never": "snails on land, fossils, ships, the oil company"
+  },
+  {
+   "id": "sailingship",
+   "shows": "a wooden sailing ship with three masts",
+   "fits": "the age of sail, explorers by sea, pirates, trade by ship before 1850",
+   "never": "the Titanic, steamships, modern ships, the slave trade, submarines"
+  },
+  {
+   "id": "paintingframe",
+   "shows": "a framed landscape painting",
+   "fits": "paintings, museums, famous paintings, why art is valuable",
+   "never": "photography, music, one painting shown as if it were this one"
+  },
+  {
+   "id": "palette",
+   "shows": "a paint palette and brush",
+   "fits": "painting, colours in art, painters, pigments",
+   "never": "music, sculpture, film, make-up"
+  },
+  {
+   "id": "guitar",
+   "shows": "an acoustic guitar",
+   "fits": "guitars, string instruments, songs, chords",
+   "never": "pianos, orchestras, hearing"
+  },
+  {
+   "id": "pianokeys",
+   "shows": "piano keys",
+   "fits": "pianos, scales, notes, harmony, composers for keyboard",
+   "never": "guitars, computer keyboards, singing"
+  },
+  {
+   "id": "clapperboard",
+   "shows": "a film clapperboard",
+   "fits": "films, cinema, Hollywood, how movies are made",
+   "never": "theatre, television news, books"
+  },
+  {
+   "id": "masks",
+   "shows": "a laughing and a crying theatre mask",
+   "fits": "theatre, drama, comedy and tragedy, acting",
+   "never": "medical masks, depression, carnival in one named country"
+  },
+  {
+   "id": "gramophone",
+   "shows": "an old gramophone with a coloured ribbon",
+   "fits": "recorded music, records, history of music",
+   "never": "painting, live concerts, modern headphones, one named composer before 1877"
+  },
+  {
+   "id": "openbook",
+   "shows": "an open book",
+   "fits": "books, reading, stories, literature, dictionaries, libraries",
+   "never": "one named holy book, newspapers, laws"
+  },
+  {
+   "id": "speechbubbles",
+   "shows": "two speech bubbles",
+   "fits": "language, conversation, accents, slang, translation, spelling, why words sound as they do",
+   "never": "writing systems of the ancient world, one named language's script, social media"
+  },
+  {
+   "id": "quill",
+   "shows": "a quill pen in an ink pot",
+   "fits": "writing by hand, Shakespeare, poets, letters before 1850, constitutions",
+   "never": "modern writing, the invention of writing, birds"
+  },
+  {
+   "id": "door",
+   "shows": "an open door with light behind it",
+   "fits": "choices, free will, the unknown, big open questions",
+   "never": "houses, death and the afterlife, doors as objects"
+  },
+  {
+   "id": "stackedstones",
+   "shows": "balanced stones",
+   "fits": "balance, calm, stoicism, Buddhism as philosophy, patience",
+   "never": "geology, Stonehenge, graves"
+  },
+  {
+   "id": "hourglass",
+   "shows": "an hourglass",
+   "fits": "time, ageing, why time flies, patience, mortality as an idea",
+   "never": "clocks as machines, death of a person, sand"
+  },
+  {
+   "id": "handmirror",
+   "shows": "a hand mirror",
+   "fits": "identity, the self, reflections, mirrors, vanity",
+   "never": "consciousness claims about animals, telescopes"
+  },
+  {
+   "id": "maze",
+   "shows": "a maze",
+   "fits": "puzzles, decision making, logic, paradoxes, mazes",
+   "never": "brains, cities, games with a ball"
+  },
+  {
+   "id": "mindgarden",
+   "shows": "a head in profile with a night garden inside",
+   "fits": "dreams, imagination, consciousness, memory, thinking",
+   "never": "depression, anxiety, suicide, brain injury, gardening"
+  },
+  {
+   "id": "brain",
+   "shows": "a pink brain",
+   "fits": "the brain, memory, neurons, intelligence, brain myths",
+   "never": "depression as a personal worry, brain death, artificial intelligence"
+  },
+  {
+   "id": "magnifier",
+   "shows": "a magnifying glass",
+   "fits": "finding out, detectives, evidence, investigation, small things",
+   "never": "microscopes, stars, privacy"
+  },
+  {
+   "id": "oldkey",
+   "shows": "an old golden key",
+   "fits": "secrets, mysteries, keys, locks",
+   "never": "encryption, prisons, music keys, keyboards"
+  },
+  {
+   "id": "fruittree",
+   "shows": "a green tree with red fruit",
+   "fits": "trees, orchards, forests, why trees matter",
+   "never": "animals, the human body, autumn, deforestation, family trees"
+  },
+  {
+   "id": "ladybird",
+   "shows": "a red ladybird with spots",
+   "fits": "ladybirds, beetles, insects, garden insects",
+   "never": "all other animals, computer bugs, bees, spiders"
+  }
+ ]
+}
