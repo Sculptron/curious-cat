@@ -3,6 +3,7 @@ package com.sculptron.curiouscat;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.media.AudioManager;
 import android.speech.RecognizerIntent;
 import androidx.activity.result.ActivityResult;
@@ -54,6 +55,16 @@ public class CatPhonePlugin extends Plugin {
             if (said != null && !said.isEmpty()) text = said.get(0);
         }
         call.resolve(new JSObject().put("text", text));
+    }
+
+    /** Colours the window behind the page, so no black shows at its edges. */
+    @PluginMethod
+    public void paint(PluginCall call) {
+        int color = Color.parseColor(call.getString("color", "#2A1430"));
+        getBridge().executeOnMainThread(() -> {
+            getActivity().getWindow().getDecorView().setBackgroundColor(color);
+            call.resolve();
+        });
     }
 
     @PluginMethod

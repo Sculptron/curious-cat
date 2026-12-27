@@ -1,8 +1,6 @@
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
 import { art } from '../lib/art'
-import { dayKey } from '../lib/days'
 import { canListen, listen, softTap, tick } from '../lib/native'
-import { sparksFrom } from '../lib/sparks'
 import { useLook, useStore } from '../lib/store'
 import type { Picture } from '../lib/types'
 import { Btn, Cover, Field, H, Icon, LiveCat, LookSwitch, Quiet, Screen, Thumb, Yarn, t, u } from '../ui'
@@ -19,6 +17,7 @@ const MAX_QUESTION = 600
 export function AskBox({ onAsk, motion }: { onAsk: (q: string) => void; motion?: { cat?: CSSProperties; box?: CSSProperties; paws?: CSSProperties } }) {
   const [text, setText] = useState('')
   const [mic, setMic] = useState(false)
+  const { short } = useStore()
   const box = useRef<HTMLDivElement>(null)
   useEffect(() => void canListen().then(setMic), [])
 
@@ -38,7 +37,7 @@ export function AskBox({ onAsk, motion }: { onAsk: (q: string) => void; motion?:
       </div>
       <div ref={box} style={{ position: 'relative', margin: `0 ${u(-4)}`, ...motion?.box }}>
         <div style={{ borderRadius: 28, background: 'var(--card)', color: 'var(--cardfg)', boxShadow: '0 6px 0 var(--edge)', padding: `${u(26)} 16px 16px`, transition: 'background-color .7s' }}>
-          <Field label="Your question" value={text} onChange={setText} onEnter={ask} placeholder="Ask me anything" rows={2} max={MAX_QUESTION} style={{ fontSize: t(text.length > 46 ? 21 : 25), height: '2.6em', padding: '0 6px', outlineOffset: 6 }} />
+          <Field label="Your question" value={text} onChange={setText} onEnter={ask} placeholder="Ask me anything" rows={2} max={MAX_QUESTION} style={{ fontSize: t(text.length > 46 ? 21 : 25), height: short ? '1.4em' : '2.6em', padding: '0 6px', outlineOffset: 6 }} />
           <div style={{ display: 'flex', gap: 10, marginTop: u(12) }}>
             {mic && (
               <button type="button" className="b square" aria-label="Say it out loud" style={{ background: 'var(--mic)' }} onClick={() => (tick(), void listen().then((said) => said && setText(said.slice(0, MAX_QUESTION))))}>
@@ -55,8 +54,9 @@ export function AskBox({ onAsk, motion }: { onAsk: (q: string) => void; motion?:
 }
 
 function Row({ pic, children, onClick }: { pic: Picture; children: ReactNode; onClick: () => void }) {
+  const { short } = useStore()
   return (
-    <button type="button" className="b" onClick={() => (tick(), onClick())} style={{ display: 'flex', alignItems: 'center', gap: 14, minHeight: t(64), padding: '7px 14px 7px 8px', borderRadius: 20, background: 'rgba(255,241,217,.15)', color: 'var(--cream)', fontSize: t(16), lineHeight: 1.25, fontWeight: 650, width: '100%' }}>
+    <button type="button" className="b" onClick={() => (tick(), onClick())} style={{ display: 'flex', alignItems: 'center', gap: 14, minHeight: t(short ? 58 : 64), padding: `${short ? 4 : 7}px 14px ${short ? 4 : 7}px 8px`, borderRadius: 20, background: 'rgba(255,241,217,.15)', color: 'var(--cream)', fontSize: t(16), lineHeight: 1.25, fontWeight: 650, width: '100%' }}>
       <Thumb pic={pic} size={50} radius={14} />
       <span style={{ flex: 1, minWidth: 0 }}>{children}</span>
     </button>
@@ -75,14 +75,26 @@ function Along({ part }: { part: number }) {
   )
 }
 
+/** Questions to start from. */
+export function Suggestions({ max, onAsk }: { max: number; onAsk: (q: string) => void }) {
+  const { journey, sparks } = useStore()
+  return sparks.home
+    .filter((s) => s.question !== journey?.question)
+    .slice(0, max)
+    .map((s) => (
+      <Row key={s.question} pic={s} onClick={() => onAsk(s.question)}>
+        {s.question}
+      </Row>
+    ))
+}
+
 export function Home(props: { welcome: boolean; onAsk: (q: string) => void; onCarryOn: () => void; onSparks: () => void; onSettings: () => void; onTab: (t: Tab) => void }) {
   const { welcome, onAsk, onCarryOn, onSparks, onSettings, onTab } = props
   const look = useLook()
-  const { journey, cards, now } = useStore()
-  const day = dayKey(now)
-  const seen = new Set(cards.map((c) => c.question))
-  // Short phones show one row fewer rather than making Home scroll.
-  const sparks = sparksFrom(day, seen).slice(0, (journey ? 1 : 2) - (window.innerHeight < 700 ? 1 : 0))
+  const { journey, short } = useStore()
+  // A half-done lesson takes a row of its own, and half a split screen has room for only one.
+  const low = window.innerHeight
+  const room = journey ? (low < 520 ? 0 : 1) : low < 600 ? 1 : 2
   // The short welcome: yarn rolls by, the card slides up, the cat pops up behind it.
   const go = (animation: string): CSSProperties | undefined => (welcome ? { animation: `${animation} backwards` } : undefined)
 
@@ -107,7 +119,7 @@ export function Home(props: { welcome: boolean; onAsk: (q: string) => void; onCa
         <LookSwitch look={look} />
       </div>
       <div className="mid" style={{ marginTop: u(12), ...go('rise .5s .35s ease-out') }}>
-        <H s={38}>What are you wondering?</H>
+        <H s={short ? 27 : 38}>What are you wondering?</H>
       </div>
       <AskBox onAsk={onAsk} motion={{ cat: go('popup .5s .75s cubic-bezier(.3,1.5,.5,1)'), box: go('slideup .6s cubic-bezier(.2,1.1,.4,1)'), paws: go('fade .15s 1.15s linear') }} />
       <div className="push" />
@@ -118,11 +130,7 @@ export function Home(props: { welcome: boolean; onAsk: (q: string) => void; onCa
             <Along part={journey.lesson ? Math.min(1, (journey.step + 0.5) / (journey.lesson.cards.length + 1.5)) : 0.03} />
           </Row>
         )}
-        {sparks.map((s) => (
-          <Row key={s.question} pic={s} onClick={() => onAsk(s.question)}>
-            {s.question}
-          </Row>
-        ))}
+        <Suggestions max={room} onAsk={onAsk} />
         <Quiet onClick={onSparks} style={{ color: 'var(--cream)', minHeight: 44 }}>
           <Icon name="up" size={18} />
           More to wonder about

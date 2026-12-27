@@ -1,8 +1,8 @@
 import { type CSSProperties, useEffect, useState } from 'react'
 import { art } from '../lib/art'
 import { useLook } from '../lib/store'
-import { Cover, H, LookSwitch, P, Quiet, Screen, Yarn, u } from '../ui'
-import { AskBox, HOME_BG, HOME_VARS } from './Home'
+import { Cover, H, LookSwitch, P, Quiet, Screen, Sides, Yarn, u } from '../ui'
+import { AskBox, HOME_BG, HOME_VARS, Suggestions } from './Home'
 
 const QUESTION_MARK = 'M195 500C195 440 262 420 272 352C282 280 236 238 190 240C146 242 116 272 112 316'
 /** Seconds into the intro when the question box arrives. */
@@ -24,7 +24,11 @@ function Film({ onSkip }: { onSkip: () => void }) {
     <>
       <div className="cover middle">
         <img className="fill" src={art('intro')} alt="" />
-        <img className="fill" src={art('home')} alt="" style={{ animation: 'fade 1.3s 3s ease-in-out backwards' }} />
+        <Sides name="homen" />
+        <div className="fill" style={{ animation: 'fade 1.3s 3s ease-in-out backwards' }}>
+          <img className="fill" src={art('home')} alt="" />
+          <Sides name="home" />
+        </div>
         <div style={{ ...fill, transformOrigin: '50% 61.6%', animation: 'qout .5s 3.05s ease-in forwards' }}>
           <svg aria-hidden="true" viewBox="0 0 390 844" fill="none" strokeLinecap="round" style={{ ...fill, width: '100%', height: '100%' }}>
             <path {...stroke} stroke="#A93A44" strokeWidth={20} transform="translate(2 5)" />
@@ -35,7 +39,7 @@ function Film({ onSkip }: { onSkip: () => void }) {
         <div style={{ ...fill, animation: 'ballhit .55s 3.05s ease-out both, fade .1s 3.5s linear reverse forwards' }}>
           <img src={art('yarn')} alt="" style={{ position: 'absolute', left: '43.3%', top: '62.8%', width: '13.4%', animation: 'ballin 1.15s cubic-bezier(.2,.7,.4,1) backwards' }} />
         </div>
-        <img src={art('cat-pounce')} alt="" style={{ position: 'absolute', left: '103%', top: '51%', width: '77%', animation: 'leap 1s 2.45s cubic-bezier(.4,.1,.6,1) backwards' }} />
+        <img src={art('cat-pounce')} alt="" style={{ position: 'absolute', left: '103%', top: '51%', width: '77%', opacity: 0, animation: 'leap 1s 2.45s cubic-bezier(.4,.1,.6,1) backwards' }} />
         {say(
           'Hi. I’m the Curious Cat.',
           3.7,
@@ -84,12 +88,16 @@ export function Launch({ onAsk }: { onAsk: (q: string) => void }) {
         <H s={33}>What have you been wondering about?</H>
       </div>
       <AskBox onAsk={onAsk} motion={{ cat: go('popup .55s .35s'), box: go('slideup .55s 0s'), paws: go('fade .2s .75s') }} />
-      <div className="mid cream" style={{ marginTop: u(34), ...go('rise .55s .6s') }}>
-        <P s={17} style={{ fontWeight: 650 }}>
-          No account needed. Your cards are saved on this phone.
-        </P>
-      </div>
       <div className="push" />
+      <div className="rows" style={{ display: 'flex', flexDirection: 'column', gap: u(9), margin: `0 ${u(-4)}`, ...go('rise .55s .6s') }}>
+        <P s={16} className="mid cream" style={{ fontWeight: 650, marginBottom: u(4) }}>
+          Or start with one of these
+        </P>
+        <Suggestions max={window.innerHeight < 700 ? 1 : 2} onAsk={onAsk} />
+      </div>
+      <P s={14} className="mid cream" style={{ fontWeight: 600, marginTop: u(14) }}>
+        No account needed. Your cards are saved on this phone.
+      </P>
       <Quiet onClick={() => (setSkipped(false), setFilm(true))} style={{ color: 'var(--cream)' }}>
         <Yarn size="22px" />
         Watch it again

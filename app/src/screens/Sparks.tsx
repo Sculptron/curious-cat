@@ -1,50 +1,61 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SUBJECTS } from '../lib/art'
-import { dayKey } from '../lib/days'
-import { setBars } from '../lib/native'
-import { sparksFrom } from '../lib/sparks'
+import { setBars, tick } from '../lib/native'
 import { getState } from '../lib/store'
 import { Btn, Close, H, Icon, Scene, t, u } from '../ui'
 
-/** Full-screen questions to swipe through. */
+/** Three questions side by side. New ones come each time the app is opened. */
 export function Sparks({ onAsk, onClose }: { onAsk: (q: string) => void; onClose: () => void }) {
-  const [sparks] = useState(() => sparksFrom(dayKey(Date.now()), new Set(getState().cards.map((c) => c.question))))
+  const [sparks] = useState(() => getState().sparks.more)
   const [at, setAt] = useState(0)
+  const row = useRef<HTMLDivElement>(null)
   const dark = SUBJECTS[sparks[at].subject].title === 'dark'
-  useEffect(() => setBars(!dark), [dark])
+  useEffect(() => setBars(!dark, SUBJECTS[sparks[at].subject].back), [dark, sparks, at])
+  const go = (to: number) => {
+    tick()
+    row.current?.scrollTo({ left: to * row.current.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+  }
+  const arrow = (to: number, label: string, icon: 'back' | 'right') => (
+    <button type="button" className="icon" aria-label={label} onClick={() => go(to)} style={{ visibility: sparks[to] ? 'visible' : 'hidden' }}>
+      <Icon name={icon} size={26} />
+    </button>
+  )
   return (
     <main className="screen eve" style={{ background: '#120F33' }}>
       <div
-        onScroll={(e) => setAt(Math.min(sparks.length - 1, Math.max(0, Math.round(e.currentTarget.scrollTop / e.currentTarget.clientHeight))))}
-        style={{ position: 'absolute', inset: 0, overflow: 'hidden auto', scrollSnapType: 'y mandatory', scrollbarWidth: 'none', overscrollBehavior: 'contain' }}
+        ref={row}
+        className="across"
+        onScroll={(e) => setAt(Math.min(sparks.length - 1, Math.max(0, Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))))}
       >
-        {sparks.map((s, i) => {
-          const ink = SUBJECTS[s.subject].title === 'dark' ? 'var(--ink)' : 'var(--cream)'
-          return (
-            <section key={s.question} style={{ position: 'relative', height: '100%', overflow: 'hidden', scrollSnapAlign: 'start', scrollSnapStop: 'always' }}>
-              {Math.abs(i - at) < 3 && <Scene pic={s} />}
-              <div className="body" style={{ color: ink }}>
-                <H s={35} className="mid" style={{ marginTop: u(58) }}>
-                  {s.question}
-                </H>
-                <div className="push" />
-                <Btn onClick={() => onAsk(s.question)}>Find out</Btn>
-                <div className="cream" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 48, fontSize: t(15), fontWeight: 650 }}>
-                  {i < sparks.length - 1 ? (
-                    <>
-                      <Icon name="up" size={18} />
-                      Swipe for another
-                    </>
-                  ) : (
-                    'That’s all of them, for now'
-                  )}
-                </div>
-              </div>
-            </section>
-          )
-        })}
+        {sparks.map((s, i) => (
+          <section key={s.question} aria-label={`Question ${i + 1} of ${sparks.length}`} inert={i !== at}>
+            <Scene pic={s} />
+            <div className="body" style={{ color: SUBJECTS[s.subject].title === 'dark' ? 'var(--ink)' : 'var(--cream)' }}>
+              <H s={35} className="mid" style={{ marginTop: u(58) }}>
+                {s.question}
+              </H>
+            </div>
+          </section>
+        ))}
       </div>
-      <div style={{ position: 'absolute', left: u(10), top: 'var(--top)', color: dark ? 'var(--ink)' : 'var(--cream)' }}>
+      <div className="cream" style={{ position: 'absolute', left: 'var(--side)', right: 'var(--side)', bottom: `calc(var(--bottom) + ${u(12)})`, padding: `0 ${u(10)}` }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: u(6) }}>
+          {arrow(at - 1, 'The question before', 'back')}
+          <Btn style={{ flex: 1 }} onClick={() => onAsk(sparks[at].question)}>
+            Find out
+          </Btn>
+          {arrow(at + 1, 'Another question', 'right')}
+        </div>
+        <div className="mid" style={{ fontSize: t(15), fontWeight: 650, marginTop: u(14) }}>
+          <div className="dots" aria-hidden="true">
+            {sparks.map((s, i) => (
+              <i key={s.question} className={i === at ? 'on' : ''} />
+            ))}
+          </div>
+          {at === sparks.length - 1 ? 'New ones next time' : 'Swipe for another'}
+        </div>
+      </div>
+      <div style={{ position: 'absolute', left: `calc(var(--side) + ${u(10)})`, top: 'var(--top)', color: dark ? 'var(--ink)' : 'var(--cream)' }}>
         <Close onClick={onClose} label="Back to the start" />
       </div>
     </main>

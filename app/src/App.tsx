@@ -2,9 +2,10 @@ import { App as Phone } from '@capacitor/app'
 import { Capacitor } from '@capacitor/core'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { dayKey, dueCard, giftTime } from './lib/days'
+import { fit } from './lib/fit'
 import type { Trouble } from './lib/lesson'
 import { cancelGift, scheduleGift } from './lib/native'
-import { finishIntro, getState, keepCard, load, patchJourney, setGift, setJourney, touchClock, useStore } from './lib/store'
+import { finishIntro, getState, keepCard, load, patchJourney, setGift, setJourney, setShort, sleep, touchClock, wake, useStore } from './lib/store'
 import type { KeptCard } from './lib/types'
 import { Build, LostThread, NoLesson } from './screens/Build'
 import { shownPicture } from './lib/art'
@@ -42,29 +43,40 @@ function firstScreen(): At {
   return { screen: 'home', welcome: true }
 }
 
-/** Sizes one drawing-board pixel for this phone. See the top of app.css. */
+/** Sizes one drawing-board pixel for this screen. See the top of app.css. */
 function useBoard(frame: React.RefObject<HTMLDivElement | null>) {
-  const tallest = useRef({ width: 0, height: 0 })
+  const settled = useRef({ width: 0, height: 0 })
   useLayoutEffect(() => {
     const el = frame.current
     if (!el) return
+    let later = 0
     const measure = () => {
       const { clientWidth: width, clientHeight: height } = el
       if (!width || !height) return
+      const field = document.activeElement?.tagName === 'TEXTAREA' ? document.activeElement : null
+      const last = settled.current
+      window.clearTimeout(later)
       // The keyboard makes the frame shorter. Pictures should not shrink with it.
-      const best = tallest.current
-      if (best.width !== width || height > best.height) tallest.current = { width, height }
-      const h = tallest.current.height
-      const typing = height < h * 0.8
-      el.classList.toggle('typing', typing)
-      if (typing && document.activeElement?.tagName === 'TEXTAREA') requestAnimationFrame(() => document.activeElement?.scrollIntoView({ block: 'center' }))
-      const unit = Math.min(width / 390, h / 844)
-      const cover = Math.max(width / 390, h / 844)
+      const short = last.width === width && height < last.height * 0.8
+      if (!short) settled.current = { width, height }
+      // Shorter with nothing to type in is a split screen, once the keyboard has had time to go.
+      else if (!field)
+        later = window.setTimeout(() => {
+          settled.current = { width: 0, height: 0 }
+          measure()
+        }, 700)
+      const h = settled.current.height
+      el.classList.toggle('typing', short)
+      if (short && field) requestAnimationFrame(() => field.scrollIntoView({ block: 'center' }))
+      const { unit, type, column, cover, short: low } = fit(width, h)
+      setShort(low)
       const set = (name: string, px: number) => el.style.setProperty(name, `${px}px`)
       set('--u', unit)
-      set('--t', Math.min(1.08, Math.max(0.84, unit * 0.5 + (width / 390) * 0.5)))
-      set('--fw', width)
+      set('--t', type)
+      set('--col', column)
+      set('--side', (width - column) / 2)
       set('--cw', cover * 390)
+      el.classList.toggle('wide', width > cover * 390 + 1)
       set('--ch', cover * 844)
       set('--cx', (width - cover * 390) / 2)
       set('--cy', (h - cover * 844) / 2)
@@ -72,7 +84,10 @@ function useBoard(frame: React.RefObject<HTMLDivElement | null>) {
     measure()
     const watch = new ResizeObserver(measure)
     watch.observe(el)
-    return () => watch.disconnect()
+    return () => {
+      watch.disconnect()
+      window.clearTimeout(later)
+    }
   }, [frame])
 }
 
@@ -85,11 +100,11 @@ export default function App() {
   useEffect(() => {
     void load().then(() => setAt(firstScreen()))
     const clock = setInterval(touchClock, 60_000)
-    const wake = () => document.visibilityState === 'visible' && touchClock()
-    document.addEventListener('visibilitychange', wake)
+    const turn = () => (document.visibilityState === 'visible' ? wake() : sleep())
+    document.addEventListener('visibilitychange', turn)
     return () => {
       clearInterval(clock)
-      document.removeEventListener('visibilitychange', wake)
+      document.removeEventListener('visibilitychange', turn)
     }
   }, [])
 

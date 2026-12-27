@@ -22,9 +22,15 @@ export function revealPulses() {
 }
 
 // ---------- status bar ----------
-/** `dark` screens get light clock and battery icons. */
-export function setBars(dark: boolean) {
-  if (onPhone) quietly(SystemBars.setStyle({ style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light }))
+/**
+ * `dark` screens get light clock and battery icons. `paint` goes behind the
+ * page, where older phones would show a black strip under those icons.
+ */
+export function setBars(dark: boolean, paint = '') {
+  if (!onPhone) return
+  quietly(SystemBars.setStyle({ style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light }))
+  const [color] = paint.match(/#[0-9a-f]{6}/i) ?? []
+  if (color) quietly(CatPhone.paint({ color }))
 }
 
 // ---------- our own small plugin ----------
@@ -33,6 +39,7 @@ interface CatPlugin {
   quiet(): Promise<{ quiet: boolean }>
   canListen(): Promise<{ available: boolean }>
   listen(options: { prompt: string }): Promise<{ text: string }>
+  paint(options: { color: string }): Promise<void>
 }
 const CatPhone = registerPlugin<CatPlugin>('CatPhone')
 

@@ -48,18 +48,40 @@ export function WorldMap({ onTab, onSubject }: { onTab: (t: Tab) => void; onSubj
     d += `${i === 1 ? `M${x0} ${y0 + 26}` : ''}C${x0 + (x1 - x0) * 0.2} ${y0 + 78} ${x1 - (x1 - x0) * 0.1} ${y1 - 20} ${x1} ${y1 + 26}`
   }
 
+  // Keeps the tabs readable over whatever lies behind them.
+  const shade = <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: `calc(var(--bottom) + 100px)`, background: `linear-gradient(transparent, ${eve ? '#15123A' : '#17516C'} 40%)`, pointerEvents: 'none' }} />
+
   return (
     <Screen
       bg={eve ? 'linear-gradient(#292560,#15123A)' : 'linear-gradient(#2E8296,#17516C)'}
       look={look}
       darkTop
       nav
-      style={{ paddingLeft: 0, paddingRight: 0 }}
-      behind={islands.length === 0 && <Cover name="mapnew" night="mapnewn" look={look} />}
+      style={{ paddingLeft: 'var(--side)', paddingRight: 'var(--side)' }}
+      behind={
+        islands.length === 0 && (
+          <>
+            <Cover name="mapnew" night="mapnewn" look={look} />
+            {shade}
+            {/* Placed on the picture, so the cat always stands on its island. */}
+            <div className="cover cream mid">
+              <Cat pose="hat" size={188} style={{ position: 'absolute', left: '50%', bottom: '51%', width: '48.2%', height: 'calc(var(--cw) * .482)', translate: '-50% 0' }} />
+              <div style={{ position: 'absolute', left: 0, right: 0, top: '53.4%' }}>
+                <H s={29} as="h2">
+                  Nothing out here yet.
+                </H>
+                <P s={17} style={{ marginTop: u(8), fontWeight: 600 }}>
+                  Each new subject adds an island.
+                </P>
+              </div>
+            </div>
+          </>
+        )
+      }
       over={
         <>
-          {islands.length > 0 && <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: `calc(var(--bottom) + 100px)`, background: `linear-gradient(transparent, ${eve ? '#15123A' : '#17516C'} 40%)`, pointerEvents: 'none' }} />}
-          <div className="cream" style={{ display: 'flex', gap: 6, alignItems: 'center', padding: `var(--top) ${u(14)} ${u(22)} ${u(24)}`, position: 'absolute', left: 0, right: 0, top: 0, background: islands.length ? `linear-gradient(${eve ? '#292560' : '#2E8296'} 72%, transparent)` : undefined, '--fg': 'var(--cream)', '--track': 'rgba(11,30,52,.45)' } as React.CSSProperties}>
+          {islands.length > 0 && shade}
+          <div className="cream" style={{ display: 'flex', gap: 6, alignItems: 'center', padding: `var(--top) calc(var(--side) + ${u(14)}) ${u(22)} calc(var(--side) + ${u(24)})`, position: 'absolute', left: 0, right: 0, top: 0, background: islands.length ? `linear-gradient(${eve ? '#292560' : '#2E8296'} 72%, transparent)` : undefined, '--fg': 'var(--cream)', '--track': 'rgba(11,30,52,.45)' } as React.CSSProperties}>
             <H s={34} style={{ marginRight: 'auto' }}>
               Your map
             </H>
@@ -76,15 +98,7 @@ export function WorldMap({ onTab, onSubject }: { onTab: (t: Tab) => void; onSubj
     >
       <div style={{ height: 48 }} />
       {islands.length === 0 ? (
-        <div className="cream mid" style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: `0 ${u(24)}` }}>
-          <Cat pose="hat" size={188} style={{ marginTop: u(140) }} />
-          <H s={29} as="h2" style={{ marginTop: u(58) }}>
-            Nothing out here yet.
-          </H>
-          <P s={17} style={{ marginTop: u(8), fontWeight: 600 }}>
-            Each new subject adds an island.
-          </P>
-          <div className="push" />
+        <div style={{ marginTop: 'auto', padding: `0 ${u(24)}` }}>
           <Btn onClick={() => onTab('ask')}>Ask something</Btn>
         </div>
       ) : list ? (

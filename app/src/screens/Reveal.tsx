@@ -157,7 +157,7 @@ export function Reveal({ card, onDone }: { card: KeptCard; onDone: () => void })
         open && (
           <>
             {!calm && <Confetti key={run} />}
-            <div style={{ position: 'absolute', left: u(-22), top: `calc(var(--top) + ${u(502)})`, width: u(150), height: u(150), overflow: 'hidden', pointerEvents: 'none' }}>
+            <div style={{ position: 'absolute', left: `calc(var(--side) + ${u(-22)})`, top: `calc(var(--top) + ${u(502)})`, width: u(150), height: u(150), overflow: 'hidden', pointerEvents: 'none' }}>
               <div style={{ animation: calm ? 'fade 1s 1.6s ease-out both' : 'hop .7s 2.1s cubic-bezier(.3,1.2,.5,1) both' }}>{calm ? <LiveCat pose="calm" size={140} /> : <Cat pose="delighted" size={150} />}</div>
             </div>
           </>

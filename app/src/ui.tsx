@@ -23,7 +23,7 @@ export function Screen(props: {
   style?: CSSProperties
 }) {
   const { bg, look = 'eve', darkTop = look === 'eve', vars, behind, over, nav, children, style } = props
-  useEffect(() => setBars(darkTop), [darkTop])
+  useEffect(() => setBars(darkTop, bg), [darkTop, bg])
   return (
     <main className={`screen ${look}`} style={{ '--bg': bg, ...vars } as CSSProperties}>
       {behind}
@@ -35,11 +35,35 @@ export function Screen(props: {
   )
 }
 
+/**
+ * What lies beyond a full-screen picture when the screen is wider than it: the
+ * same land, mirrored over and over so the hills meet. Hidden on phones.
+ */
+export function Sides({ name, style }: { name: string; style?: CSSProperties }) {
+  if (name === 'reveal') return <img className="sides burst" src={art('x-reveal')} alt="" loading="lazy" />
+  return (
+    <div className="sides" style={style}>
+      <img className="rim" src={art(`x-${name}`)} alt="" loading="lazy" />
+      {[-3, -2, -1, 1, 2, 3].map((i) => (
+        <img key={i} src={art(`x-${name}`)} alt="" loading="lazy" style={{ left: `${i * 100}%`, transform: i % 2 ? 'scaleX(-1)' : undefined }} />
+      ))}
+    </div>
+  )
+}
+
 export function Cover({ name, look, night, dusk }: { name: string; look?: Look; night?: string; dusk?: boolean }) {
+  const nightly: CSSProperties = { opacity: look === 'eve' ? 1 : 0, animation: dusk ? 'fade .9s ease-in-out' : undefined }
   return (
     <div className="cover">
+      {name === 'reveal' && <Sides name={name} />}
       <img className="fill" src={art(name)} alt="" />
-      {night && <img className="fill night" src={art(night)} alt="" style={{ opacity: look === 'eve' ? 1 : 0, animation: dusk ? 'fade .9s ease-in-out' : undefined }} />}
+      {name !== 'reveal' && <Sides name={name} />}
+      {night && (
+        <div className="fill night" style={nightly}>
+          <img className="fill" src={art(night)} alt="" />
+          <Sides name={night} />
+        </div>
+      )}
     </div>
   )
 }
@@ -241,6 +265,7 @@ export function Scene({ pic }: { pic: Picture }) {
   return (
     <div className="cover middle">
       <img className="fill" src={art(`s-${k}-${pic.object ? 'ob' : 'plain'}`)} alt="" />
+      <Sides name={`s-${k}`} />
       <Standing pic={pic} frame="scene" />
       {pic.object && <img className="fill" src={art(`s-${k}-front`)} alt="" />}
     </div>

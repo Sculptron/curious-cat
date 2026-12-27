@@ -2,6 +2,7 @@ import { Preferences } from '@capacitor/preferences'
 import { useSyncExternalStore } from 'react'
 import { DAY_MS, SILVER_AFTER_DAYS, dayKey } from './days'
 import { type PickedLook, currentLook, phoneZone, sunLook } from './look'
+import { type Deal, HOME_SPARKS, MORE_SPARKS, pickSparks } from './sparks'
 import type { Journey, KeptCard, Settings } from './types'
 
 // Everything the app remembers lives on the phone: one entry for the small
@@ -22,11 +23,16 @@ interface Saved {
   gift: Gift | null
   journey: Journey | null
   settings: Settings
+  /** Suggested questions already offered, so each opening brings new ones. */
+  shown: string[]
 }
 
 export interface State extends Saved {
   ready: boolean
   cards: KeptCard[]
+  sparks: Deal
+  /** The screen is too low for Home at its usual size. */
+  short: boolean
   /** Moves once a minute, so the evening look comes on while the app is open. */
   now: number
 }
@@ -39,7 +45,10 @@ let state: State = {
   gift: null,
   journey: null,
   settings: { level: 'novice', sounds: false, touch: true },
+  shown: [],
   cards: [],
+  sparks: { home: [], more: [] },
+  short: false,
   now: Date.now(),
 }
 const listeners = new Set<() => void>()
@@ -65,8 +74,8 @@ function write(key: string, value: unknown) {
 }
 function save(next: Partial<Saved>) {
   set(next)
-  const { introSeen, look, days, gift, journey, settings } = state
-  write(STATE_KEY, { introSeen, look, days, gift, journey, settings } satisfies Saved)
+  const { introSeen, look, days, gift, journey, settings, shown } = state
+  write(STATE_KEY, { introSeen, look, days, gift, journey, settings, shown } satisfies Saved)
 }
 function saveCard(card: KeptCard) {
   const others = state.cards.filter((c) => c.id !== card.id)
@@ -93,11 +102,46 @@ export async function load() {
     const good = cards.filter((c): c is KeptCard => !!c?.lesson)
     set({ ...saved, settings: { ...state.settings, ...saved?.settings }, cards: good.sort((a, b) => a.madeAt - b.madeAt) })
   } finally {
+    dealSparks()
     set({ ready: true, now: Date.now() })
   }
 }
 
+export const setShort = (short: boolean) => {
+  if (short !== state.short) set({ short })
+}
 export const touchClock = () => set({ now: Date.now() })
+
+// ---------- questions to start from ----------
+/** Android keeps the app alive for days, so coming back after this long counts as opening it. */
+const AWAY_MS = 30 * 60_000
+let asleepSince = 0
+
+function pick(count: number) {
+  const { picked, shown } = pickSparks(count, new Set(state.cards.map((c) => c.question)), state.shown)
+  save({ shown })
+  return picked
+}
+function dealSparks() {
+  const picked = pick(HOME_SPARKS + MORE_SPARKS)
+  set({ sparks: { home: picked.slice(0, HOME_SPARKS), more: picked.slice(HOME_SPARKS) } })
+}
+/** An answered question makes room for a new one. */
+function replaceSpark(question: string) {
+  const { home, more } = state.sparks
+  if (![...home, ...more].some((s) => s.question === question)) return
+  const [next] = pick(1)
+  const swap = (s: (typeof home)[number]) => (s.question === question ? next : s)
+  set({ sparks: { home: home.map(swap), more: more.map(swap) } })
+}
+export const sleep = () => {
+  asleepSince = Date.now()
+}
+export function wake() {
+  if (state.ready && asleepSince && Date.now() - asleepSince > AWAY_MS) dealSparks()
+  asleepSince = 0
+  touchClock()
+}
 
 // ---------- day and evening ----------
 export const useLook = () => {
@@ -147,6 +191,7 @@ export function keepCard(): KeptCard | null {
     days: days.includes(today) ? days : [...days, today],
     gift: { question: card.lesson.gift, day: today },
   })
+  replaceSpark(card.question)
   return card
 }
 

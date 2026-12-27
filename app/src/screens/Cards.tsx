@@ -7,7 +7,7 @@ import { many } from './Map'
 import { Nav, type Tab } from './Nav'
 
 /** Two cards side by side, with 24 at the edges and 18 between them. */
-const HALF = `calc((var(--fw) - ${u(66)}) / 2)`
+const HALF = `calc((var(--col) - ${u(66)}) / 2)`
 
 export function Cards({ subject, onSubject, onTab, onOpen }: { subject: string | null; onSubject: (k: string | null) => void; onTab: (t: Tab) => void; onOpen: (c: KeptCard) => void }) {
   const { cards, days } = useStore()

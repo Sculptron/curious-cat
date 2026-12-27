@@ -1,7 +1,8 @@
 /*
   --u is the size of one drawing-board pixel (390 x 844) on this phone, for
   pictures. --t is the same for words, but never shrinks below what is readable.
-  Both are set in App.tsx.
+  --col is how wide the words and buttons are, and --side what is left on each
+  side of them on a wide screen. All of them are set in App.tsx.
 */
 :root {
   --ink: #3a1b33;
@@ -76,8 +77,6 @@ p {
   position: relative;
   height: 100vh;
   height: 100dvh;
-  max-width: 430px;
-  margin: 0 auto;
   overflow: hidden;
   background: #2a1430;
 }
@@ -122,7 +121,7 @@ p {
   overflow: hidden auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
-  padding: var(--top) calc(24 * var(--u)) calc(var(--bottom) + 12 * var(--u));
+  padding: var(--top) calc(var(--side) + 24 * var(--u)) calc(var(--bottom) + 12 * var(--u));
 }
 .body::-webkit-scrollbar {
   display: none;
@@ -154,6 +153,35 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+/* The land beyond a picture, only on screens wider than it. */
+.sides {
+  display: none;
+}
+.wide .sides {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.sides img {
+  position: absolute;
+  top: 0;
+  /* A hair wider on both sides, so no line shows where two meet. */
+  width: calc(100% + 2px);
+  margin-left: -1px;
+  height: 100%;
+}
+.sides .rim {
+  left: 0;
+  width: 100%;
+  margin: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent 10%, transparent 90%, #000);
+  mask-image: linear-gradient(90deg, #000, transparent 10%, transparent 90%, #000);
+}
+.wide .sides.burst {
+  inset: 0 auto auto -150%;
+  width: 400%;
+  height: 100%;
 }
 .night {
   transition: opacity 0.9s ease-in-out;
@@ -378,7 +406,7 @@ p {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 0 28px var(--bottom);
+  padding: 0 calc(var(--side) + 28px) var(--bottom);
   display: flex;
   color: var(--cream);
 }
@@ -717,7 +745,12 @@ p {
 
 /* ---------- launch ---------- */
 @keyframes ballin {
+  /* On a wide screen the picture has no edge to roll in from, so it fades in. */
+  8% {
+    opacity: 1;
+  }
   0% {
+    opacity: 0;
     left: -18%;
     top: 75.8%;
     transform: rotate(-900deg);
@@ -747,7 +780,12 @@ p {
   }
 }
 @keyframes leap {
+  6%,
+  94% {
+    opacity: 1;
+  }
   0% {
+    opacity: 0;
     left: -85%;
     top: 66%;
     transform: rotate(-16deg);
@@ -758,6 +796,7 @@ p {
     transform: rotate(-6deg);
   }
   100% {
+    opacity: 0;
     left: 103%;
     top: 51%;
     transform: rotate(16deg);
@@ -851,4 +890,48 @@ p {
   background: var(--card);
   box-shadow: 0 5px 0 var(--edge);
   color: var(--cardfg);
+}
+
+/* ---------- three questions side by side ---------- */
+.across {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+/* A scroll area of its own would swallow the sideways swipe. */
+.across .body {
+  overflow: visible;
+}
+.across > section {
+  position: relative;
+  flex: none;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: currentColor;
+  opacity: 0.45;
+  transition:
+    width 0.25s,
+    opacity 0.25s;
+}
+.dots i.on {
+  width: 22px;
+  opacity: 1;
 }
