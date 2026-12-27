@@ -15,13 +15,14 @@ export function twoLines(text: string, max: number): string[] {
 
 const CURRENCY = /^[$£€¥₹]/
 
-/** 1234.5 and "km" become "1,234.5 km"; "%", "°C" and "x" sit close to the number. */
+/** 1234.5 and "km" become "1,234.5 km"; "%", "°C" and "x" sit close to the number; pH comes first. */
 export function withUnit(value: number, unit: string): string {
   const u = unit.trim()
   // Years are the one kind of number that never takes a comma.
   const number = Math.abs(value).toLocaleString('en-GB', { maximumFractionDigits: 3 })
   const sign = value < 0 ? '−' : ''
   if (!u) return sign + number
+  if (u === 'pH') return `pH ${sign}${number}`
   if (CURRENCY.test(u)) return `${sign}${u[0]}${number}${u.slice(1) ? ` ${u.slice(1).trim()}` : ''}`
   return /^(%|°|x\b|×)/.test(u) ? `${sign}${number}${u}` : `${sign}${number} ${u}`
 }

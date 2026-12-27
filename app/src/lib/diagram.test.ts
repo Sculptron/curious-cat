@@ -7,7 +7,7 @@ test('numbers read naturally with their unit', () => {
   assert.equal(withUnit(5.3, '%'), '5.3%')
   assert.equal(withUnit(-78, '°C'), '−78°C')
   assert.equal(withUnit(40, '$'), '$40')
-  assert.equal(withUnit(4, 'pH'), '4 pH')
+  assert.equal(withUnit(4, 'pH'), 'pH 4')
 })
 
 test('labels break into two even lines and lose nothing', () => {
