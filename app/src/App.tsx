@@ -55,6 +55,9 @@ function useBoard(frame: React.RefObject<HTMLDivElement | null>) {
       const best = tallest.current
       if (best.width !== width || height > best.height) tallest.current = { width, height }
       const h = tallest.current.height
+      const typing = height < h * 0.8
+      el.classList.toggle('typing', typing)
+      if (typing && document.activeElement?.tagName === 'TEXTAREA') requestAnimationFrame(() => document.activeElement?.scrollIntoView({ block: 'center' }))
       const unit = Math.min(width / 390, h / 844)
       const cover = Math.max(width / 390, h / 844)
       const set = (name: string, px: number) => el.style.setProperty(name, `${px}px`)

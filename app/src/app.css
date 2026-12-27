@@ -285,10 +285,6 @@ p {
   cursor: default;
   opacity: 1;
 }
-.nudge {
-  animation: nudge 0.4s ease-out;
-}
-
 /* ---------- top bar, thread, day and evening switch ---------- */
 .bar {
   display: flex;
@@ -405,6 +401,14 @@ p {
 .nav [aria-current] span {
   background: var(--coral);
   color: var(--ink);
+}
+/* The keyboard is up: give the room to what is being typed. */
+.typing .nav,
+.typing .rows {
+  display: none;
+}
+.typing .has-nav {
+  padding-bottom: 12px;
 }
 .has-nav {
   padding-bottom: calc(var(--bottom) + 62px + 12 * var(--u));
@@ -824,6 +828,11 @@ p {
   letter-spacing: 0;
   text-wrap: wrap;
   scrollbar-width: none;
+}
+/* The blinking line already shows where typing goes. */
+.field:focus-visible {
+  outline: none;
+  caret-color: var(--coral);
 }
 .field::placeholder {
   color: var(--ph);

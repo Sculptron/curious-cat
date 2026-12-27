@@ -19,7 +19,6 @@ const MAX_QUESTION = 600
 export function AskBox({ onAsk, motion }: { onAsk: (q: string) => void; motion?: { cat?: CSSProperties; box?: CSSProperties; paws?: CSSProperties } }) {
   const [text, setText] = useState('')
   const [mic, setMic] = useState(false)
-  const [nudge, setNudge] = useState(0)
   const box = useRef<HTMLDivElement>(null)
   useEffect(() => void canListen().then(setMic), [])
 
@@ -27,7 +26,7 @@ export function AskBox({ onAsk, motion }: { onAsk: (q: string) => void; motion?:
     const question = text.replace(/\s+/g, ' ').trim()
     if (question) return onAsk(question)
     softTap()
-    setNudge((n) => n + 1)
+    box.current?.animate({ transform: ['none', 'translateX(-7px)', 'translateX(5px)', 'none'] }, { duration: 400, easing: 'ease-out' })
     box.current?.querySelector('textarea')?.focus()
   }
   const paws = <img src={art('L-peek-arm')} alt="" style={{ position: 'absolute', left: '50%', top: u(-125), width: u(200), height: u(200), marginLeft: u(-100), pointerEvents: 'none', ...motion?.paws }} />
@@ -38,7 +37,7 @@ export function AskBox({ onAsk, motion }: { onAsk: (q: string) => void; motion?:
         <LiveCat pose="peek" size={200} />
       </div>
       <div ref={box} style={{ position: 'relative', margin: `0 ${u(-4)}`, ...motion?.box }}>
-        <div key={nudge} className={nudge ? 'nudge' : undefined} style={{ borderRadius: 28, background: 'var(--card)', color: 'var(--cardfg)', boxShadow: '0 6px 0 var(--edge)', padding: `${u(26)} 16px 16px`, transition: 'background-color .7s' }}>
+        <div style={{ borderRadius: 28, background: 'var(--card)', color: 'var(--cardfg)', boxShadow: '0 6px 0 var(--edge)', padding: `${u(26)} 16px 16px`, transition: 'background-color .7s' }}>
           <Field label="Your question" value={text} onChange={setText} onEnter={ask} placeholder="Ask me anything" rows={2} max={MAX_QUESTION} style={{ fontSize: t(text.length > 46 ? 21 : 25), height: '2.6em', padding: '0 6px', outlineOffset: 6 }} />
           <div style={{ display: 'flex', gap: 10, marginTop: u(12) }}>
             {mic && (
@@ -112,7 +111,7 @@ export function Home(props: { welcome: boolean; onAsk: (q: string) => void; onCa
       </div>
       <AskBox onAsk={onAsk} motion={{ cat: go('popup .5s .75s cubic-bezier(.3,1.5,.5,1)'), box: go('slideup .6s cubic-bezier(.2,1.1,.4,1)'), paws: go('fade .15s 1.15s linear') }} />
       <div className="push" />
-      <div style={{ display: 'flex', flexDirection: 'column', gap: u(9), margin: `0 ${u(-4)}`, ...go('rise .5s .7s ease-out') }}>
+      <div className="rows" style={{ display: 'flex', flexDirection: 'column', gap: u(9), margin: `0 ${u(-4)}`, ...go('rise .5s .7s ease-out') }}>
         {journey && (
           <Row pic={journey.picture ?? { subject: 'any', object: null }} onClick={onCarryOn}>
             <span style={{ display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Carry on: {journey.lesson?.title ?? journey.question}</span>

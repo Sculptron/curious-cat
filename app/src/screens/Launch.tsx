@@ -77,7 +77,7 @@ export function Launch({ onAsk }: { onAsk: (q: string) => void }) {
       bg={HOME_BG[look]}
       look={look}
       vars={HOME_VARS[look]}
-      behind={<Cover name="home" night="homen" look={look} />}
+      behind={<Cover name="home" night="homen" look={look} dusk={!skipped} />}
     >
       <LookSwitch look={look} style={{ alignSelf: 'flex-end', marginRight: u(-4), ...go('fade .55s .9s') }} />
       <div className="mid" style={{ marginTop: u(12), ...go('rise .55s 0s') }}>

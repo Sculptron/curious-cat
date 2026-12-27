@@ -18,6 +18,7 @@ export default defineConfig(({ mode }) => ({
         theme_color: '#EE9F6E',
         background_color: '#EE9F6E',
         display: 'standalone',
+        icons: [192, 512].map((n) => ({ src: `icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })),
       },
     }),
   ],

@@ -35,18 +35,21 @@ function Bars({ unit, items }: Extract<Data, { kind: 'bars' }>) {
   const col = (W - 32) / items.length
   const bar = Math.min(74, col - 16)
   const base = 262
-  const tall = 196
+  const tall = 190
   return (
     <>
       <rect x={16} y={base} width={W - 32} height={5} rx={2.5} fill={CREAM} opacity={0.75} />
       {items.map((item, i) => {
         const h = Math.max(4, (Math.abs(item.value) / top) * tall)
         const x = 16 + col * (i + 0.5)
+        const value = withUnit(item.value, unit)
+        // A long unit drops to a second line, above the bar.
+        const split = wide(value, 17) > col - 6
         return (
           <g key={i}>
             <rect x={x - bar / 2} y={base - h} width={bar} height={h} rx={Math.min(12, h / 2)} fill={FILLS[i % 4]} />
             <rect x={x - bar / 2} y={base - Math.min(h, 12)} width={bar} height={Math.min(h, 12)} fill={FILLS[i % 4]} />
-            <Words x={x} y={base - h - 15} text={withUnit(item.value, unit)} size={17} width={col - 6} />
+            <Words x={x} y={base - h - (split ? 24 : 15)} text={value} size={17} max={split ? 1 : 99} width={col - 6} />
             <Words x={x} y={base + 32} text={item.label} size={14.5} max={Math.floor(col / 8.4)} width={col - 8} weight={650} />
           </g>
         )

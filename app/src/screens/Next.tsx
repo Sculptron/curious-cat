@@ -33,7 +33,7 @@ export function Next({ card, onAsk, onDone }: { card: KeptCard; onAsk: (q: strin
       behind={<Cover name="closing" night="closingn" look={look} />}
     >
       <LookSwitch look={look} style={{ alignSelf: 'flex-end', marginRight: u(-4) }} />
-      <H s={34} className="mid" style={{ marginTop: u(12) }}>
+      <H s={34} className="mid" style={{ marginTop: u(8) }}>
         Which thread do you pull?
       </H>
       <div className="enter" style={{ display: 'flex', flexDirection: 'column', gap: u(14), margin: `${u(24)} ${u(-4)} 0` }}>

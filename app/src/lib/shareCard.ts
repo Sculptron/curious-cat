@@ -7,6 +7,9 @@ const EDGES = {
   gold: ['#FFE29A', '#D9962F', '#FFF1C4', '#C9802B', '#FFE29A'],
 }
 
+/** Where the head sits in its drawing. */
+const HEAD = { x: 132, y: 117, w: 528, h: 397 }
+
 const load = (name: string) =>
   new Promise<HTMLImageElement>((resolve, reject) => {
     const img = new Image()
@@ -35,6 +38,14 @@ function wrap(c: CanvasRenderingContext2D, text: string, width: number): string[
   return lines
 }
 
+/** The same number of lines, but as even as they go. */
+function balance(c: CanvasRenderingContext2D, text: string, width: number): string[] {
+  const count = wrap(c, text, width).length
+  let narrow = width
+  while (narrow > width * 0.5 && wrap(c, text, narrow - 12).length === count) narrow -= 12
+  return wrap(c, text, narrow)
+}
+
 /** Draws the kept card as a 1080 x 1440 picture for sharing. */
 export async function cardPicture(card: KeptCard): Promise<Blob> {
   const { lesson, edge } = card
@@ -42,11 +53,11 @@ export async function cardPicture(card: KeptCard): Promise<Blob> {
   const k = subjectKey(picture.subject)
   const obj = picture.object
   const [back, behind, front, object, cat] = await Promise.all([
-    load('reveal'),
+    load(lesson.serious ? 'quiet' : 'reveal'),
     load(`p-${k}-${obj ? 'ob' : 'plain'}`),
     obj ? load(`p-${k}-front`) : null,
     obj ? load(`o-${obj}`) : null,
-    load('cat-peek'),
+    load('L-peek-head'),
   ])
   await document.fonts.load("640 60px 'Fraunces Variable'").catch(() => {})
   await document.fonts.load("600 32px 'Plus Jakarta Sans Variable'").catch(() => {})
@@ -110,10 +121,10 @@ export async function cardPicture(card: KeptCard): Promise<Blob> {
   c.textBaseline = 'middle'
   const titleSize = lesson.title.length > 20 ? 60 : 68
   c.font = `680 ${titleSize}px 'Fraunces Variable', Georgia, serif`
-  const title = wrap(c, lesson.title, iw - 80)
+  const title = balance(c, lesson.title, iw - 80)
   const lineFont = "550 37px 'Plus Jakarta Sans Variable', system-ui, sans-serif"
   c.font = lineFont
-  const line = wrap(c, lesson.card_line, iw - 90)
+  const line = balance(c, lesson.card_line, iw - 90)
   const total = title.length * titleSize * 1.1 + 18 + line.length * 50
   let ty = foot + (ih - foot - total) / 2 - 4
   c.font = `680 ${titleSize}px 'Fraunces Variable', Georgia, serif`
@@ -131,14 +142,14 @@ export async function cardPicture(card: KeptCard): Promise<Blob> {
   }
   c.restore()
 
-  // Signed by the cat, peeking up from the bottom edge.
+  // Signed by the cat.
   c.fillStyle = '#FFF1D9'
   c.textAlign = 'left'
   c.font = "640 46px 'Fraunces Variable', Georgia, serif"
   const name = 'Curious Cat'
   const nw = c.measureText(name).width
   const left = (W - nw - 110) / 2
-  if (!lesson.serious) c.drawImage(cat, 180, 60, 440, 440, left - 6, 1312, 104, 104)
+  if (!lesson.serious) c.drawImage(cat, HEAD.x, HEAD.y, HEAD.w, HEAD.h, left - 14, 1306, 118, (118 * HEAD.h) / HEAD.w)
   c.fillText(name, lesson.serious ? (W - nw) / 2 : left + 112, 1366)
 
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('No picture'))), 'image/png'))

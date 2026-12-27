@@ -35,11 +35,11 @@ export function Screen(props: {
   )
 }
 
-export function Cover({ name, look, night }: { name: string; look?: Look; night?: string }) {
+export function Cover({ name, look, night, dusk }: { name: string; look?: Look; night?: string; dusk?: boolean }) {
   return (
     <div className="cover">
       <img className="fill" src={art(name)} alt="" />
-      {night && <img className="fill night" src={art(night)} alt="" style={{ opacity: look === 'eve' ? 1 : 0 }} />}
+      {night && <img className="fill night" src={art(night)} alt="" style={{ opacity: look === 'eve' ? 1 : 0, animation: dusk ? 'fade .9s ease-in-out' : undefined }} />}
     </div>
   )
 }
