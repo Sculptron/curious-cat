@@ -4,12 +4,15 @@ import { Haptics, ImpactStyle } from '@capacitor/haptics'
 import { LocalNotifications } from '@capacitor/local-notifications'
 import { Share } from '@capacitor/share'
 import { getState } from './store'
+import { blendEdges } from './web'
 
 const onPhone = Capacitor.isNativePlatform()
 // None of these are worth stopping for if the phone says no.
 const quietly = (p: Promise<unknown>) => void p.catch(() => {})
 
 // ---------- touch ----------
+/** iPhones don't let a website make them vibrate. */
+export const canBuzz = onPhone || 'vibrate' in navigator
 const tap = (style: ImpactStyle) => {
   if (getState().settings.touch) quietly(Haptics.impact({ style }))
 }
@@ -24,10 +27,11 @@ export function revealPulses() {
 // ---------- status bar ----------
 /**
  * `dark` screens get light clock and battery icons. `paint` goes behind the
- * page, where older phones would show a black strip under those icons.
+ * page, where older phones would show a black strip under those icons. On the
+ * website the top of the screen's `picture` decides, when it has one.
  */
-export function setBars(dark: boolean, paint = '') {
-  if (!onPhone) return
+export function setBars(dark: boolean, paint = '', picture?: HTMLImageElement | null) {
+  if (!onPhone) return void blendEdges(paint, picture)
   quietly(SystemBars.setStyle({ style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light }))
   const [color] = paint.match(/#[0-9a-f]{6}/i) ?? []
   if (color) quietly(CatPhone.paint({ color }))

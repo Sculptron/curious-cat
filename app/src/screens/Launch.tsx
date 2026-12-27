@@ -1,5 +1,5 @@
 import { type CSSProperties, useEffect, useState } from 'react'
-import { art } from '../lib/art'
+import { art, gathered, preload } from '../lib/art'
 import { useLook } from '../lib/store'
 import { Cover, H, LookSwitch, P, Quiet, Screen, Sides, Yarn, u } from '../ui'
 import { AskBox, HOME_BG, HOME_VARS, Suggestions } from './Home'
@@ -7,6 +7,9 @@ import { AskBox, HOME_BG, HOME_VARS, Suggestions } from './Home'
 const QUESTION_MARK = 'M195 500C195 440 262 420 272 352C282 280 236 238 190 240C146 242 116 272 112 316'
 /** Seconds into the intro when the question box arrives. */
 const BOX_AT = 9.1
+/** The film has no picture to spare, so it waits a moment for them on a slow connection. */
+const FILM_PICTURES = ['intro', 'home', 'yarn', 'cat-pounce', 'L-waving-rest', 'L-waving-head', 'L-waving-arm', 'cat-hat']
+const PATIENCE_MS = 6000
 
 function Film({ onSkip }: { onSkip: () => void }) {
   const fill: CSSProperties = { position: 'absolute', inset: 0 }
@@ -63,15 +66,22 @@ export function Launch({ onAsk }: { onAsk: (q: string) => void }) {
   const look = useLook()
   const [film, setFilm] = useState(true)
   const [skipped, setSkipped] = useState(false)
+  const [ready, setReady] = useState(false)
   useEffect(() => {
-    if (!film) return
+    void gathered(FILM_PICTURES, PATIENCE_MS).then(() => {
+      setReady(true)
+      preload(['homen', 'L-peek-tail', 'L-peek-head', 'L-peek-blink', 'L-peek-arm'])
+    })
+  }, [])
+  useEffect(() => {
+    if (!film || !ready) return
     const timer = setTimeout(() => setFilm(false), BOX_AT * 1000)
     return () => clearTimeout(timer)
-  }, [film])
+  }, [film, ready])
 
   if (film)
     return (
-      <Screen bg="#1A1740" look="day" darkTop over={<Film onSkip={() => (setSkipped(true), setFilm(false))} />}>
+      <Screen bg="#1A1740" look="day" darkTop over={ready ? <Film onSkip={() => (setSkipped(true), setFilm(false))} /> : <div className="hold" />}>
         {null}
       </Screen>
     )

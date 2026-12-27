@@ -1,7 +1,8 @@
-import { tick } from '../lib/native'
+import { canBuzz, tick } from '../lib/native'
 import { play } from '../lib/sound'
 import { setSettings, useLook, useStore } from '../lib/store'
 import type { Level } from '../lib/types'
+import { isApple, onWeb } from '../lib/web'
 import { Btn, Cat, Close, H, Icon, LookSwitch, P, Screen, t, u } from '../ui'
 
 const LEVELS: [Level, string, string][] = [
@@ -59,17 +60,19 @@ export function SettingsScreen({ onDone }: { onDone: () => void }) {
         ))}
       </div>
       <div style={{ marginTop: u(22), borderTop: '2px dashed var(--rest)', paddingTop: u(10) }}>
-        <Toggle on={sounds} icon="sound" title="Sounds" line="Quiet when your phone is silent" onChange={() => (setSettings({ sounds: !sounds }), void play('tap'))} />
-        <Toggle
-          on={touch}
-          icon="buzz"
-          title="Touch"
-          line="Little taps you can feel"
-          onChange={() => {
-            setSettings({ touch: !touch })
-            tick()
-          }}
-        />
+        <Toggle on={sounds} icon="sound" title="Sounds" line={onWeb && !isApple ? 'Little knocks as you go' : 'Quiet when your phone is silent'} onChange={() => (setSettings({ sounds: !sounds }), void play('tap'))} />
+        {canBuzz && (
+          <Toggle
+            on={touch}
+            icon="buzz"
+            title="Touch"
+            line="Little taps you can feel"
+            onChange={() => {
+              setSettings({ touch: !touch })
+              tick()
+            }}
+          />
+        )}
       </div>
       <div className="push" />
       <Btn onClick={onDone}>Done</Btn>

@@ -1,8 +1,8 @@
-import { OfflineError, fetchExtras, fetchLesson, fetchPicture } from './api'
+import { BusyError, OfflineError, fetchExtras, fetchLesson, fetchPicture } from './api'
 import { getState, patchJourney, setJourney } from './store'
 import type { Extra, Message, Picture } from './types'
 
-export type Trouble = { kind: 'offline' | 'failed' } | { kind: 'message'; outcome: string; message: Message; question?: string }
+export type Trouble = { kind: 'offline' | 'failed' | 'soon' | 'tomorrow' } | { kind: 'message'; outcome: string; message: Message; question?: string }
 
 // The lesson in the making. It lives outside the screens so that moving from
 // the hunch to the waiting screen, or leaving and coming back, never asks twice.
@@ -30,6 +30,7 @@ async function run(question: string): Promise<Trouble | null> {
     if (stillWanted()) setJourney(null)
     return { kind: 'message', outcome: reply.outcome, message: reply.message, question: reply.outcome === 'unclear' ? question : undefined }
   } catch (e) {
+    if (e instanceof BusyError) return { kind: e.tomorrow ? 'tomorrow' : 'soon' }
     return { kind: e instanceof OfflineError ? 'offline' : 'failed' }
   }
 }

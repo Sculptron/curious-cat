@@ -2,6 +2,12 @@
   "buildCommand": "cd app && npm install && npm run build",
   "outputDirectory": "app/dist",
   "installCommand": "npm install",
+  "headers": [
+    {
+      "source": "/(art|sounds)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+    }
+  ],
   "functions": {
     "api/*.mjs": {
       "maxDuration": 60,

@@ -8,6 +8,15 @@ const API_BASE = import.meta.env.VITE_API_BASE ?? ''
 /** The phone could not reach the server at all, as opposed to a failed lesson. */
 export class OfflineError extends Error {}
 
+/** The server has had enough questions for now, from this address or from everyone. */
+export class BusyError extends Error {
+  readonly tomorrow: boolean
+  constructor(tomorrow: boolean) {
+    super('Too many questions')
+    this.tomorrow = tomorrow
+  }
+}
+
 async function postJson<T>(path: string, body: unknown, timeoutMs: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined
   // CapacitorHttp ignores AbortSignal, so the time limit is raced instead.
@@ -23,6 +32,10 @@ async function postJson<T>(path: string, body: unknown, timeoutMs: number): Prom
       throw new OfflineError('No connection')
     })
     const response = await Promise.race([request, tooSlow])
+    if (response.status === 429) {
+      const { scope } = (await Promise.race([response.json(), tooSlow]).catch(() => ({}))) as { scope?: string }
+      throw new BusyError(scope !== 'burst')
+    }
     if (!response.ok) throw new Error(`Server answered ${response.status}`)
     return (await Promise.race([response.json(), tooSlow])) as T
   } finally {

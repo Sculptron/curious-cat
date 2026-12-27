@@ -80,6 +80,10 @@ p {
   overflow: hidden;
   background: #2a1430;
 }
+/* A browser keeps its own clear of the clock, so the room for it would be wasted. */
+.web .frame {
+  --top: max(calc(14 * var(--u)), calc(env(safe-area-inset-top, 0px) + 6px));
+}
 .screen {
   position: absolute;
   inset: 0;
@@ -887,6 +891,8 @@ p {
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  /* Safari can show the far side through the near one, so the sides also swap halfway round. */
+  transition: visibility 0s var(--half);
   border-radius: calc(var(--w) * 0.087);
   overflow: hidden;
 }

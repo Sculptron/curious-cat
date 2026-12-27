@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode, useEffect, useId } from 'react'
+import { type CSSProperties, type ReactNode, useEffect, useId, useRef } from 'react'
 import { SUBJECTS, art, backdrop, place, subjectKey } from './lib/art'
 import { setBars, tick } from './lib/native'
 import { press } from './lib/sound'
@@ -26,9 +26,13 @@ export function Screen(props: {
   style?: CSSProperties
 }) {
   const { bg, look = 'eve', darkTop = look === 'eve', vars, behind, over, covered, nav, children, style } = props
-  useEffect(() => setBars(darkTop, bg), [darkTop, bg])
+  const screen = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const seen = (picture: string) => screen.current?.querySelector<HTMLImageElement>(picture)
+    setBars(darkTop, bg, (look === 'eve' && seen('.cover > .night > img.fill')) || seen('.cover > img.fill'))
+  }, [darkTop, bg, look])
   return (
-    <main className={`screen ${look}`} style={{ '--bg': bg, ...vars } as CSSProperties}>
+    <main ref={screen} className={`screen ${look}`} style={{ '--bg': bg, ...vars } as CSSProperties}>
       {behind}
       <div className={nav ? 'body has-nav' : 'body'} style={style} inert={covered}>
         {children}

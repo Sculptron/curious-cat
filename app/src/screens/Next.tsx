@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { pictureFor } from '../lib/lesson'
 import { tick } from '../lib/native'
-import { useLook } from '../lib/store'
+import { useLook, useStore } from '../lib/store'
 import type { KeptCard, Picture } from '../lib/types'
 import { Cat, Cover, H, LiveCat, LookSwitch, P, Quiet, Screen, Thumb, t, u } from '../ui'
 
 function NextQuestion({ question, onAsk }: { question: string; onAsk: () => void }) {
+  const { short } = useStore()
   const [pic, setPic] = useState<Picture | null>(null)
   useEffect(() => {
     let here = true
@@ -15,8 +16,8 @@ function NextQuestion({ question, onAsk }: { question: string; onAsk: () => void
     }
   }, [question])
   return (
-    <button type="button" className="b h" onClick={() => (tick(), onAsk())} style={{ display: 'flex', alignItems: 'center', gap: 15, minHeight: t(94), padding: '8px 16px 8px 8px', borderRadius: 26, background: 'var(--card)', boxShadow: '0 5px 0 var(--edge)', color: 'var(--cardfg)', fontSize: t(20), lineHeight: 1.18, width: '100%' }}>
-      <Thumb key={pic ? 'pic' : 'plain'} pic={pic} size={78} radius={19} />
+    <button type="button" className="b h" onClick={() => (tick(), onAsk())} style={{ display: 'flex', alignItems: 'center', gap: 15, minHeight: t(short ? 84 : 94), padding: '8px 16px 8px 8px', borderRadius: 26, background: 'var(--card)', boxShadow: '0 5px 0 var(--edge)', color: 'var(--cardfg)', fontSize: t(20), lineHeight: 1.18, width: '100%' }}>
+      <Thumb key={pic ? 'pic' : 'plain'} pic={pic} size={short ? 68 : 78} radius={19} />
       <span style={{ flex: 1, minWidth: 0 }}>{question}</span>
     </button>
   )
@@ -25,6 +26,8 @@ function NextQuestion({ question, onAsk }: { question: string; onAsk: () => void
 export function Next({ card, onAsk, onDone }: { card: KeptCard; onAsk: (q: string) => void; onDone: () => void }) {
   const look = useLook()
   const eve = look === 'eve'
+  const { short } = useStore()
+  const size = short ? 112 : 150
   return (
     <Screen
       bg={eve ? '#1A1740' : '#C9694F'}
@@ -43,7 +46,7 @@ export function Next({ card, onAsk, onDone }: { card: KeptCard; onAsk: (q: strin
       </div>
       <div className="push" />
       <div className="cream" style={{ display: 'flex', alignItems: 'center', gap: 12, margin: `${u(8)} 0 ${u(16)} ${u(-10)}` }}>
-        {card.lesson.serious ? <LiveCat pose="calm" size={150} /> : <Cat pose="waving" size={150} />}
+        {card.lesson.serious ? <LiveCat pose="calm" size={size} /> : <Cat pose="waving" size={size} />}
         <P s={17} style={{ fontWeight: 600 }}>
           Or stop here. I’ll go exploring and bring you something.
         </P>

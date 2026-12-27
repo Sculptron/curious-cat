@@ -18,7 +18,15 @@ export default defineConfig(({ mode }) => ({
         theme_color: '#EE9F6E',
         background_color: '#EE9F6E',
         display: 'standalone',
-        icons: [192, 512].map((n) => ({ src: `icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })),
+        icons: [
+          ...[192, 512].map((n) => ({ src: `icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })),
+          { src: 'icon-mask-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        navigateFallbackDenylist: [/^\/api\//],
+        // Drawings, sounds and letters are there at once the second time, and without a connection.
+        runtimeCaching: [{ urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/(art|sounds|assets)\//.test(url.pathname), handler: 'StaleWhileRevalidate', options: { cacheName: 'drawings' } }],
       },
     }),
   ],

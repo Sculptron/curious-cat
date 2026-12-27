@@ -53,6 +53,16 @@ export function place(pic: Picture, frame: 'scene' | 'portrait') {
 /** The picture on a kept card, unless the person said it looked off. */
 export const shownPicture = (card: KeptCard): Picture => (card.plain ? { ...card.picture, object: null } : card.picture)
 
+/** Settles once these are there to be shown, or when it has waited long enough. */
+export function gathered(names: string[], patience: number) {
+  const all = names.map((name) => {
+    const img = new Image()
+    img.src = art(name)
+    return img.decode().catch(() => {})
+  })
+  return Promise.race([Promise.all(all), new Promise((go) => setTimeout(go, patience))])
+}
+
 export function preload(names: string[]) {
   for (const name of names) new Image().src = art(name)
 }

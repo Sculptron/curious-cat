@@ -277,6 +277,7 @@ function SayBack({ paper, bar, question, lesson, onDone, onTrouble }: { paper: P
   const [said, setSaid] = useState('')
   const [reply, setReply] = useState<{ result: string; line: string } | 'none' | null>(null)
   const { serious, say_back } = lesson
+  const { short } = useStore()
 
   const send = () => {
     const answer = text.replace(/\s+/g, ' ').trim()
@@ -300,7 +301,7 @@ function SayBack({ paper, bar, question, lesson, onDone, onTrouble }: { paper: P
         <H s={34} className="mid" style={{ marginTop: u(16) }}>
           What would you say now?
         </H>
-        <Field className="boxed" label="Your answer" value={text} onChange={setText} rows={4} max={400} placeholder="In your own words" style={{ marginTop: u(20), minHeight: t(150), fontSize: t(21) }} />
+        <Field className="boxed" label="Your answer" value={text} onChange={setText} rows={4} max={400} placeholder="In your own words" style={{ marginTop: u(20), minHeight: t(short ? 128 : 150), fontSize: t(21) }} />
         <div className="push" />
         <Btn onClick={send}>That’s my answer</Btn>
         <Quiet onClick={onDone} style={{ marginTop: u(10) }}>

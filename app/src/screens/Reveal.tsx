@@ -83,12 +83,12 @@ export function TiltCard({ card, open, onFlip, drop, width = WIDTH }: { card: Ke
           className="flip"
           aria-label={open ? `Your card, ${lesson.title}. ${lesson.card_line} Move across it to tilt it.` : 'Turn the card over'}
           onClick={onFlip}
-          style={{ transform: open ? 'rotateY(180deg)' : 'rotateY(0deg)', transitionDuration: lesson.serious ? '1.4s' : undefined, transitionTimingFunction: lesson.serious ? 'ease-in-out' : undefined }}
+          style={{ '--half': lesson.serious ? '0.7s' : '0.41s', transform: open ? 'rotateY(180deg)' : 'rotateY(0deg)', transitionDuration: lesson.serious ? '1.4s' : undefined, transitionTimingFunction: lesson.serious ? 'ease-in-out' : undefined } as CSSProperties}
         >
-          <div className="face">
+          <div className="face" style={{ visibility: open ? 'hidden' : 'visible' }}>
             <img className="fill" src={art(`b-${subjectKey(picture.subject)}`)} alt="" />
           </div>
-          <div className="face" style={{ transform: 'rotateY(180deg)' }}>
+          <div className="face" style={{ transform: 'rotateY(180deg)', visibility: open ? 'visible' : 'hidden' }}>
             <KeptCardView pic={picture} title={lesson.title} line={lesson.card_line} edge={edge} width={w} />
             <div style={{ position: 'absolute', inset: '2.4% 2.4% 33%', borderRadius: '20px 20px 0 0', background: foil, backgroundSize: '260% 260%', backgroundPosition: 'var(--fx,80%) var(--fy,20%)', mixBlendMode: 'color-dodge', opacity: lesson.serious ? 0.07 : 0.22, pointerEvents: 'none' }} />
             <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.28),transparent 46%)', mixBlendMode: 'soft-light', pointerEvents: 'none' }} />

@@ -34,7 +34,7 @@ function useSeconds(since: number) {
 
 /** From the question to the first card: a breath, the hunch, the wait, and what can go wrong. */
 export function Build({ onReady, onTrouble, onLeave }: { onReady: () => void; onTrouble: (t: Trouble) => void; onLeave: () => void }) {
-  const { journey } = useStore()
+  const { journey, short } = useStore()
   // Kept from the start: a question with no lesson is forgotten before its words are shown.
   const [{ question, startedAt: started }] = useState(() => journey ?? { question: '', startedAt: 0 })
   const [hunch, setHunch] = useState(journey?.hunch ?? '')
@@ -79,7 +79,7 @@ export function Build({ onReady, onTrouble, onLeave }: { onReady: () => void; on
       <H key={String(breath)} s={36} className="mid enter" style={{ marginTop: u(26) }}>
         {breath ? 'Let me see.' : 'What’s your hunch?'}
       </H>
-      <LiveCat pose="thinking" size={266} style={{ alignSelf: 'center', marginTop: u(86) }} />
+      <LiveCat pose="thinking" size={266} style={{ alignSelf: 'center', marginTop: u(short ? 62 : 86) }} />
       {!breath && (
         <div className="enter">
           <Field className="boxed" label="Your hunch" value={hunch} onChange={setHunch} onEnter={() => move(hunch)} rows={2} max={200} placeholder="Any guess will do" style={{ marginTop: u(22), minHeight: t(94) }} />
@@ -162,25 +162,35 @@ function Wait({ started, hunch, onLeave }: { started: number; hunch: string; onL
   )
 }
 
-/** No connection, or a lesson that never came. The question is kept either way. */
-export function LostThread({ offline, onRetry, onCards, onHome }: { offline: boolean; onRetry: () => void; onCards: () => void; onHome: () => void }) {
+const LOST = {
+  offline: { size: 36, title: 'I’ve lost the thread.', line: 'No connection. Your question is safe with me.' },
+  failed: { size: 34, title: 'That one slipped away.', line: 'Something went wrong on my side. Your question is safe with me.' },
+  soon: { size: 34, title: 'I need a little nap.', line: 'So many questions at once. Your question is safe with me. Try again in ten minutes.' },
+  tomorrow: { size: 34, title: 'I’m all wondered out.', line: 'That’s all the lessons I can make today. Your question is safe with me until tomorrow.' },
+}
+
+/** No connection, a lesson that never came, or too many questions for one day. The question is kept either way. */
+export function LostThread({ kind, onRetry, onCards, onHome }: { kind: keyof typeof LOST; onRetry: () => void; onCards: () => void; onHome: () => void }) {
+  const { size, title, line } = LOST[kind]
+  // Asking again won't help before tomorrow.
+  const spent = kind === 'tomorrow'
   return (
     <Screen bg="#2A2558" behind={<Cover name="hunch" />}>
-      {offline ? (
-        <Cat pose="asleep" size={290} style={{ alignSelf: 'center', marginTop: u(146), transformOrigin: '50% 92%', animation: 'breathe 3.8s ease-in-out infinite' }} />
-      ) : (
+      {kind === 'failed' ? (
         <Cat pose="tangle" size={260} style={{ alignSelf: 'center', marginTop: u(132) }} />
+      ) : (
+        <Cat pose="asleep" size={290} style={{ alignSelf: 'center', marginTop: u(146), transformOrigin: '50% 92%', animation: 'breathe 3.8s ease-in-out infinite' }} />
       )}
       <div className="mid" style={{ marginTop: u(28) }}>
-        <H s={offline ? 36 : 34}>{offline ? 'I’ve lost the thread.' : 'That one slipped away.'}</H>
+        <H s={size}>{title}</H>
         <P s={18} style={{ marginTop: u(12), fontWeight: 550 }}>
-          {offline ? 'No connection. Your question is safe with me.' : 'Something went wrong on my side. Your question is safe with me.'}
+          {line}
         </P>
       </div>
       <div className="push" />
-      <Btn onClick={onRetry}>Try again</Btn>
-      <Quiet onClick={offline ? onCards : onHome} style={{ marginTop: u(12) }}>
-        {offline ? 'Look through my cards' : 'Ask something else'}
+      <Btn onClick={spent ? onCards : onRetry}>{spent ? 'Look through my cards' : 'Try again'}</Btn>
+      <Quiet onClick={kind === 'failed' || spent ? onHome : onCards} style={{ marginTop: u(12) }}>
+        {spent ? 'Back to Home' : kind === 'failed' ? 'Ask something else' : 'Look through my cards'}
       </Quiet>
     </Screen>
   )

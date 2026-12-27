@@ -3,6 +3,7 @@ import { Capacitor } from '@capacitor/core'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { dayKey, dueCard, giftTime } from './lib/days'
 import { fit } from './lib/fit'
+import { followKeyboard } from './lib/web'
 import { watchSound } from './lib/sound'
 import type { Trouble } from './lib/lesson'
 import { cancelGift, scheduleGift } from './lib/native'
@@ -86,7 +87,9 @@ function useBoard(frame: React.RefObject<HTMLDivElement | null>) {
     measure()
     const watch = new ResizeObserver(measure)
     watch.observe(el)
+    const letGo = followKeyboard(el)
     return () => {
+      letGo()
       watch.disconnect()
       window.clearTimeout(later)
     }
@@ -158,7 +161,7 @@ export default function App() {
         return at.trouble.kind === 'message' ? (
           <NoLesson trouble={at.trouble} onHome={home} onAsk={ask} />
         ) : (
-          <LostThread offline={at.trouble.kind === 'offline'} onRetry={carryOn} onCards={() => tab('cards')} onHome={home} />
+          <LostThread kind={at.trouble.kind} onRetry={carryOn} onCards={() => tab('cards')} onHome={home} />
         )
       case 'learn':
         return (

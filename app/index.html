@@ -3,11 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/icon-192.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Curious Cat" />
+    <meta name="description" content="Ask anything. Learn it in a few minutes. Keep the card." />
     <meta name="theme-color" content="#EE9F6E" />
     <title>Curious Cat</title>
+    <style>
+      /* A bouncing ball of yarn while the app comes in over a slow connection. */
+      #root:empty::after,
+      .hold::after {
+        content: '';
+        position: fixed;
+        left: calc(50% - 15px);
+        top: 48%;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #e9695a;
+        animation:
+          hold-in 0.3s 0.5s backwards,
+          hold 0.5s ease-in infinite alternate-reverse;
+      }
+      @keyframes hold {
+        to {
+          transform: translateY(-34px);
+        }
+      }
+      @keyframes hold-in {
+        from {
+          opacity: 0;
+        }
+      }
+    </style>
   </head>
-  <body>
+  <body style="background: #1a1740">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

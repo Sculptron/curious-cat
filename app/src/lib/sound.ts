@@ -23,6 +23,9 @@ const wanted = () => getState().settings.sounds && document.visibilityState === 
 /** Reads the sounds in before they are needed, so the first press isn't late. */
 export function loadSounds() {
   loading ??= (async () => {
+    // On iPhones: silent when the phone is, and never in the way of someone's own music.
+    const session = (navigator as { audioSession?: { type: string } }).audioSession
+    if (session) session.type = 'ambient'
     const context = new AudioContext({ latencyHint: 'interactive' })
     audio = context
     await Promise.allSettled(
