@@ -1,5 +1,5 @@
 import { drawable } from './art'
-import type { LessonReply, Level, Picture, SayBackReply } from './types'
+import type { Extra, Lesson, LessonReply, Level, Picture, SayBackReply } from './types'
 
 // On the web the API is same-origin, so the base is empty. The Android build
 // (vite --mode android) sets it to the deployed site in .env.android.
@@ -39,6 +39,9 @@ export const fetchLesson = (question: string, level: Level) =>
 
 export const fetchReply = (body: { question: string; say_back: string; answer: string; serious: boolean }) =>
   postJson<SayBackReply>('/api/say-back', body, 30_000)
+
+export const fetchExtras = (body: { question: string; level: Level; lesson: Lesson }) =>
+  postJson<{ extras: Extra[] }>('/api/extras', body, 50_000).then((reply) => reply.extras)
 
 export const fetchPicture = (question: string) =>
   postJson<Picture>('/api/choose-picture', { question }, 55_000).then(drawable)

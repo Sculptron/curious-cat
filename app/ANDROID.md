@@ -30,6 +30,7 @@ Raise `versionCode` in `android/app/build.gradle` for each APK you hand out.
 - `src/App.tsx` decides which screen shows. `src/screens/` holds the screens, and `src/ui.tsx` the parts they share.
 - `src/lib/store.ts` keeps everything on the phone through Capacitor Preferences: one entry per card, one for the rest.
 - `src/lib/look.ts` works out sunset from the phone's date and time zone. `src/lib/days.ts` holds the rules for gifts, recall questions and card edges.
+- `src/screens/Extra.tsx` is the optional "True story" or "Look closer" sheet. `gatherExtras` in `src/lib/lesson.ts` asks for it once per lesson, in the background, and a failure only means no button.
 - `src/Diagram.tsx` draws the five diagram forms from the lesson's own words and numbers.
 - `public/art/` is exported from the picture library: `s-` opening scenes, `p-` card portraits, `o-` objects, `i-` idea pictures, `t-` patterns, `g-` diagram grounds, `b-` card backs, `m-` islands, `cat-` and `L-` the cat and its moving parts.
 - `CatPhonePlugin.java` is the only native code of our own: the voice window for the mic button, and whether the phone is on silent.

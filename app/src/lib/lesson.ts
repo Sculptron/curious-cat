@@ -1,6 +1,6 @@
-import { OfflineError, fetchLesson, fetchPicture } from './api'
+import { OfflineError, fetchExtras, fetchLesson, fetchPicture } from './api'
 import { getState, patchJourney, setJourney } from './store'
-import type { Message, Picture } from './types'
+import type { Extra, Message, Picture } from './types'
 
 export type Trouble = { kind: 'offline' | 'failed' } | { kind: 'message'; outcome: string; message: Message; question?: string }
 
@@ -32,6 +32,24 @@ async function run(question: string): Promise<Trouble | null> {
   } catch (e) {
     return { kind: e instanceof OfflineError ? 'offline' : 'failed' }
   }
+}
+
+// ---------- something more to open ----------
+let asked = 0
+
+/** Asks for the extras in the background, once per lesson. Without them the lesson is still whole. */
+export async function gatherExtras() {
+  const { journey, settings } = getState()
+  if (!journey?.lesson || journey.extras || journey.again || asked === journey.startedAt) return
+  const { question, lesson, startedAt } = journey
+  asked = startedAt
+  let extras: Extra[] = []
+  try {
+    extras = await fetchExtras({ question, level: settings.level, lesson })
+  } catch {
+    // No button is the whole of what goes wrong.
+  }
+  if (getState().journey?.startedAt === startedAt) patchJourney({ extras })
 }
 
 // ---------- pictures for the questions offered next ----------

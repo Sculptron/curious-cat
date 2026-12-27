@@ -1,12 +1,13 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Diagram } from '../Diagram'
 import { SUBJECTS, art, preload, subjectKey } from '../lib/art'
-import { type Trouble, pictureFor } from '../lib/lesson'
+import { type Trouble, gatherExtras, pictureFor } from '../lib/lesson'
 import { fetchReply } from '../lib/api'
 import { firmTap, softTap } from '../lib/native'
 import { play } from '../lib/sound'
 import { patchJourney, useLook, useStore } from '../lib/store'
 import type { Journey, Lesson, LessonCard, Picture } from '../lib/types'
+import { ExtraButton, ExtraSheet } from './Extra'
 import { Btn, Cat, Field, H, LiveCat, Opt, P, Quiet, Scene, Screen, TopBar, Yarn, t, u } from '../ui'
 
 const RIGHT = ['Knew it. Well, you knew it.', 'You had it all along.', 'Spot on. My whiskers agree.']
@@ -33,7 +34,10 @@ function Lessons({ journey, lesson, picture, onLeave, onDone, onTrouble }: Ways 
   useEffect(() => {
     preload([`g-${k}`, `t-${k}`, `i-${k}-1`, `i-${k}-2`, 'L-thinking-rest', 'L-thinking-head', 'cat-delighted', 'cat-encouraging', 'cat-listening'])
     // Pictures for the three questions at the end are chosen while you learn.
-    if (step > 0) lesson.next.forEach((q) => void pictureFor(q))
+    if (step > 0) {
+      lesson.next.forEach((q) => void pictureFor(q))
+      void gatherExtras()
+    }
   }, [k, step > 0]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Idea cards without a diagram take turns through the subject's plain pictures.
@@ -56,24 +60,15 @@ function Lessons({ journey, lesson, picture, onLeave, onDone, onTrouble }: Ways 
 
   if (!card) return <SayBack key="say" paper={paper} bar={bar} question={journey.question} lesson={lesson} onDone={onDone} onTrouble={onTrouble} />
 
-  if (card.type === 'idea')
-    return (
-      <Screen key={step} {...paper}>
-        {bar}
-        <div className="enter">
-          <div className="panel" style={{ height: u(330) }}>
-            <img className="fill" src={art(card.diagram ? `g-${k}` : `i-${k}-${plainNumber[step - 1]}`)} alt="" />
-            {card.diagram && <Diagram data={card.diagram} />}
-          </div>
-          <div style={{ padding: `${u(30)} ${u(4)} 0` }}>
-            <H s={33}>{card.heading}</H>
-            <P style={{ marginTop: u(14) }}>{card.line}</P>
-          </div>
-        </div>
-        <div className="push" />
-        <Btn onClick={next}>Go on</Btn>
-      </Screen>
+  if (card.type === 'idea') {
+    const panel = (
+      <>
+        <img className="fill" src={art(card.diagram ? `g-${k}` : `i-${k}-${plainNumber[step - 1]}`)} alt="" />
+        {card.diagram && <Diagram data={card.diagram} />}
+      </>
     )
+    return <Idea key={step} paper={paper} bar={bar} panel={panel} card={card} at={step - 1} serious={lesson.serious} onNext={next} />
+  }
 
   if (card.type === 'views')
     return (
@@ -195,6 +190,32 @@ function Lessons({ journey, lesson, picture, onLeave, onDone, onTrouble }: Ways 
           </Opt>
         ))}
       </div>
+    </Screen>
+  )
+}
+
+/** One thought. Some of these offer something more to open, which "Go on" never waits for. */
+function Idea({ paper, bar, panel, card, at, serious, onNext }: { paper: Paper; bar: React.ReactNode; panel: React.ReactNode; card: { heading: string; line: string }; at: number; serious: boolean; onNext: () => void }) {
+  const { journey, short } = useStore()
+  const extra = journey?.extras?.find((e) => e.card === at)
+  const [open, setOpen] = useState(false)
+  // The room is kept from the start while an extra may still come, so nothing moves under the reader's eyes.
+  const [roomy] = useState(!!extra || (at > 0 && !journey?.extras && !journey?.again))
+  return (
+    <Screen {...paper} covered={open} over={extra && <ExtraSheet extra={extra} serious={serious} open={open} onClose={() => setOpen(false)} />}>
+      {bar}
+      <div className="enter">
+        <div className="panel" style={{ height: u(!roomy ? 330 : short ? 262 : 280) }}>
+          {panel}
+        </div>
+        <div style={{ padding: `${u(roomy ? 24 : 30)} ${u(4)} 0` }}>
+          <H s={33}>{card.heading}</H>
+          <P style={{ marginTop: u(roomy ? 12 : 14) }}>{card.line}</P>
+        </div>
+      </div>
+      <div className="push" />
+      {extra && <ExtraButton extra={extra} onClick={() => setOpen(true)} />}
+      <Btn onClick={onNext}>Go on</Btn>
     </Screen>
   )
 }

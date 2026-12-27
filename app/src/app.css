@@ -493,6 +493,145 @@ p {
 .cat.calm .blink {
   animation: blink 5.2s linear infinite;
 }
+/* ---------- something more to open ---------- */
+.more {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: calc(100% + 8 * var(--u));
+  min-height: calc(62 * var(--t));
+  margin: calc(10 * var(--u)) calc(-4 * var(--u)) calc(18 * var(--u));
+  padding: 8px 16px 8px 10px;
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--cardfg);
+  box-shadow: 0 4px 0 var(--edge);
+  animation: rise 0.4s backwards ease-out;
+}
+.more-icon {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--coral);
+  color: var(--ink);
+}
+.more-words {
+  flex: 1;
+  min-width: 0;
+  font-size: calc(17 * var(--t));
+  font-weight: 750;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.more-words small {
+  display: block;
+  font-size: calc(14 * var(--t));
+  font-weight: 700;
+  color: var(--mut);
+}
+.more-kind {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: calc(15 * var(--t));
+  font-weight: 750;
+  color: var(--mut);
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s 0.45s;
+}
+.layer.on {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 8, 30, 0.62);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.on .dim {
+  opacity: 1;
+}
+.sheet {
+  position: absolute;
+  left: var(--side);
+  right: var(--side);
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  /* Leaves the cat and a strip of the card in view. */
+  max-height: calc(100% - var(--top) - 100 * var(--u));
+  padding: calc(44 * var(--u)) calc(28 * var(--u)) calc(var(--bottom) + 12 * var(--u));
+  color: var(--cardfg);
+  outline: 0;
+  transform: translateY(calc(100% + 120 * var(--u)));
+  transition: transform 0.45s cubic-bezier(0.3, 1.05, 0.4, 1);
+}
+.sheet.calm {
+  padding-top: calc(26 * var(--u));
+}
+.on .sheet {
+  transform: none;
+}
+.sheet > * {
+  position: relative;
+  flex: none;
+}
+/* Runs on below the edge, so a bounce never shows what is behind. */
+.sheet .paper {
+  position: absolute;
+  inset: 0 0 -60px;
+  border-radius: 34px 34px 0 0;
+  background: var(--card);
+}
+.sheet .sheet-words {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.sheet .sheet-close {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+}
+.sheet .peeker,
+.sheet .paws {
+  position: absolute;
+  left: 50%;
+  top: calc(-107 * var(--u));
+  width: calc(182 * var(--u));
+  height: calc(182 * var(--u));
+  margin-left: calc(-91 * var(--u));
+}
+.peeker {
+  transform: translateY(calc(120 * var(--u)));
+  transition: transform 0.2s;
+}
+.on .peeker {
+  transform: none;
+  transition: transform 0.55s 0.32s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.paws {
+  opacity: 0;
+  filter: drop-shadow(0 2px 2px rgba(110, 50, 20, 0.45));
+  transition: opacity 0.1s;
+}
+.on .paws {
+  opacity: 1;
+  transition: opacity 0.15s 0.45s;
+}
 .link {
   text-decoration: underline;
   text-underline-offset: 4px;

@@ -19,16 +19,18 @@ export function Screen(props: {
   vars?: Record<string, string>
   behind?: ReactNode
   over?: ReactNode
+  /** Something is open on top, so nothing underneath can be reached. */
+  covered?: boolean
   nav?: boolean
   children: ReactNode
   style?: CSSProperties
 }) {
-  const { bg, look = 'eve', darkTop = look === 'eve', vars, behind, over, nav, children, style } = props
+  const { bg, look = 'eve', darkTop = look === 'eve', vars, behind, over, covered, nav, children, style } = props
   useEffect(() => setBars(darkTop, bg), [darkTop, bg])
   return (
     <main className={`screen ${look}`} style={{ '--bg': bg, ...vars } as CSSProperties}>
       {behind}
-      <div className={nav ? 'body has-nav' : 'body'} style={style}>
+      <div className={nav ? 'body has-nav' : 'body'} style={style} inert={covered}>
         {children}
       </div>
       {over}
@@ -100,6 +102,8 @@ const ICONS = {
   check: 'M5 12.5l4.5 4.5L19 7.5',
   up: 'M6 14l6-6 6 6',
   right: 'M9 5l7 7-7 7',
+  book: 'M12 6.500C10 4.800 7 4.300 3.500 4.500v13.500c3.500-.2 6.500.3 8.500 2 2-1.700 5-2.200 8.500-2V4.500C17 4.300 14 4.800 12 6.500zM12 6.500V20',
+  lens: 'M4 10.500a6.500 6.500 0 1 0 13 0a6.500 6.500 0 1 0 -13 0M15.500 15.500L21 21',
   back: 'M15 5l-7 7 7 7',
   mic: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
   share: 'M12 15V3M8 7l4-4 4 4M5 13v7h14v-7',

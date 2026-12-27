@@ -186,6 +186,7 @@ export function keepCard(): KeptCard | null {
     question: journey.question,
     lesson: journey.lesson,
     picture: journey.picture,
+    extras: journey.extras,
     madeAt: now,
     edge: 'copper',
     due: now + SILVER_AFTER_DAYS * DAY_MS,

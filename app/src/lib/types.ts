@@ -41,6 +41,15 @@ export interface Lesson {
   recall: Choice
 }
 
+/** Something more to open on one card, as /api/extras returns it. */
+export interface Extra {
+  /** Position in lesson.cards, from 0. */
+  card: number
+  kind: 'story' | 'closer'
+  title: string
+  lines: string[]
+}
+
 export interface Picture {
   subject: string
   object: string | null
@@ -73,6 +82,8 @@ export interface KeptCard {
   due: number | null
   /** The person said the picture looked off, so the plain one is shown. */
   plain?: boolean
+  /** Kept with the card, so reading it again never asks for them twice. */
+  extras?: Extra[]
 }
 
 export type Level = 'novice' | 'seeker' | 'adept'
@@ -91,6 +102,8 @@ export interface Journey {
   /** Missing until the lesson has arrived. */
   lesson?: Lesson
   picture?: Picture
+  /** Missing until the answer has arrived, empty when there are none. */
+  extras?: Extra[]
   /** 0 is the opening, then one per card, then say it back. */
   step: number
   /** The option picked on each guess or check, by card number. */

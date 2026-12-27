@@ -21,6 +21,7 @@ import { Next } from './screens/Next'
 import { CardView, Reveal } from './screens/Reveal'
 import { SettingsScreen } from './screens/Settings'
 import { Sparks } from './screens/Sparks'
+import { closeSheet } from './lib/sheet'
 
 type At =
   | { screen: 'launch' | 'build' | 'learn' | 'sparks' | 'map' | 'gift' | 'settings' }
@@ -128,6 +129,7 @@ export default function App() {
   // The phone's back button does what the screen's own way out does.
   const back = useRef<() => boolean>(() => false)
   back.current = () => {
+    if (closeSheet()) return true
     if (!at || at.screen === 'home' || at.screen === 'launch') return false
     if (at.screen === 'reveal') setAt({ screen: 'next', card: at.card })
     else if (at.screen === 'card') setAt({ screen: 'cards', subject: at.subject })
@@ -200,9 +202,9 @@ export default function App() {
             card={at.card}
             onClose={() => setAt({ screen: 'cards', subject: at.subject })}
             onRead={(card) => {
-              const { id, question, lesson } = card
+              const { id, question, lesson, extras } = card
               const picture = shownPicture(card)
-              setJourney({ question, hunch: '', startedAt: Date.now(), lesson, picture, step: 0, picks: {}, again: id })
+              setJourney({ question, hunch: '', startedAt: Date.now(), lesson, picture, extras, step: 0, picks: {}, again: id })
               setAt({ screen: 'learn' })
             }}
           />
