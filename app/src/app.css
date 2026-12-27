@@ -147,9 +147,13 @@ p {
 .cover.middle {
   top: var(--cy);
 }
-/* Lifted as far as the picture reaches, to clear a taller row of buttons. */
-.cover.raised {
+/* Lifted, as far as the picture reaches: high to clear a taller row of buttons,
+   low to keep the cat's boat above the button. */
+.cover.high {
   top: max(2 * var(--cy), var(--cy) - 62 * var(--u));
+}
+.cover.low {
+  top: max(2 * var(--cy), var(--cy) - 26 * var(--u));
 }
 .fill {
   position: absolute;

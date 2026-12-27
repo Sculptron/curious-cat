@@ -30,7 +30,7 @@ export function Sparks({ onAsk, onClose }: { onAsk: (q: string) => void; onClose
       >
         {sparks.map((s, i) => (
           <section key={s.question} aria-label={`Question ${i + 1} of ${sparks.length}`} inert={i !== at}>
-            <Scene pic={s} raised />
+            <Scene pic={s} raised="high" />
             <div className="body" style={{ color: SUBJECTS[s.subject].title === 'dark' ? 'var(--ink)' : 'var(--cream)' }}>
               <H s={short ? 29 : 35} className="mid" style={{ marginTop: u(short ? 56 : 58) }}>
                 {s.question}

@@ -25,6 +25,8 @@ interface Saved {
   settings: Settings
   /** Suggested questions already offered, so each opening brings new ones. */
   shown: string[]
+  /** Set once sounds were switched on for everyone. After that the choice in settings stands. */
+  soundsCame: true
 }
 
 export interface State extends Saved {
@@ -44,8 +46,9 @@ let state: State = {
   days: [],
   gift: null,
   journey: null,
-  settings: { level: 'novice', sounds: false, touch: true },
+  settings: { level: 'novice', sounds: true, touch: true },
   shown: [],
+  soundsCame: true,
   cards: [],
   sparks: { home: [], more: [] },
   short: false,
@@ -74,8 +77,8 @@ function write(key: string, value: unknown) {
 }
 function save(next: Partial<Saved>) {
   set(next)
-  const { introSeen, look, days, gift, journey, settings, shown } = state
-  write(STATE_KEY, { introSeen, look, days, gift, journey, settings, shown } satisfies Saved)
+  const { introSeen, look, days, gift, journey, settings, shown, soundsCame } = state
+  write(STATE_KEY, { introSeen, look, days, gift, journey, settings, shown, soundsCame } satisfies Saved)
 }
 function saveCard(card: KeptCard) {
   const others = state.cards.filter((c) => c.id !== card.id)
@@ -100,7 +103,10 @@ export async function load() {
       Promise.all(keys.filter((k) => k.startsWith(CARD_PREFIX)).map((k) => read<KeptCard>(k))),
     ])
     const good = cards.filter((c): c is KeptCard => !!c?.lesson)
-    set({ ...saved, settings: { ...state.settings, ...saved?.settings }, cards: good.sort((a, b) => a.madeAt - b.madeAt) })
+    const settings = { ...state.settings, ...saved?.settings }
+    // Up to 0.2.3 sounds were off unless asked for, so an old "off" was nobody's choice.
+    if (saved && !saved.soundsCame) settings.sounds = true
+    set({ ...saved, soundsCame: true, settings, cards: good.sort((a, b) => a.madeAt - b.madeAt) })
   } finally {
     dealSparks()
     set({ ready: true, now: Date.now() })

@@ -179,7 +179,7 @@ export function Reveal({ card, onDone }: { card: KeptCard; onDone: () => void })
             </div>
             <div style={{ display: 'flex', gap: 12 }}>
               <ShareButton onClick={share} />
-              <Btn onClick={onDone}>Put it on my map</Btn>
+              <Btn hush={calm} onClick={onDone}>Put it on my map</Btn>
             </div>
             {!calm && (
               <Quiet
@@ -228,7 +228,7 @@ export function CardView({ card: opened, onClose, onRead }: { card: KeptCard; on
       </div>
       <div style={{ display: 'flex', gap: 12 }}>
         <ShareButton onClick={share} />
-        <Btn onClick={() => onRead(card)}>Read it again</Btn>
+        <Btn hush={card.lesson.serious} onClick={() => onRead(card)}>Read it again</Btn>
       </div>
       <div style={{ minHeight: t(88), marginTop: u(14), display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
         {reported ? (

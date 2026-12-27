@@ -30,13 +30,16 @@ export function GiftScreen({ question, onOpen, onLater }: { question: string; on
         <Quiet onClick={onLater} style={{ flex: 1, color: 'var(--cream)', minHeight: 58 }}>
           Later
         </Quiet>
-        <Btn onClick={onOpen} style={{ flex: 2 }}>
+        <Btn onClick={() => (void play('gift'), onOpen())} style={{ flex: 2 }}>
           Unwrap it
         </Btn>
       </div>
     </Screen>
   )
 }
+
+/** Lets the answer ring out before the card's new edge does, in seconds. */
+const EDGE_AFTER = 0.6
 
 /** One question about an old card, a few days on. */
 export function Recall({ card, onCards, onHome }: { card: KeptCard; onCards: () => void; onHome: () => void }) {
@@ -52,7 +55,11 @@ export function Recall({ card, onCards, onHome }: { card: KeptCard; onCards: () 
     const good = option === recall.answer
     if (good) firmTap()
     else softTap()
-    if (!serious) void play(good ? 'right' : 'wrong')
+    if (!serious) {
+      void play(good ? 'right' : 'wrong')
+      // A right answer always lifts the card to its next edge.
+      if (good) void play('edge', EDGE_AFTER)
+    }
     setPick(option)
     updateCard(was, afterRecall(was, good, Date.now()))
   }
@@ -99,7 +106,9 @@ export function Recall({ card, onCards, onHome }: { card: KeptCard; onCards: () 
           </P>
         </div>
         <div className="push" />
-        <Btn onClick={onHome}>Go on</Btn>
+        <Btn hush={serious} onClick={onHome}>
+          Go on
+        </Btn>
       </Screen>
     )
 
@@ -123,7 +132,9 @@ export function Recall({ card, onCards, onHome }: { card: KeptCard; onCards: () 
           {`Still in there. Your card just turned ${after.edge}.`}
         </H>
       </div>
-      <Btn onClick={onCards}>See my cards</Btn>
+      <Btn hush={serious} onClick={onCards}>
+        See my cards
+      </Btn>
     </Screen>
   )
 }

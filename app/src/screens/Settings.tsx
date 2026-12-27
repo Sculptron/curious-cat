@@ -1,4 +1,5 @@
 import { tick } from '../lib/native'
+import { play } from '../lib/sound'
 import { setSettings, useLook, useStore } from '../lib/store'
 import type { Level } from '../lib/types'
 import { Btn, Cat, Close, H, Icon, LookSwitch, P, Screen, t, u } from '../ui'
@@ -58,7 +59,7 @@ export function SettingsScreen({ onDone }: { onDone: () => void }) {
         ))}
       </div>
       <div style={{ marginTop: u(22), borderTop: '2px dashed var(--rest)', paddingTop: u(10) }}>
-        <Toggle on={sounds} icon="sound" title="Sounds" line="Quiet when your phone is silent" onChange={() => setSettings({ sounds: !sounds })} />
+        <Toggle on={sounds} icon="sound" title="Sounds" line="Quiet when your phone is silent" onChange={() => (setSettings({ sounds: !sounds }), void play('tap'))} />
         <Toggle
           on={touch}
           icon="buzz"

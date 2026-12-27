@@ -1,6 +1,7 @@
 import { type CSSProperties, type ReactNode, useEffect, useId } from 'react'
 import { SUBJECTS, art, backdrop, place, subjectKey } from './lib/art'
 import { setBars, tick } from './lib/native'
+import { press } from './lib/sound'
 import { flipLook } from './lib/store'
 import type { Look } from './lib/look'
 import type { Edge, Picture } from './lib/types'
@@ -120,7 +121,8 @@ export function Icon({ name, size = 22 }: { name: keyof typeof ICONS; size?: num
 }
 
 // ---------- buttons ----------
-export function Btn({ onClick, children, style }: { onClick: () => void; children: ReactNode; style?: CSSProperties }) {
+/** The main button of a screen. `hush` keeps it silent where a sound would be out of place. */
+export function Btn({ onClick, children, style, hush }: { onClick: () => void; children: ReactNode; style?: CSSProperties; hush?: boolean }) {
   return (
     <button
       type="button"
@@ -128,7 +130,7 @@ export function Btn({ onClick, children, style }: { onClick: () => void; childre
       style={style}
       onClick={() => {
         tick()
-        onClick()
+        press(onClick, hush)
       }}
     >
       {children}
@@ -267,10 +269,10 @@ function Standing({ pic, frame }: { pic: Picture; frame: 'scene' | 'portrait' })
 }
 
 /** The opening scene of a subject, with the object standing in it when there is one. */
-export function Scene({ pic, raised }: { pic: Picture; raised?: boolean }) {
+export function Scene({ pic, raised }: { pic: Picture; raised?: 'high' | 'low' }) {
   const k = backdrop(pic)
   return (
-    <div className={`cover middle ${raised ? 'raised' : ''}`}>
+    <div className={`cover middle ${raised ?? ''}`}>
       <img className="fill" src={art(`s-${k}-${pic.object ? 'ob' : 'plain'}`)} alt="" />
       <Sides name={`s-${k}${pic.object || k === 'sea' ? '' : '-p'}`} />
       <Standing pic={pic} frame="scene" />

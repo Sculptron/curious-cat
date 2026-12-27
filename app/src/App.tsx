@@ -3,6 +3,7 @@ import { Capacitor } from '@capacitor/core'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { dayKey, dueCard, giftTime } from './lib/days'
 import { fit } from './lib/fit'
+import { watchSound } from './lib/sound'
 import type { Trouble } from './lib/lesson'
 import { cancelGift, scheduleGift } from './lib/native'
 import { finishIntro, getState, keepCard, load, patchJourney, setGift, setJourney, setShort, sleep, touchClock, wake, useStore } from './lib/store'
@@ -107,6 +108,8 @@ export default function App() {
       document.removeEventListener('visibilitychange', turn)
     }
   }, [])
+
+  useEffect(() => (ready ? watchSound() : undefined), [ready])
 
   const home = useCallback(() => setAt({ screen: 'home' }), [])
   const tab = (t: Tab) => setAt(t === 'ask' ? { screen: 'home' } : t === 'map' ? { screen: 'map' } : { screen: 'cards', subject: null })

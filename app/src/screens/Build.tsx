@@ -1,6 +1,7 @@
 import { type CSSProperties, useEffect, useState } from 'react'
 import { art } from '../lib/art'
 import { type Trouble, buildLesson } from '../lib/lesson'
+import { play } from '../lib/sound'
 import { patchJourney, useStore } from '../lib/store'
 import { Btn, Cat, Cover, Field, H, LiveCat, P, Quiet, Screen, Yarn, t, u } from '../ui'
 
@@ -54,6 +55,11 @@ export function Build({ onReady, onTrouble, onLeave }: { onReady: () => void; on
   }, [question]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const ready = !!journey?.lesson
+  const serious = !!journey?.lesson?.serious
+  const [hadLesson] = useState(ready)
+  useEffect(() => {
+    if (ready && !hadLesson && !serious) void play('ready')
+  }, [ready]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!trouble) return
     // Fixed words go up at once, even over a half-typed hunch.
@@ -236,7 +242,7 @@ export function NoLesson({ trouble, onHome, onAsk }: { trouble: Extract<Trouble,
       {crisis ? (
         <Quiet onClick={onHome}>Back to Home</Quiet>
       ) : (
-        <Btn onClick={onHome} style={SOFT}>
+        <Btn hush onClick={onHome} style={SOFT}>
           Ask something else
         </Btn>
       )}

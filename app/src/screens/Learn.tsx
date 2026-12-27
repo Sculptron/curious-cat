@@ -225,7 +225,7 @@ function Opening({ lesson, picture, onGo, onLeave }: { lesson: Lesson; picture: 
       darkTop={!dark}
       behind={
         <div style={{ position: 'absolute', inset: 0, animation: lesson.serious ? 'fade .8s ease-out' : 'zoom .8s cubic-bezier(.2,.8,.3,1)' }}>
-          <Scene pic={picture} />
+          <Scene pic={picture} raised={subjectKey(picture.subject) === 'sea' ? 'low' : undefined} />
         </div>
       }
     >

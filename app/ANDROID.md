@@ -34,4 +34,4 @@ Raise `versionCode` in `android/app/build.gradle` for each APK you hand out.
 - `public/art/` is exported from the picture library: `s-` opening scenes, `p-` card portraits, `o-` objects, `i-` idea pictures, `t-` patterns, `g-` diagram grounds, `b-` card backs, `m-` islands, `cat-` and `L-` the cat and its moving parts.
 - `CatPhonePlugin.java` is the only native code of our own: the voice window for the mic button, and whether the phone is on silent.
 
-Run `npm test` for the date, sunset and diagram checks.
+Run `npm test` for the date, sunset, diagram, screen size and suggestion checks.
