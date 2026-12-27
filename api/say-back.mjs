@@ -29,14 +29,13 @@ export default async function handler(req, res) {
 
   try {
     const client = new Anthropic({ timeout: 12_000, maxRetries: 1 });
-    const { result, line, usage } = await replyToAnswer(client, {
+    const { result, line } = await replyToAnswer(client, {
       question: body.question.trim(),
       mainPoint: body.say_back.trim(),
       answer: body.answer.trim(),
       serious: body.serious === true,
     });
-    const test = { usage };
-    res.status(200).json(result === "crisis" ? { result, message: MESSAGES.crisis, test } : { result, line, test });
+    res.status(200).json(result === "crisis" ? { result, message: MESSAGES.crisis } : { result, line });
   } catch (e) {
     res.status(502).json({ error: `Reply failed: ${e.message}` });
   }

@@ -9,10 +9,9 @@ import { LESSON_SCHEMA, checkLesson, replaceText, shuffleOptions, tidy } from ".
 const SYSTEM = readFileSync(new URL("./lesson-prompt.txt", import.meta.url), "utf8");
 
 export const LEVELS = ["novice", "seeker", "adept"];
-export const MODELS = ["claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"];
-export const EFFORTS = ["low", "medium", "high"];
-// Haiku has no server-side fallback for refusals.
-const NO_FALLBACK = new Set(["claude-haiku-5-5"]);
+const MODEL = "claude-opus-5-6";
+// "low" halves the wait, but in a full round of 270 it told one fact backwards.
+const EFFORT = "medium";
 
 const MAX_TOKENS = 12_000;
 const MIN_TIME_FOR_REPAIR_MS = 6_000;
@@ -42,25 +41,22 @@ const FIX_SYSTEM =
 
 class Refused extends Error {}
 
-export async function writeLesson(client, question, { level, model, effort, deadline }) {
-  const usage = [];
+export async function writeLesson(client, question, { level, deadline }) {
   const timeLeft = () => deadline - Date.now();
 
   const ask = async (system, content, schema, askEffort) => {
     const response = await client.beta.messages.create(
       {
-        model,
+        model: MODEL,
         max_tokens: MAX_TOKENS,
-        ...(NO_FALLBACK.has(model)
-          ? {}
-          : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" }),
+        betas: ["server-side-fallback-2026-07-01"],
+        fallbacks: "default",
         system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
         messages: [{ role: "user", content }],
         output_config: { effort: askEffort, format: { type: "json_schema", schema } },
       },
       { timeout: Math.max(timeLeft(), 1_000), maxRetries: 0 }
     );
-    usage.push(response.usage);
     if (response.stop_reason === "refusal") throw new Refused("refused");
     if (response.stop_reason !== "end_turn") throw new Error(`no usable answer (${response.stop_reason})`);
     return JSON.parse(response.content.filter((block) => block.type === "text").at(-1)?.text ?? "");
@@ -68,7 +64,6 @@ export async function writeLesson(client, question, { level, model, effort, dead
 
   // The question must not be able to close its own tags.
   const task = `<question>${question.replace(/[<>]/g, " ")}</question>\n<level>${level}</level>`;
-  const repairs = [];
   let lesson = null;
   let problems = [];
   let fixable = false;
@@ -86,19 +81,18 @@ export async function writeLesson(client, question, { level, model, effort, dead
         for (const { path, text } of fixes) if (listed.has(path)) replaceText(lesson, path, tidy(text));
       } else {
         const retry = problems.length ? `\n\nAn earlier try failed these checks, so avoid them:\n${describe(problems)}` : "";
-        const answer = await ask(SYSTEM, task + retry, LESSON_SCHEMA, effort);
-        if (answer.outcome !== "lesson") return { outcome: answer.outcome, lesson: null, repairs, usage };
+        const answer = await ask(SYSTEM, task + retry, LESSON_SCHEMA, EFFORT);
+        if (answer.outcome !== "lesson") return { outcome: answer.outcome, lesson: null };
         if (!answer.lesson) throw new Error("the lesson was missing");
         lesson = tidy(answer.lesson);
       }
 
       ({ problems, fixable } = checkLesson(lesson));
-      if (!problems.length) return { outcome: "lesson", lesson: shuffleOptions(lesson), repairs, usage };
-      repairs.push(problems);
+      if (!problems.length) return { outcome: "lesson", lesson: shuffleOptions(lesson) };
       if (timeLeft() < (fixable ? MIN_TIME_FOR_REPAIR_MS : MIN_TIME_FOR_REWRITE_MS)) break;
     }
   } catch (e) {
-    if (e instanceof Refused) return { outcome: "declined", lesson: null, repairs, usage };
+    if (e instanceof Refused) return { outcome: "declined", lesson: null };
     throw e;
   }
   throw new Error(`the lesson did not pass its checks: ${describe(problems)}`);

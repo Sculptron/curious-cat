@@ -41,8 +41,8 @@ export async function replyToAnswer(client, { question, mainPoint, answer, serio
   if (response.stop_reason !== "end_turn") throw new Error(`no usable answer (${response.stop_reason})`);
 
   const reply = JSON.parse(response.content.filter((block) => block.type === "text").at(-1)?.text ?? "");
-  if (reply.result === "crisis") return { result: "crisis", line: null, usage: response.usage };
+  if (reply.result === "crisis") return { result: "crisis", line: null };
   const line = tidy(reply.line);
   if (!line || [...line].length > MAX_LINE) throw new Error(`the reply is ${[...line].length} characters`);
-  return { result: reply.result, line, usage: response.usage };
+  return { result: reply.result, line };
 }
