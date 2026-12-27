@@ -257,6 +257,7 @@ p {
   font-weight: 750;
   font-size: calc(18 * var(--t));
   text-align: center;
+  text-decoration: none;
 }
 .quiet {
   display: flex;
@@ -720,6 +721,406 @@ p {
   font-weight: 550;
   color: #6b4456;
   text-wrap: balance;
+}
+
+/* ---------- onto the home screen ---------- */
+.move {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.move > * {
+  flex-shrink: 0;
+}
+.move.short {
+  --move-head: 108;
+  --mini: 352;
+}
+/* Tall enough for two lines and a third, so the phone below never jumps. */
+.move-head {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(var(--move-head, 122) * var(--t));
+}
+.move-head .say {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.perch {
+  position: relative;
+  align-self: center;
+  margin-top: calc(108 * var(--u));
+}
+.perch-cat {
+  position: absolute;
+  left: 50%;
+  top: calc(-112 * var(--u));
+  width: calc(180 * var(--u));
+  height: calc(180 * var(--u));
+  margin-left: calc(-90 * var(--u));
+  pointer-events: none;
+}
+.mini {
+  position: relative;
+  width: calc(292 * var(--u));
+  height: calc(var(--mini, 408) * var(--u));
+  border: calc(9 * var(--u)) solid var(--ink);
+  border-radius: calc(40 * var(--u));
+  background: #ead2ab;
+  color: var(--ink);
+  overflow: hidden;
+  box-shadow: 0 calc(10 * var(--u)) 0 rgba(26, 14, 40, 0.28);
+  font-size: calc(15 * var(--t));
+  font-weight: 700;
+}
+.dull {
+  display: block;
+  flex: none;
+  border-radius: 9px;
+  background: rgba(58, 27, 51, 0.2);
+}
+.mini-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  padding-top: calc(84 * var(--u));
+  opacity: 0.75;
+}
+.mini-page img {
+  width: calc(150 * var(--u));
+  height: calc(150 * var(--u));
+  margin-bottom: calc(-34 * var(--u));
+}
+.mini-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(9 * var(--u));
+  padding: calc(12 * var(--u)) calc(13 * var(--u));
+  background: #d9b98a;
+}
+.mini-bar.top {
+  top: 0;
+  padding-top: calc(24 * var(--u));
+}
+.mini-bar.bottom {
+  bottom: 0;
+  padding-bottom: calc(20 * var(--u));
+}
+.address {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(8 * var(--u));
+  height: calc(46 * var(--u));
+  border-radius: calc(23 * var(--u));
+  background: var(--paper);
+}
+.address .target {
+  margin-left: calc(2 * var(--u));
+  margin-right: auto;
+}
+.address .target + .dull {
+  margin-right: auto;
+}
+.mini .round,
+.mini-bar .blob {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(42 * var(--u));
+  height: calc(42 * var(--u));
+  border-radius: 50%;
+  background: var(--paper);
+}
+.blob {
+  flex: none;
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  border-radius: 7px;
+  background: rgba(58, 27, 51, 0.2);
+}
+.mini-bar .blob {
+  opacity: 0.6;
+}
+/* The one thing to tap glows, and gives the finger more room than it shows. */
+.target {
+  position: relative;
+  z-index: 1;
+  animation: glow 1.3s ease-in-out infinite;
+}
+.target::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+}
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 3px var(--coral),
+      0 0 0 4px rgba(233, 105, 90, 0.5);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px var(--coral),
+      0 0 0 11px rgba(233, 105, 90, 0.28);
+  }
+}
+.mini-menu,
+.mini-sheet {
+  position: absolute;
+  background: var(--paper);
+  border-radius: calc(24 * var(--u));
+  box-shadow: 0 0 0 calc(400 * var(--u)) rgba(58, 27, 51, 0.32);
+  animation: rise 0.28s ease-out backwards;
+}
+.mini-menu {
+  width: calc(250 * var(--u));
+  padding: calc(9 * var(--u));
+}
+.mini-menu.bottom {
+  bottom: calc(18 * var(--u));
+}
+.mini-menu.top {
+  top: calc(18 * var(--u));
+}
+.mini-menu.left {
+  left: calc(12 * var(--u));
+}
+.mini-menu.right {
+  right: calc(12 * var(--u));
+}
+.mini-row {
+  display: flex;
+  align-items: center;
+  gap: calc(11 * var(--u));
+  width: 100%;
+  min-height: calc(48 * var(--u));
+  padding: 0 calc(10 * var(--u));
+  border-radius: calc(16 * var(--u));
+  line-height: 1.15;
+}
+.mini-sheet {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: calc(16 * var(--u));
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  animation-name: sheetup;
+}
+@keyframes sheetup {
+  from {
+    transform: translateY(60%);
+  }
+}
+.mini-head {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+}
+.mini-head img {
+  width: calc(50 * var(--u));
+  height: calc(50 * var(--u));
+  border-radius: calc(12 * var(--u));
+}
+.mini-circles {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(6 * var(--u));
+  align-items: center;
+  margin: calc(20 * var(--u)) 0 calc(36 * var(--u));
+}
+.mini-circles > * {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  font-size: calc(12.5 * var(--t));
+  line-height: 1.1;
+  text-align: center;
+}
+.mini-circles .blob,
+.mini-circles .round {
+  width: calc(46 * var(--u));
+  height: calc(46 * var(--u));
+  border-radius: 50%;
+  background: rgba(58, 27, 51, 0.16);
+}
+.mini-circles .target {
+  flex: 1.35;
+  gap: calc(4 * var(--u));
+  padding: calc(6 * var(--u)) 0;
+  border-radius: calc(18 * var(--u));
+}
+.mini-list {
+  margin: calc(12 * var(--u)) 0 calc(20 * var(--u));
+}
+.mini-sheet.on-ask.top {
+  top: calc(26 * var(--u));
+}
+.mini-sheet.on-ask.top .mini-head {
+  margin-top: calc(74 * var(--u));
+}
+.mini-sheet.on-ask.bottom {
+  padding-bottom: calc(92 * var(--u));
+}
+.pill {
+  position: absolute;
+  right: calc(18 * var(--u));
+  min-width: calc(84 * var(--u));
+  height: calc(46 * var(--u));
+  padding: 0 calc(18 * var(--u));
+  border-radius: calc(23 * var(--u));
+  background: #2a7f72;
+  color: #fff6e6;
+  text-align: center;
+}
+.top > .pill {
+  top: calc(16 * var(--u));
+}
+.bottom > .pill {
+  bottom: calc(24 * var(--u));
+}
+.mini-home {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(26 * var(--u)) calc(15 * var(--u));
+  height: 100%;
+  align-content: start;
+  padding: calc(72 * var(--u)) calc(18 * var(--u)) 0;
+  background: linear-gradient(#2f7d78, #1d5560);
+}
+.mini-home > i,
+.gap {
+  aspect-ratio: 1;
+  border-radius: 24%;
+  background: rgba(255, 241, 217, 0.24);
+}
+.gap {
+  position: relative;
+  background: none;
+  box-shadow: 0 0 0 2px rgba(255, 241, 217, 0.5);
+}
+.gap img {
+  width: 100%;
+  height: 100%;
+  border-radius: 24%;
+  transform: scale(1.18);
+  animation: land 0.7s 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) backwards;
+}
+.gap b {
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  top: calc(100% + 9px);
+  text-align: center;
+  font-size: calc(13 * var(--t));
+  line-height: 1.1;
+  color: var(--cream);
+  animation: fade 0.4s 1.2s backwards;
+}
+@keyframes land {
+  from {
+    transform: translateY(-300%) rotate(-24deg) scale(1.5);
+    opacity: 0;
+  }
+}
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: calc(8 * var(--u)) 0;
+}
+.dots i {
+  width: 22px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--rest);
+}
+.dots .on {
+  background: var(--coral);
+}
+.eve .dots .on {
+  background: var(--gold);
+}
+.to-do {
+  /* In front of the cat's tail, like the phone. */
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: calc(12 * var(--u)) calc(26 * var(--u)) calc(12 * var(--u)) calc(14 * var(--u));
+  border-radius: 26px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 5px 0 rgba(26, 14, 40, 0.28);
+  font-size: calc(18 * var(--t));
+  font-weight: 700;
+}
+.to-do li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: calc(50 * var(--u));
+}
+.to-do .round {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  border-radius: 50%;
+  background: #f0d3a5;
+}
+.to-do li:first-child .round {
+  background: var(--coral);
+  color: #fff6e6;
+}
+.address-text {
+  margin-top: calc(12 * var(--u));
+  font-weight: 650;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.pointer {
+  position: absolute;
+  z-index: 2;
+  width: calc(62 * var(--u));
+  margin-left: calc(-31 * var(--u));
+  pointer-events: none;
+  animation: point 0.8s ease-in-out infinite alternate;
+}
+.pointer svg {
+  display: block;
+  width: 100%;
+}
+.pointer.bottom {
+  bottom: 12px;
+}
+.pointer.top {
+  top: 12px;
+}
+.pointer.top svg {
+  transform: scaleY(-1);
+}
+@keyframes point {
+  to {
+    transform: translateY(calc(var(--way, 1) * 9px));
+  }
+}
+.pointer.top {
+  --way: -1;
 }
 
 /* ---------- motion ---------- */

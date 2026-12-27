@@ -1,3 +1,4 @@
+import { canMoveIn } from '../lib/homeScreen'
 import { canBuzz, tick } from '../lib/native'
 import { play } from '../lib/sound'
 import { setSettings, useLook, useStore } from '../lib/store'
@@ -26,10 +27,11 @@ function Toggle({ on, icon, title, line, onChange }: { on: boolean; icon: 'sound
   )
 }
 
-export function SettingsScreen({ onDone }: { onDone: () => void }) {
+export function SettingsScreen({ onDone, onMoveIn }: { onDone: () => void; onMoveIn: () => void }) {
   const look = useLook()
   const eve = look === 'eve'
-  const { level, sounds, touch } = useStore().settings
+  const { settings, short } = useStore()
+  const { level, sounds, touch } = settings
   return (
     <Screen bg={eve ? '#17364F' : '#F3DDB6'} look={look} vars={eve ? { '--card': '#2C5170', '--edge': '#0C2234', '--mut': '#D5DEE6', '--off': '#6F8495', '--tick': '#8FE0CF' } : { '--off': '#A58A78', '--tick': '#2A7F72' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', margin: `0 ${u(-4)} 0 ${u(-14)}` }}>
@@ -42,9 +44,9 @@ export function SettingsScreen({ onDone }: { onDone: () => void }) {
         </H>
         <Cat pose="idle" size={118} style={{ marginBottom: u(-5) }} />
       </div>
-      <div role="radiogroup" aria-label="Level" style={{ display: 'flex', flexDirection: 'column', gap: u(12), margin: `0 ${u(-4)}` }}>
+      <div role="radiogroup" aria-label="Level" style={{ display: 'flex', flexDirection: 'column', gap: u(short ? 10 : 12), margin: `0 ${u(-4)}` }}>
         {LEVELS.map(([id, title, line]) => (
-          <button key={id} type="button" role="radio" aria-checked={level === id} onClick={() => (tick(), setSettings({ level: id }))} style={{ display: 'flex', alignItems: 'center', gap: 12, width: '100%', minHeight: t(76), padding: '10px 18px', borderRadius: 22, background: 'var(--card)', color: 'var(--cardfg)', boxShadow: level === id ? 'inset 0 0 0 3px #E9695A' : '0 4px 0 var(--edge)' }}>
+          <button key={id} type="button" role="radio" aria-checked={level === id} onClick={() => (tick(), setSettings({ level: id }))} style={{ display: 'flex', alignItems: 'center', gap: 12, width: '100%', minHeight: t(short ? 64 : 76), padding: short ? '5px 18px' : '10px 18px', borderRadius: 22, background: 'var(--card)', color: 'var(--cardfg)', boxShadow: level === id ? 'inset 0 0 0 3px #E9695A' : '0 4px 0 var(--edge)' }}>
             <span style={{ flex: 1 }}>
               <span className="h" style={{ display: 'block', fontSize: t(21), fontWeight: 660 }}>
                 {title}
@@ -59,7 +61,7 @@ export function SettingsScreen({ onDone }: { onDone: () => void }) {
           </button>
         ))}
       </div>
-      <div style={{ marginTop: u(22), borderTop: '2px dashed var(--rest)', paddingTop: u(10) }}>
+      <div style={{ marginTop: u(short ? 14 : 22), borderTop: '2px dashed var(--rest)', paddingTop: u(10) }}>
         <Toggle on={sounds} icon="sound" title="Sounds" line={onWeb && !isApple ? 'Little knocks as you go' : 'Quiet when your phone is silent'} onChange={() => (setSettings({ sounds: !sounds }), void play('tap'))} />
         {canBuzz && (
           <Toggle
@@ -72,6 +74,13 @@ export function SettingsScreen({ onDone }: { onDone: () => void }) {
               tick()
             }}
           />
+        )}
+        {canMoveIn() && (
+          <button type="button" onClick={() => (tick(), onMoveIn())} style={{ display: 'flex', alignItems: 'center', gap: 14, width: '100%', minHeight: t(56), fontSize: t(17), fontWeight: 700 }}>
+            <Icon name="home" size={24} />
+            <span style={{ flex: 1 }}>Keep me on your home screen</span>
+            <Icon name="right" size={20} />
+          </button>
         )}
       </div>
       <div className="push" />

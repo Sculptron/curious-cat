@@ -3,11 +3,12 @@ import { Capacitor } from '@capacitor/core'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { dayKey, dueCard, giftTime } from './lib/days'
 import { fit } from './lib/fit'
+import { canMoveIn } from './lib/homeScreen'
 import { followKeyboard } from './lib/web'
 import { watchSound } from './lib/sound'
 import type { Trouble } from './lib/lesson'
 import { cancelGift, scheduleGift } from './lib/native'
-import { finishIntro, getState, keepCard, load, patchJourney, setGift, setJourney, setShort, sleep, touchClock, wake, useStore } from './lib/store'
+import { askedHome, finishIntro, getState, keepCard, load, patchJourney, setGift, setJourney, setShort, sleep, touchClock, wake, useStore } from './lib/store'
 import type { KeptCard } from './lib/types'
 import { Build, LostThread, NoLesson } from './screens/Build'
 import { shownPicture } from './lib/art'
@@ -17,6 +18,7 @@ import { Home } from './screens/Home'
 import { Launch } from './screens/Launch'
 import { Learn } from './screens/Learn'
 import { WorldMap } from './screens/Map'
+import { MoveIn } from './screens/MoveIn'
 import type { Tab } from './screens/Nav'
 import { Next } from './screens/Next'
 import { CardView, Reveal } from './screens/Reveal'
@@ -26,15 +28,18 @@ import { closeSheet } from './lib/sheet'
 
 type At =
   | { screen: 'launch' | 'build' | 'learn' | 'sparks' | 'map' | 'gift' | 'settings' }
+  | { screen: 'move'; settled: boolean }
   | { screen: 'home'; welcome?: boolean }
   | { screen: 'trouble'; trouble: Trouble }
   | { screen: 'reveal' | 'next' | 'recall'; card: KeptCard }
   | { screen: 'cards'; subject: string | null }
   | { screen: 'card'; card: KeptCard; subject: string | null }
 
-/** What the app opens on: the hello once, then at most one surprise, then Home. */
+/** What the app opens on: on the website the way to the home screen, the hello once, then at most one surprise, then Home. */
 function firstScreen(): At {
-  const { introSeen, cards, gift, journey } = getState()
+  const { introSeen, homeAsked, cards, gift, journey } = getState()
+  // Before anything else: an iPhone keeps what was made in the browser apart from the home screen.
+  if (!introSeen && !homeAsked && canMoveIn()) return { screen: 'move', settled: false }
   if (!introSeen) return { screen: 'launch' }
   // Halfway through something is no time for a surprise.
   if (!journey) {
@@ -151,6 +156,16 @@ export default function App() {
   const show = () => {
     if (!ready || !at) return null
     switch (at.screen) {
+      case 'move':
+        return (
+          <MoveIn
+            settled={at.settled}
+            onDone={() => {
+              askedHome()
+              setAt({ screen: at.settled ? 'settings' : 'launch' })
+            }}
+          />
+        )
       case 'launch':
         return <Launch onAsk={ask} />
       case 'home':
@@ -231,7 +246,7 @@ export default function App() {
       case 'recall':
         return <Recall card={at.card} onCards={() => tab('cards')} onHome={home} />
       case 'settings':
-        return <SettingsScreen onDone={home} />
+        return <SettingsScreen onDone={home} onMoveIn={() => setAt({ screen: 'move', settled: true })} />
       case 'sparks':
         return <Sparks onAsk={ask} onClose={home} />
     }
