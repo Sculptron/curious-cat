@@ -35,17 +35,24 @@ export function Screen(props: {
   )
 }
 
+/** Pictures whose sun shines past one edge, and on which side. */
+const SHINES: Record<string, number> = { home: 1, studio: 1, meadow: -1, meadown: -1 }
+
 /**
  * What lies beyond a full-screen picture when the screen is wider than it: the
  * same land, mirrored over and over so the hills meet. Hidden on phones.
  */
 export function Sides({ name, style }: { name: string; style?: CSSProperties }) {
   if (name === 'reveal') return <img className="sides burst" src={art('x-reveal')} alt="" loading="lazy" />
+  // The glow belongs only right beside the sun, or it would shine again further out.
+  const plain = name.endsWith('-p')
+  const side = plain ? 1 : SHINES[name]
+  const far = plain ? name.slice(0, -2) : side ? `${name}-0` : name
   return (
     <div className="sides" style={style}>
-      <img className="rim" src={art(`x-${name}`)} alt="" loading="lazy" />
+      {name.startsWith('mapnew') && <img className="rim" src={art(`x-${name}`)} alt="" loading="lazy" />}
       {[-3, -2, -1, 1, 2, 3].map((i) => (
-        <img key={i} src={art(`x-${name}`)} alt="" loading="lazy" style={{ left: `${i * 100}%`, transform: i % 2 ? 'scaleX(-1)' : undefined }} />
+        <img key={i} src={art(`x-${i === side ? name : far}`)} alt="" loading="lazy" style={{ left: `${i * 100}%`, transform: i % 2 ? 'scaleX(-1)' : undefined }} />
       ))}
     </div>
   )
@@ -260,14 +267,14 @@ function Standing({ pic, frame }: { pic: Picture; frame: 'scene' | 'portrait' })
 }
 
 /** The opening scene of a subject, with the object standing in it when there is one. */
-export function Scene({ pic }: { pic: Picture }) {
+export function Scene({ pic, raised }: { pic: Picture; raised?: boolean }) {
   const k = backdrop(pic)
   return (
-    <div className="cover middle">
+    <div className={`cover middle ${raised ? 'raised' : ''}`}>
       <img className="fill" src={art(`s-${k}-${pic.object ? 'ob' : 'plain'}`)} alt="" />
-      <Sides name={`s-${k}`} />
+      <Sides name={`s-${k}${pic.object || k === 'sea' ? '' : '-p'}`} />
       <Standing pic={pic} frame="scene" />
-      {pic.object && <img className="fill" src={art(`s-${k}-front`)} alt="" />}
+      <img className="fill" src={art(`s-${k}-front`)} alt="" />
     </div>
   )
 }

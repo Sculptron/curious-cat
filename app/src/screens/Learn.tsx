@@ -217,6 +217,7 @@ function OpeningTitle({ title }: { title: string }) {
 }
 
 function Opening({ lesson, picture, onGo, onLeave }: { lesson: Lesson; picture: Picture; onGo: () => void; onLeave: () => void }) {
+  const { short } = useStore()
   const dark = SUBJECTS[subjectKey(picture.subject)].title === 'dark'
   return (
     <Screen
@@ -234,9 +235,9 @@ function Opening({ lesson, picture, onGo, onLeave }: { lesson: Lesson; picture: 
             Leave this lesson
           </button>
         </div>
-        <div className="mid" style={{ marginTop: u(-10), animation: 'rise .8s .3s backwards ease-out', color: dark ? 'var(--ink)' : 'var(--cream)' }}>
+        <div className="mid" style={{ marginTop: u(short ? -38 : -10), animation: 'rise .8s .3s backwards ease-out', color: dark ? 'var(--ink)' : 'var(--cream)' }}>
           <OpeningTitle title={lesson.title} />
-          <P s={18} style={{ marginTop: u(12), fontWeight: 650 }}>
+          <P s={18} style={{ marginTop: u(short ? 8 : 12), fontWeight: 650 }}>
             {lesson.subtitle}
           </P>
         </div>

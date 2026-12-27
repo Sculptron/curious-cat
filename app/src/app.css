@@ -147,6 +147,10 @@ p {
 .cover.middle {
   top: var(--cy);
 }
+/* Lifted as far as the picture reaches, to clear a taller row of buttons. */
+.cover.raised {
+  top: max(2 * var(--cy), var(--cy) - 62 * var(--u));
+}
 .fill {
   position: absolute;
   inset: 0;
@@ -171,6 +175,7 @@ p {
   margin-left: -1px;
   height: 100%;
 }
+/* The map's clouds are cut by the edge of their picture, so they fade out before it. */
 .sides .rim {
   left: 0;
   width: 100%;

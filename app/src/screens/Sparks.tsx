@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { SUBJECTS } from '../lib/art'
 import { setBars, tick } from '../lib/native'
-import { getState } from '../lib/store'
+import { getState, useStore } from '../lib/store'
 import { Btn, Close, H, Icon, Scene, t, u } from '../ui'
 
 /** Three questions side by side. New ones come each time the app is opened. */
 export function Sparks({ onAsk, onClose }: { onAsk: (q: string) => void; onClose: () => void }) {
   const [sparks] = useState(() => getState().sparks.more)
   const [at, setAt] = useState(0)
+  const { short } = useStore()
   const row = useRef<HTMLDivElement>(null)
   const dark = SUBJECTS[sparks[at].subject].title === 'dark'
   useEffect(() => setBars(!dark, SUBJECTS[sparks[at].subject].back), [dark, sparks, at])
@@ -29,9 +30,9 @@ export function Sparks({ onAsk, onClose }: { onAsk: (q: string) => void; onClose
       >
         {sparks.map((s, i) => (
           <section key={s.question} aria-label={`Question ${i + 1} of ${sparks.length}`} inert={i !== at}>
-            <Scene pic={s} />
+            <Scene pic={s} raised />
             <div className="body" style={{ color: SUBJECTS[s.subject].title === 'dark' ? 'var(--ink)' : 'var(--cream)' }}>
-              <H s={35} className="mid" style={{ marginTop: u(58) }}>
+              <H s={short ? 29 : 35} className="mid" style={{ marginTop: u(short ? 56 : 58) }}>
                 {s.question}
               </H>
             </div>
