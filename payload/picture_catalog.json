@@ -3,7 +3,7 @@
   {
    "id": "animals",
    "name": "Animals",
-   "covers": "Living or extinct animals, their bodies and behaviour"
+   "covers": "Living or extinct animals, their bodies and behaviour, except animals of the sea"
   },
   {
    "id": "living",
@@ -93,12 +93,12 @@
   {
    "id": "weather",
    "name": "Weather",
-   "covers": "Weather, seasons, climate"
+   "covers": "Weather, seasons, climate, clouds and the colours of the sky"
   },
   {
    "id": "sea",
    "name": "The sea",
-   "covers": "Oceans, ships, coasts, tides"
+   "covers": "Oceans, ships, coasts, tides, and anything that lives in the sea or happens at sea, even when the question is about an animal, a law or an event in history"
   },
   {
    "id": "music",
@@ -136,6 +136,7 @@
   },
   {
    "id": "fish",
+   "subject": "sea",
    "shows": "an orange and white striped fish",
    "fits": "fish in general, reef fish, how fish breathe, aquariums",
    "never": "sharks, whales, dolphins, fish as food, fishing industry, deep sea creatures"
@@ -154,6 +155,7 @@
   },
   {
    "id": "whale",
+   "subject": "sea",
    "shows": "a blue whale spouting",
    "fits": "whales, large sea mammals, whale song",
    "never": "fish, sharks, dolphins, whaling as a cruel or serious topic"
@@ -754,6 +756,7 @@
   },
   {
    "id": "iceberg",
+   "subject": "sea",
    "shows": "an iceberg above and below water",
    "fits": "icebergs, the Titanic's collision, floating ice, polar seas, melting ice",
    "never": "snow, glaciers on land, ice cream"
@@ -802,48 +805,56 @@
   },
   {
    "id": "rainbow",
+   "subject": "weather",
    "shows": "a rainbow between two clouds",
    "fits": "rainbows, colours of light, rain and sun",
    "never": "LGBTQ rights, the sky being blue, promises in religion"
   },
   {
    "id": "oceanliner",
+   "subject": "sea",
    "shows": "an ocean liner with four funnels",
    "fits": "the Titanic, ocean liners, steamships, how big ships float",
    "never": "sailing ships, warships, cruise holidays today, migrants at sea"
   },
   {
    "id": "bigwave",
+   "subject": "sea",
    "shows": "a large curling blue wave",
    "fits": "waves, tsunamis, surfing, the power of the sea",
    "never": "tides, light or sound waves, rivers, floods in cities"
   },
   {
    "id": "submarine",
+   "subject": "sea",
    "shows": "a yellow submarine",
    "fits": "submarines, deep sea exploration, water pressure",
    "never": "a submarine disaster, ships, sea animals"
   },
   {
    "id": "lighthouse",
+   "subject": "sea",
    "shows": "a striped lighthouse shining",
    "fits": "lighthouses, coasts, ships staying safe at night",
    "never": "street lights, cities, the open sea"
   },
   {
    "id": "coral",
+   "subject": "sea",
    "shows": "red branching coral",
    "fits": "coral, reefs, coral bleaching",
    "never": "trees, shells, fish in general"
   },
   {
    "id": "seashell",
+   "subject": "sea",
    "shows": "a pink scallop shell",
    "fits": "sea shells, beaches, molluscs",
    "never": "snails on land, fossils, ships, the oil company"
   },
   {
    "id": "sailingship",
+   "subject": "sea",
    "shows": "a wooden sailing ship with three masts",
    "fits": "the age of sail, explorers by sea, pirates, trade by ship before 1850",
    "never": "the Titanic, steamships, modern ships, the slave trade, submarines"
@@ -994,12 +1005,14 @@
   },
   {
    "id": "shark",
+   "subject": "sea",
    "shows": "a grey shark",
    "fits": "sharks",
    "never": "whales, dolphins, orcas, a fatal attack, other fish"
   },
   {
    "id": "octopus",
+   "subject": "sea",
    "shows": "a pink octopus",
    "fits": "octopuses, squid ink, animals with many arms, clever sea animals",
    "never": "jellyfish, fish, food, monsters"
@@ -1186,6 +1199,7 @@
   },
   {
    "id": "cargoship",
+   "subject": "sea",
    "shows": "a container ship",
    "fits": "shipping, world trade, canals, the Suez Canal, container ships, how goods travel",
    "never": "old sailing trade, slavery, the Titanic, cruise ships, migrants"
@@ -1198,6 +1212,7 @@
   },
   {
    "id": "islandpalm",
+   "subject": "sea",
    "shows": "a small sandy island with one palm tree",
    "fits": "islands, desert islands, coconuts, who owns small islands",
    "never": "Greenland, Britain, Japan, islands with war or poverty, rising seas, continents"
@@ -1288,6 +1303,7 @@
   },
   {
    "id": "gondola",
+   "subject": "sea",
    "shows": "a black gondola on water",
    "fits": "Venice, gondolas, canals in Venice",
    "never": "other cities with canals, big ships, ski lifts"
@@ -1324,6 +1340,7 @@
   },
   {
    "id": "bluesky",
+   "subject": "weather",
    "shows": "a window onto a blue sky with sun and white clouds",
    "fits": "why the sky is blue, clouds, fine weather, the atmosphere",
    "never": "rain, night, other planets' skies, heaven"

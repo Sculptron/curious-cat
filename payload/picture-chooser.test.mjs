@@ -28,6 +28,17 @@ test("catalogue entries are complete and unique", () => {
   }
   for (const o of catalog.objects) assert.ok(o.shows && o.fits && o.never, o.id);
   assert.ok(catalog.subjects.some((s) => s.id === "any"));
+  const subjectIds = new Set(catalog.subjects.map((s) => s.id));
+  for (const o of catalog.objects) assert.ok(!("subject" in o) || subjectIds.has(o.subject), o.id);
+});
+
+test("a sea object always stands in the sea, and only when it is shown", async () => {
+  const whale = { ...choice, subject: "animals", object: "whale" };
+  const pick = (verdict) => choosePicture(clientWith(reply(whale), reply({ verdict, reason: "r" })), "Q");
+  const shown = await pick("fine");
+  assert.deepEqual([shown.subject, shown.object], ["sea", "whale"]);
+  const dropped = await pick("odd");
+  assert.deepEqual([dropped.subject, dropped.object], ["animals", null]);
 });
 
 test("an object is shown only when the second check says fine", async () => {

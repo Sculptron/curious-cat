@@ -236,11 +236,17 @@ function checkDiagram(path, diagram, { fail, checkText }) {
   }
 }
 
+/** "1 times" reads badly over a bar, so words that have a sign become the sign. */
+const UNIT_SIGNS = { times: "×", degrees: "°", percent: "%" };
+const tidyUnit = (unit) => (typeof unit === "string" && UNIT_SIGNS[unit.toLowerCase()]) || unit;
+
 /** Same words, tidied: curly apostrophes, no em dashes, no stray spaces. */
 export function tidy(value) {
   if (Array.isArray(value)) return value.map(tidy);
   if (value && typeof value === "object") {
-    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, tidy(inner)]));
+    return Object.fromEntries(
+      Object.entries(value).map(([key, inner]) => [key, key === "unit" ? tidyUnit(tidy(inner)) : tidy(inner)])
+    );
   }
   if (typeof value !== "string") return value;
   return value

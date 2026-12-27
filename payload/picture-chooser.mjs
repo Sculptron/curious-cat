@@ -111,7 +111,11 @@ export async function choosePicture(client, question) {
     const { usage: checkUsage, ...check } = await checkObject(client, question, picture.proposed);
     picture.check = check;
     picture.usage.push(checkUsage);
-    if (check.verdict === "fine") picture.object = picture.proposed;
+    if (check.verdict === "fine") {
+      picture.object = picture.proposed;
+      // Some objects only make sense in one place: a whale belongs in the sea, not over hills.
+      picture.subject = objects.get(picture.object).subject ?? picture.subject;
+    }
   } catch (e) {
     picture.check = { verdict: "unsure", reason: `Check failed: ${e.message}` };
   }
