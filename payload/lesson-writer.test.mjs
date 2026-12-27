@@ -13,6 +13,7 @@ const good = () => ({
   subtitle: "Why Ivory Coast has ivory in it",
   cards: [
     { type: "idea", heading: "A coast named like a price list", line: "Sailors named each stretch after what they loaded there.", diagram: null },
+    { type: "idea", heading: "Ivory was what they came for", line: "Tusks were bought on this shore and shipped to Europe.", diagram: null },
     { type: "guess", question: "What did they call the next stretch, now Ghana?", options: ["The Salt Coast", "The Gold Coast", "The Timber Coast"], answer: "The Gold Coast", reveal: "It was gold. The name lasted until 1957." },
     {
       type: "idea",
@@ -58,19 +59,19 @@ test("the approved sample lesson passes", () => {
 
 test("long text is fixable, a wrong structure is not", () => {
   assert.equal(checkLesson(withCard(0, { heading: "word ".repeat(20) })).fixable, true);
-  assert.equal(checkLesson(withCard(1, { answer: "The Silver Coast" })).fixable, false);
+  assert.equal(checkLesson(withCard(2, { answer: "The Silver Coast" })).fixable, false);
 });
 
 test("bad lessons are caught", () => {
-  const diagram = (d) => withCard(2, { diagram: d });
+  const diagram = (d) => withCard(3, { diagram: d });
   const mark = (label, value) => ({ label, value });
   const scale = (...values) => ({ kind: "scale", unit: "pH", low: 0, high: 14, low_word: "Sour", high_word: "Soapy", items: values.map((v) => mark("x", v)) });
   const cases = [
     [withCard(0, { line: "Fun 🎉 fact." }), /emoji/],
     [withCard(0, { line: "A **bold** claim." }), /markdown/],
-    [withCard(1, { options: ["The Gold Coast", "the gold coast", "Salt"] }), /same option twice/],
-    [withCard(3, { options: ["What traders took"] }), /exactly 2 options/],
-    [withCard(4, { type: "idea", heading: "h", line: "l", diagram: null }), /^$/],
+    [withCard(2, { options: ["The Gold Coast", "the gold coast", "Salt"] }), /same option twice/],
+    [withCard(4, { options: ["What traders took"] }), /exactly 2 options/],
+    [withCard(5, { type: "idea", heading: "h", line: "l", diagram: null }), /^$/],
     [diagram({ kind: "bars", unit: "m", items: [mark("a", 1), mark("b", 100)] }), /can't be seen/],
     [diagram({ kind: "bars", unit: "m", items: [mark("a", 0), mark("b", 1)] }), /above zero/],
     [diagram({ kind: "timeline", items: [1900, 1800, 2000].map((year) => ({ year, when: `${year}`, what: "x" })) }), /earlier/],
@@ -83,9 +84,15 @@ test("bad lessons are caught", () => {
   for (const [lesson, expected] of cases) assert.match(reasons(lesson), expected);
 });
 
+test("nothing is asked before the third card", () => {
+  const early = good();
+  early.cards.splice(1, 1);
+  assert.match(reasons(early), /must open with two idea cards/);
+});
+
 test("a timeline may show a decade or a century", () => {
   const labels = (...items) =>
-    reasons(withCard(2, { diagram: { kind: "timeline", items: items.map(([year, when]) => ({ year, when, what: "x" })) } }));
+    reasons(withCard(3, { diagram: { kind: "timeline", items: items.map(([year, when]) => ({ year, when, what: "x" })) } }));
   assert.equal(labels([1650, "1600s AD"], [1973, "Early 1970s"], [2001, "2001"]), "");
   assert.match(labels([1750, "1600s"], [1973, "1970s"], [2001, "2001"]), /its year is/);
   assert.match(labels([1650, "1600s"], [1980, "1970s"], [2001, "2001"]), /its year is/);
@@ -125,7 +132,7 @@ test("text that is too long is rewritten by itself", async () => {
 });
 
 test("a broken lesson is written again, and never returned", async () => {
-  const broken = { outcome: "lesson", lesson: withCard(1, { answer: "Nope" }) };
+  const broken = { outcome: "lesson", lesson: withCard(2, { answer: "Nope" }) };
   assert.equal((await write(clientWith(reply(broken), reply({ outcome: "lesson", lesson: good() })))).outcome, "lesson");
   await assert.rejects(write(clientWith(reply(broken)), 5), /did not pass/);
 });

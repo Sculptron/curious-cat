@@ -146,8 +146,9 @@ export function checkLesson(lesson) {
 
   const count = (type) => lesson.cards.filter((card) => card.type === type).length;
   if (lesson.cards.length < 5 || lesson.cards.length > 6) fail("cards", "needs 5 or 6 cards");
-  if (lesson.cards[0]?.type !== "idea") fail("cards.0", "must be an idea card");
-  if (count("idea") < 2 || count("idea") > 4) fail("cards", "needs 2 to 4 idea cards");
+  // The reader learns something before being asked anything.
+  if (lesson.cards.slice(0, 2).some((card) => card.type !== "idea")) fail("cards", "must open with two idea cards");
+  if (count("idea") < 3 || count("idea") > 4) fail("cards", "needs 3 or 4 idea cards");
   if (count("guess") !== 1) fail("cards", "needs exactly one guess card");
   if (count("check") !== 1) fail("cards", "needs exactly one check card");
   if (count("views") > 1) fail("cards", "may have at most one views card");
