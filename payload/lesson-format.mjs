@@ -211,7 +211,8 @@ function checkDiagram(path, diagram, { fail, checkText }) {
     return;
   }
 
-  checkText(`${path}.unit`, diagram.unit, limits.unit, { empty: true });
+  // Bars can count things ("Amount owed 1,000"), but a bare number on a scale means nothing.
+  checkText(`${path}.unit`, diagram.unit, limits.unit, { empty: kind === "bars" });
   items.forEach((item, i) => checkText(`${path}.items.${i}.label`, item.label, limits.label));
   const values = items.map((item) => item.value);
 

@@ -64,7 +64,7 @@ test("long text is fixable, a wrong structure is not", () => {
 test("bad lessons are caught", () => {
   const diagram = (d) => withCard(2, { diagram: d });
   const mark = (label, value) => ({ label, value });
-  const scale = (...values) => ({ kind: "scale", unit: "", low: 0, high: 14, low_word: "Sour", high_word: "Soapy", items: values.map((v) => mark("x", v)) });
+  const scale = (...values) => ({ kind: "scale", unit: "pH", low: 0, high: 14, low_word: "Sour", high_word: "Soapy", items: values.map((v) => mark("x", v)) });
   const cases = [
     [withCard(0, { line: "Fun 🎉 fact." }), /emoji/],
     [withCard(0, { line: "A **bold** claim." }), /markdown/],
@@ -76,6 +76,7 @@ test("bad lessons are caught", () => {
     [diagram({ kind: "timeline", items: [1900, 1800, 2000].map((year) => ({ year, when: `${year}`, what: "x" })) }), /earlier/],
     [diagram({ kind: "timeline", items: [1800, 1900, 2000].map((year) => ({ year, when: "1700", what: "x" })) }), /its year is/],
     [diagram(scale(2, 15)), /off the end/],
+    [diagram({ ...scale(2, 7), unit: "" }), /unit.*is empty/],
     [diagram(scale(7, 7.2)), /overlap/],
     [diagram({ kind: "steps", items: ["only", "two"] }), /3 to 4 items/],
   ];
