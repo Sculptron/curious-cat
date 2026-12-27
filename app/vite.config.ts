@@ -17,6 +17,8 @@ export default defineConfig(({ mode }) => ({
         description: 'Ask anything. Learn it in a few minutes. Keep the card.',
         theme_color: '#EE9F6E',
         background_color: '#EE9F6E',
+        id: '/',
+        start_url: '/',
         display: 'standalone',
         icons: [
           ...[192, 512].map((n) => ({ src: `icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })),

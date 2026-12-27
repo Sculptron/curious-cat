@@ -18,6 +18,8 @@ export interface Gift {
 
 interface Saved {
   introSeen: boolean
+  /** The website offered to move to the home screen, and was told not now. */
+  homeAsked?: boolean
   look: PickedLook | null
   days: string[]
   gift: Gift | null
@@ -77,8 +79,8 @@ function write(key: string, value: unknown) {
 }
 function save(next: Partial<Saved>) {
   set(next)
-  const { introSeen, look, days, gift, journey, settings, shown, soundsCame } = state
-  write(STATE_KEY, { introSeen, look, days, gift, journey, settings, shown, soundsCame } satisfies Saved)
+  const { introSeen, homeAsked, look, days, gift, journey, settings, shown, soundsCame } = state
+  write(STATE_KEY, { introSeen, homeAsked, look, days, gift, journey, settings, shown, soundsCame } satisfies Saved)
 }
 function saveCard(card: KeptCard) {
   const others = state.cards.filter((c) => c.id !== card.id)
@@ -165,6 +167,7 @@ export function flipLook() {
 }
 
 // ---------- the lesson in hand ----------
+export const askedHome = () => save({ homeAsked: true })
 export const finishIntro = () => save({ introSeen: true })
 export const setJourney = (journey: Journey | null) => save({ journey })
 export function patchJourney(patch: Partial<Journey>) {
