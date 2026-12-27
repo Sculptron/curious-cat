@@ -99,6 +99,10 @@ const MAX_LINE_WORDS = 22;
 const EMOJI = /\p{Extended_Pictographic}/u;
 const MARKDOWN = /\*\*|__|`|^\s*(#{1,6}|[-*>])\s/m;
 
+/** True for 1 to `max` characters with no emoji or markdown. */
+export const hasPlainText = (value, max) =>
+  value.trim() !== "" && [...value].length <= max && !EMOJI.test(value) && !MARKDOWN.test(value);
+
 /**
  * Returns { problems, fixable }. `problems` is every reason the lesson can't be
  * shown, as { path, reason }. `fixable` is true when each one is a piece of text
