@@ -1,0 +1,291 @@
+{
+ "subjects": {
+  "philosophy": {
+   "name": "Philosophy",
+   "day": "#F0D0C1",
+   "eve": "#412046",
+   "eveCard": "#65326C",
+   "eveEdge": "#241226",
+   "title": "light",
+   "back": "#5C2C50"
+  },
+  "ancient": {
+   "name": "Ancient worlds",
+   "day": "#F0E0C1",
+   "eve": "#48231E",
+   "eveCard": "#70362F",
+   "eveEdge": "#281311",
+   "title": "dark",
+   "back": "#8C3A35"
+  },
+  "music": {
+   "name": "Art and music",
+   "day": "#F0C5C1",
+   "eve": "#331E48",
+   "eveCard": "#4F2F70",
+   "eveEdge": "#1C1128",
+   "title": "light",
+   "back": "#3B2256"
+  },
+  "living": {
+   "name": "Living things",
+   "day": "#F0E7C1",
+   "eve": "#1E4841",
+   "eveCard": "#2F7065",
+   "eveEdge": "#112824",
+   "title": "dark",
+   "back": "#1C6A5C"
+  },
+  "chemistry": {
+   "name": "Chemistry",
+   "day": "#D3E8D8",
+   "eve": "#1E4048",
+   "eveCard": "#2F6370",
+   "eveEdge": "#112328",
+   "title": "light",
+   "back": "#164A58"
+  },
+  "earth": {
+   "name": "Earth",
+   "day": "#F3D2B8",
+   "eve": "#452143",
+   "eveCard": "#6B3368",
+   "eveEdge": "#261225",
+   "title": "light",
+   "back": "#4A2340"
+  },
+  "money": {
+   "name": "Money",
+   "day": "#F0E2C1",
+   "eve": "#482D1E",
+   "eveCard": "#70462F",
+   "eveEdge": "#281911",
+   "title": "dark",
+   "back": "#1F6F78"
+  },
+  "borders": {
+   "name": "Borders",
+   "day": "#F0DDC1",
+   "eve": "#24423F",
+   "eveCard": "#386662",
+   "eveEdge": "#142423",
+   "title": "light",
+   "back": "#2C5570"
+  },
+  "industry": {
+   "name": "Industry",
+   "day": "#F0DAC1",
+   "eve": "#481E2F",
+   "eveCard": "#702F49",
+   "eveEdge": "#28111A",
+   "title": "light",
+   "back": "#562338"
+  },
+  "cities": {
+   "name": "Cities",
+   "day": "#F0D8C6",
+   "eve": "#1F2247",
+   "eveCard": "#30356E",
+   "eveEdge": "#111327",
+   "title": "light",
+   "back": "#2C3066"
+  },
+  "sea": {
+   "name": "The sea",
+   "day": "#F3DDB6",
+   "eve": "#17364F",
+   "eveCard": "#24547A",
+   "eveEdge": "#0D1E2B",
+   "title": "light",
+   "back": "#17516C"
+  },
+  "computing": {
+   "name": "Computing",
+   "day": "#D6E4DA",
+   "eve": "#1E2448",
+   "eveCard": "#2F3870",
+   "eveEdge": "#111428",
+   "title": "light",
+   "back": "#2B2350"
+  },
+  "physics": {
+   "name": "Physics",
+   "day": "#D5D9EE",
+   "eve": "#1E2448",
+   "eveCard": "#2F3870",
+   "eveEdge": "#111428",
+   "title": "light",
+   "back": "#1F2752"
+  },
+  "mind": {
+   "name": "The mind",
+   "day": "#F0CEC1",
+   "eve": "#292343",
+   "eveCard": "#403668",
+   "eveEdge": "#171325",
+   "title": "dark",
+   "back": "#3E3680"
+  },
+  "space": {
+   "name": "Space",
+   "day": "#D6CAE7",
+   "eve": "#291E48",
+   "eveCard": "#402F70",
+   "eveEdge": "#171128",
+   "title": "light",
+   "back": "#221742"
+  },
+  "food": {
+   "name": "Food",
+   "day": "#F0E0C1",
+   "eve": "#48281E",
+   "eveCard": "#703E2F",
+   "eveEdge": "#281611",
+   "title": "dark",
+   "back": "#1F5F68"
+  },
+  "sport": {
+   "name": "Sport and games",
+   "day": "#E6F0C1",
+   "eve": "#1E4838",
+   "eveCard": "#2F7057",
+   "eveEdge": "#11281F",
+   "title": "dark",
+   "back": "#1F5F86"
+  },
+  "body": {
+   "name": "The human body",
+   "day": "#F0D2C1",
+   "eve": "#481E31",
+   "eveCard": "#702F4C",
+   "eveEdge": "#28111B",
+   "title": "light",
+   "back": "#74304E"
+  },
+  "animals": {
+   "name": "Animals",
+   "day": "#F0E4C1",
+   "eve": "#384224",
+   "eveCard": "#576638",
+   "eveEdge": "#1F2414",
+   "title": "dark",
+   "back": "#5E6E3C"
+  },
+  "history": {
+   "name": "Modern history",
+   "day": "#F0DCC1",
+   "eve": "#402628",
+   "eveCard": "#633B3E",
+   "eveEdge": "#231516",
+   "title": "light",
+   "back": "#543A3C"
+  },
+  "language": {
+   "name": "Words",
+   "day": "#F0D9C1",
+   "eve": "#213245",
+   "eveCard": "#334E6B",
+   "eveEdge": "#121C26",
+   "title": "light",
+   "back": "#28405C"
+  },
+  "weather": {
+   "name": "Weather",
+   "day": "#CEE0E4",
+   "eve": "#223B44",
+   "eveCard": "#355B69",
+   "eveEdge": "#132025",
+   "title": "light",
+   "back": "#34587E"
+  },
+  "law": {
+   "name": "Law and society",
+   "day": "#EDDCC5",
+   "eve": "#262840",
+   "eveCard": "#3B3E63",
+   "eveEdge": "#151623",
+   "title": "light",
+   "back": "#30324E"
+  },
+  "any": {
+   "name": "Anything",
+   "day": "#F0DEC1",
+   "eve": "#481E2E",
+   "eveCard": "#702F47",
+   "eveEdge": "#281119",
+   "title": "dark",
+   "back": "#5E2A48"
+  }
+ },
+ "float": [
+  "airplane",
+  "atom",
+  "balloon",
+  "bee",
+  "blackhole",
+  "butterfly",
+  "dwarfplanet",
+  "fireworks",
+  "fish",
+  "lightning",
+  "lizard",
+  "moon",
+  "musicnotes",
+  "octopus",
+  "rainbow",
+  "raincloud",
+  "ringedplanet",
+  "rocket",
+  "satellite",
+  "shark",
+  "snowflake",
+  "soapbubbles",
+  "sun",
+  "supersonicjet",
+  "whale",
+  "windycloud"
+ ],
+ "scale": {
+  "steppyramid": 0.98,
+  "prism": 0.82,
+  "flask": 0.72,
+  "fruittree": 0.8,
+  "volcano": 0.82,
+  "gramophone": 0.8,
+  "marketstall": 0.88,
+  "factory": 0.8,
+  "skyline": 0.95,
+  "sailingship": 0.95,
+  "ringedplanet": 0.88,
+  "mindgarden": 0.92,
+  "oldcomputer": 0.95,
+  "checkpoint": 0.92,
+  "door": 0.98,
+  "oceanliner": 0.92,
+  "lighthouse": 0.95,
+  "bridge": 0.8,
+  "elephant": 0.88,
+  "airplane": 0.85,
+  "bicycle": 0.86,
+  "submarine": 0.82,
+  "dinosaur": 0.86,
+  "bigwave": 0.88,
+  "pianokeys": 0.92,
+  "mountain": 0.86,
+  "cargoship": 0.86,
+  "hotdog": 0.86,
+  "car": 0.88,
+  "gondola": 0.8,
+  "supersonicjet": 0.82,
+  "teamscarf": 0.84,
+  "shark": 0.86,
+  "gamecontroller": 0.9,
+  "handshake": 0.88,
+  "canyon": 0.88,
+  "television": 0.92,
+  "stampalbum": 0.92,
+  "brasscalculator": 0.88,
+  "bankbuilding": 0.94,
+  "teapot": 0.9
+ }
+}

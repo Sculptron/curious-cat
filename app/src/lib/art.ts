@@ -1,0 +1,44 @@
+import data from '../data/subjects.json'
+import type { KeptCard, Picture } from './types'
+
+export interface Subject {
+  name: string
+  day: string
+  eve: string
+  eveCard: string
+  eveEdge: string
+  /** Whether the opening's title reads best in light or dark letters. */
+  title: 'light' | 'dark'
+  back: string
+}
+
+export const SUBJECTS = data.subjects as Record<string, Subject>
+const FLOATS = new Set<string>(data.float)
+const SCALE = data.scale as Record<string, number>
+
+export const art = (name: string) => `${import.meta.env.BASE_URL}art/${name}.webp`
+
+/** A picture the app has no drawing for falls back to the neutral subject. */
+export const subjectKey = (key: string) => (key in SUBJECTS ? key : 'any')
+
+/** Where an object stands. `size` is the scale of its 560 x 600 drawing. */
+export function place(pic: Picture, frame: 'scene' | 'portrait') {
+  const object = pic.object!
+  const floating = FLOATS.has(object)
+  const sea = subjectKey(pic.subject) === 'sea'
+  const scale = SCALE[object] ?? 0.95
+  if (frame === 'scene')
+    return sea
+      ? { x: 192, y: floating ? 560 : 612, size: scale, shadow: false, floating }
+      : { x: 195, y: floating ? 570 : 618, size: scale, shadow: true, floating }
+  return sea
+    ? { x: 150, y: 318, size: (0.8 * scale) / 0.95, shadow: false, floating }
+    : { x: 150, y: floating ? 306 : 332, size: (0.84 * scale) / 0.95, shadow: true, floating }
+}
+
+/** The picture on a kept card, unless the person said it looked off. */
+export const shownPicture = (card: KeptCard): Picture => (card.plain ? { ...card.picture, object: null } : card.picture)
+
+export function preload(names: string[]) {
+  for (const name of names) new Image().src = art(name)
+}

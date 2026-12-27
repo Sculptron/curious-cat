@@ -1,15 +1,41 @@
+import type { LessonReply, Level, Picture, SayBackReply } from './types'
+
 // On the web the API is same-origin, so the base is empty. The Android build
 // (vite --mode android) sets it to the deployed site in .env.android.
 const API_BASE = import.meta.env.VITE_API_BASE ?? ''
 
-export async function postJson(path: string, body: unknown): Promise<Response> {
+/** The phone could not reach the server at all, as opposed to a failed lesson. */
+export class OfflineError extends Error {}
+
+async function postJson<T>(path: string, body: unknown, timeoutMs: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  // CapacitorHttp ignores AbortSignal, so the time limit is raced instead.
+  const tooSlow = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error('Timed out')), timeoutMs)
+  })
   try {
-    return await fetch(`${API_BASE}${path}`, {
+    const request = fetch(`${API_BASE}${path}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
+    }).catch(() => {
+      throw new OfflineError('No connection')
     })
-  } catch {
-    throw new Error("Couldn't reach the Curious Cat server. Check your internet connection and try again.")
+    const response = await Promise.race([request, tooSlow])
+    if (!response.ok) throw new Error(`Server answered ${response.status}`)
+    return (await Promise.race([response.json(), tooSlow])) as T
+  } finally {
+    clearTimeout(timer)
   }
 }
+
+export const LESSON_TIMEOUT_MS = 70_000
+
+export const fetchLesson = (question: string, level: Level) =>
+  postJson<LessonReply>('/api/lesson', { question, level }, LESSON_TIMEOUT_MS)
+
+export const fetchReply = (body: { question: string; say_back: string; answer: string; serious: boolean }) =>
+  postJson<SayBackReply>('/api/say-back', body, 30_000)
+
+export const fetchPicture = (question: string) =>
+  postJson<Picture>('/api/choose-picture', { question }, 55_000)
