@@ -92,6 +92,8 @@ test("a timeline may show a decade or a century", () => {
 
 test("text is tidied", () => {
   assert.deepEqual(tidy({ a: ["It's  gold — really "] }), { a: ["It’s gold, really"] });
+  assert.deepEqual(tidy({ unit: "times" }), { unit: "×" });
+  assert.deepEqual(tidy({ unit: "km" }), { unit: "km" });
 });
 
 test("text can only be replaced where text already is", () => {
