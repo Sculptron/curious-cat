@@ -1,0 +1,1091 @@
+/*
+  --u is the size of one drawing-board pixel (390 x 844) on this phone, for
+  pictures. --t is the same for words, but never shrinks below what is readable.
+  --col is how wide the words and buttons are, and --side what is left on each
+  side of them on a wide screen. All of them are set in App.tsx.
+*/
+:root {
+  --ink: #3a1b33;
+  --cream: #fff1d9;
+  --coral: #e9695a;
+  --gold: #f6c453;
+  --brick: #c4412c;
+  --brick-edge: #8a2530;
+  --serif: 'Fraunces Variable', Georgia, serif;
+  --sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: #2a1430;
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+img {
+  display: block;
+  -webkit-user-drag: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  text-align: inherit;
+  touch-action: manipulation;
+}
+button:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- frame and screens ---------- */
+.frame {
+  /* Clear of the status bar and the gesture bar, whatever their size. */
+  --top: max(calc(44 * var(--u)), calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + 6px));
+  --bottom: max(calc(22 * var(--t)), calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 10px));
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #2a1430;
+}
+/* A browser keeps its own clear of the clock, so the room for it would be wasted. */
+.web .frame {
+  --top: max(calc(14 * var(--u)), calc(env(safe-area-inset-top, 0px) + 6px));
+}
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  transition:
+    background-color 0.7s,
+    color 0.7s;
+}
+.screen.day {
+  --fg: var(--ink);
+  --rest: rgba(58, 27, 51, 0.22);
+  --card: #fff1d9;
+  --cardfg: var(--ink);
+  --edge: #d9ae84;
+  --mut: #6b4456;
+  --ph: #7a5262;
+  --mic: #f6d3a4;
+  --track: rgba(58, 27, 51, 0.16);
+}
+.screen.eve {
+  --fg: var(--cream);
+  --rest: rgba(255, 241, 217, 0.3);
+  --card: #46367a;
+  --cardfg: var(--cream);
+  --edge: #1c1238;
+  --mut: #dcd3e8;
+  --ph: #cdbbe6;
+  --mic: rgba(255, 241, 217, 0.14);
+  --track: rgba(255, 241, 217, 0.18);
+}
+/* Holds the words and buttons. Scrolls only when large text needs the room. */
+.body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: var(--top) calc(var(--side) + 24 * var(--u)) calc(var(--bottom) + 12 * var(--u));
+}
+.body::-webkit-scrollbar {
+  display: none;
+}
+.body > * {
+  flex-shrink: 0;
+}
+.push {
+  flex: 1 0 calc(4 * var(--u));
+}
+/*
+  A 390 x 844 picture that always covers the frame. Backdrops keep their sky, so
+  the sun and moon stay clear of the title. Scenes with an object keep their middle.
+*/
+.cover {
+  position: absolute;
+  left: var(--cx);
+  top: 0;
+  width: var(--cw);
+  height: var(--ch);
+  pointer-events: none;
+}
+.cover.middle {
+  top: var(--cy);
+}
+/* Lifted, as far as the picture reaches: high to clear a taller row of buttons,
+   low to keep the cat's boat above the button. */
+.cover.high {
+  top: max(2 * var(--cy), var(--cy) - 62 * var(--u));
+}
+.cover.low {
+  top: max(2 * var(--cy), var(--cy) - 26 * var(--u));
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The land beyond a picture, only on screens wider than it. */
+.sides {
+  display: none;
+}
+.wide .sides {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.sides img {
+  position: absolute;
+  top: 0;
+  /* A hair wider on both sides, so no line shows where two meet. */
+  width: calc(100% + 2px);
+  margin-left: -1px;
+  height: 100%;
+}
+/* The map's clouds are cut by the edge of their picture, so they fade out before it. */
+.sides .rim {
+  left: 0;
+  width: 100%;
+  margin: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent 10%, transparent 90%, #000);
+  mask-image: linear-gradient(90deg, #000, transparent 10%, transparent 90%, #000);
+}
+.wide .sides.burst {
+  inset: 0 auto auto -150%;
+  width: 400%;
+  height: 100%;
+}
+.night {
+  transition: opacity 0.9s ease-in-out;
+}
+
+/* ---------- words ---------- */
+.h {
+  font-family: var(--serif);
+  font-variation-settings:
+    'SOFT' 80,
+    'WONK' 1;
+  font-weight: 640;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.p {
+  line-height: 1.45;
+  font-weight: 500;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.mid {
+  text-align: center;
+}
+/* Centred lines look better even than full. */
+.mid.p,
+.mid .p {
+  text-wrap: balance;
+}
+.cream {
+  color: var(--cream);
+}
+
+/* ---------- buttons ---------- */
+.b {
+  transition:
+    transform 0.1s ease-out,
+    box-shadow 0.1s ease-out,
+    background-color 0.7s,
+    color 0.7s;
+}
+.b:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 transparent !important;
+}
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: calc(58 * var(--t));
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: var(--brick);
+  color: #fff6e6;
+  box-shadow: 0 5px 0 var(--brick-edge);
+  font-weight: 750;
+  font-size: calc(18 * var(--t));
+  text-align: center;
+}
+.quiet {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  font-weight: 700;
+  font-size: calc(16 * var(--t));
+  text-align: center;
+}
+.outline {
+  border: 2px solid rgba(255, 241, 217, 0.6);
+  border-radius: 20px;
+  min-height: calc(56 * var(--t));
+}
+.square {
+  width: calc(58 * var(--t));
+  height: calc(58 * var(--t));
+  flex: none;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.opts {
+  display: flex;
+  flex-direction: column;
+  gap: calc(15 * var(--u));
+}
+.opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: calc(60 * var(--t));
+  padding: 8px 20px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 4px 0 var(--edge);
+  color: var(--cardfg);
+  font-size: calc(18 * var(--t));
+  font-weight: 700;
+  line-height: 1.2;
+}
+.opt.right {
+  background: #2a7f72;
+  box-shadow: 0 4px 0 #155048;
+  color: #fff6e6;
+}
+.opt.miss {
+  background: #f3c6a8;
+  box-shadow: 0 4px 0 #d29a7c;
+  color: var(--ink);
+}
+.opt.off {
+  background: rgba(255, 241, 217, 0.14);
+  box-shadow: none;
+  color: var(--cream);
+}
+.opt[disabled] {
+  cursor: default;
+  opacity: 1;
+}
+/* ---------- top bar, thread, day and evening switch ---------- */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: 0 calc(-8 * var(--u)) 0 calc(-14 * var(--u));
+}
+.thread {
+  position: relative;
+  flex: 1;
+  height: 26px;
+  margin-right: 14px;
+}
+.thread svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.thread img {
+  position: absolute;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+}
+.switch {
+  position: relative;
+  width: 84px;
+  height: 44px;
+  flex: none;
+  border-radius: 22px;
+  background: var(--track);
+  transition: background-color 0.7s;
+}
+.switch i {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  background: var(--gold);
+  transition: transform 0.45s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.eve .switch i {
+  transform: translateX(40px);
+}
+.switch span {
+  position: absolute;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg);
+}
+.switch span:first-of-type {
+  left: 0;
+}
+.switch span:last-of-type {
+  right: 0;
+}
+.eve .switch span:last-of-type,
+.day .switch span:first-of-type {
+  color: var(--ink);
+}
+.dot {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 22px;
+  background: var(--track);
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- bottom nav ---------- */
+.nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 calc(var(--side) + 28px) var(--bottom);
+  display: flex;
+  color: var(--cream);
+}
+.nav button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: calc(13 * var(--t));
+  font-weight: 700;
+  opacity: 0.82;
+}
+.nav button[aria-current] {
+  opacity: 1;
+}
+.nav span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 34px;
+  border-radius: 17px;
+}
+.nav [aria-current] span {
+  background: var(--coral);
+  color: var(--ink);
+}
+/* The keyboard is up: give the room to what is being typed. */
+.typing .nav,
+.typing .rows {
+  display: none;
+}
+.typing .has-nav {
+  padding-bottom: 12px;
+}
+.has-nav {
+  padding-bottom: calc(var(--bottom) + 62px + 12 * var(--u));
+}
+
+/* ---------- pictures ---------- */
+.panel {
+  position: relative;
+  margin: calc(12 * var(--u)) calc(-8 * var(--u)) 0;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 6px 0 rgba(58, 27, 51, 0.14);
+}
+.cat {
+  position: relative;
+  flex: none;
+}
+.cat img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cat .tail {
+  transform-origin: 78% 82%;
+  animation: sway 3.6s ease-in-out infinite;
+}
+.cat .head {
+  animation: bob 4.2s ease-in-out infinite;
+}
+.cat .blink {
+  opacity: 0;
+  animation:
+    bob 4.2s ease-in-out infinite,
+    blink 4.6s linear infinite;
+}
+.cat.calm .head {
+  animation: none;
+}
+.cat.calm .blink {
+  animation: blink 5.2s linear infinite;
+}
+/* ---------- something more to open ---------- */
+.more {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: calc(100% + 8 * var(--u));
+  min-height: calc(62 * var(--t));
+  margin: calc(10 * var(--u)) calc(-4 * var(--u)) calc(18 * var(--u));
+  padding: 8px 16px 8px 10px;
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--cardfg);
+  box-shadow: 0 4px 0 var(--edge);
+  animation: rise 0.4s backwards ease-out;
+}
+.more-icon {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--coral);
+  color: var(--ink);
+}
+.more-words {
+  flex: 1;
+  min-width: 0;
+  font-size: calc(17 * var(--t));
+  font-weight: 750;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.more-words small {
+  display: block;
+  font-size: calc(14 * var(--t));
+  font-weight: 700;
+  color: var(--mut);
+}
+.more-kind {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: calc(15 * var(--t));
+  font-weight: 750;
+  color: var(--mut);
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s 0.45s;
+}
+.layer.on {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 8, 30, 0.62);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.on .dim {
+  opacity: 1;
+}
+.sheet {
+  position: absolute;
+  left: var(--side);
+  right: var(--side);
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  /* Leaves the cat and a strip of the card in view. */
+  max-height: calc(100% - var(--top) - 100 * var(--u));
+  padding: calc(44 * var(--u)) calc(28 * var(--u)) calc(var(--bottom) + 12 * var(--u));
+  color: var(--cardfg);
+  outline: 0;
+  transform: translateY(calc(100% + 120 * var(--u)));
+  transition: transform 0.45s cubic-bezier(0.3, 1.05, 0.4, 1);
+}
+.sheet.calm {
+  padding-top: calc(26 * var(--u));
+}
+.on .sheet {
+  transform: none;
+}
+.sheet > * {
+  position: relative;
+  flex: none;
+}
+/* Runs on below the edge, so a bounce never shows what is behind. */
+.sheet .paper {
+  position: absolute;
+  inset: 0 0 -60px;
+  border-radius: 34px 34px 0 0;
+  background: var(--card);
+}
+.sheet .sheet-words {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.sheet .sheet-close {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+}
+.sheet .peeker,
+.sheet .paws {
+  position: absolute;
+  left: 50%;
+  top: calc(-107 * var(--u));
+  width: calc(182 * var(--u));
+  height: calc(182 * var(--u));
+  margin-left: calc(-91 * var(--u));
+}
+.peeker {
+  transform: translateY(calc(120 * var(--u)));
+  transition: transform 0.2s;
+}
+.on .peeker {
+  transform: none;
+  transition: transform 0.55s 0.32s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.paws {
+  opacity: 0;
+  filter: drop-shadow(0 2px 2px rgba(110, 50, 20, 0.45));
+  transition: opacity 0.1s;
+}
+.on .paws {
+  opacity: 1;
+  transition: opacity 0.15s 0.45s;
+}
+.link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.stand {
+  position: absolute;
+}
+.shadow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(24, 8, 30, 0.42), transparent);
+}
+.floaty {
+  animation: bob 5s ease-in-out infinite;
+}
+
+/* ---------- a card you keep. everything scales from --w ---------- */
+.kept {
+  position: relative;
+  width: var(--w);
+  height: calc(var(--w) * 1.467);
+  padding: calc(var(--w) * 0.0234);
+  border-radius: calc(var(--w) * 0.087);
+}
+.kept.copper {
+  background: linear-gradient(135deg, #ffd9b8, #c4703f 30%, #ffe9d6 48%, #a9552f 70%, #ffd2ac);
+}
+.kept.silver {
+  background: linear-gradient(135deg, #f4f7f8, #a9b7bd 30%, #ffffff 48%, #93a3aa 70%, #e9eff1);
+}
+.kept.gold {
+  background: linear-gradient(135deg, #ffe29a, #d9962f 30%, #fff1c4 48%, #c9802b 70%, #ffe29a);
+}
+.kept-in {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--w) * 0.067);
+  background: var(--cream);
+  color: var(--ink);
+}
+.portrait {
+  position: absolute;
+  left: 0;
+  top: calc(var(--w) * -0.13);
+  width: 100%;
+  aspect-ratio: 300 / 380;
+}
+.kept-foot {
+  position: absolute;
+  inset: 68.5% 0 0;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--w) * 0.017);
+  text-align: center;
+  padding: 0 calc(var(--w) * 0.045) calc(var(--w) * 0.02);
+}
+.kept-foot svg {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: calc(var(--w) * 0.06);
+}
+.kept-title {
+  font-family: var(--serif);
+  font-variation-settings:
+    'SOFT' 80,
+    'WONK' 1;
+  font-weight: 680;
+  line-height: 1.08;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.kept-line {
+  font-size: max(calc(var(--w) * 0.05), 12px);
+  line-height: 1.32;
+  font-weight: 550;
+  color: #6b4456;
+  text-wrap: balance;
+}
+
+/* ---------- motion ---------- */
+@keyframes bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    opacity: 0;
+  }
+  95.5%,
+  98% {
+    opacity: 1;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dab {
+  30% {
+    transform: rotate(-4deg) translate(-3px, 3px);
+  }
+  60% {
+    transform: rotate(3deg) translate(2px, -4px);
+  }
+}
+@keyframes popin {
+  from {
+    transform: translateY(30px) scale(0.86);
+  }
+}
+@keyframes roll {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes nudge {
+  30% {
+    transform: translateX(-7px);
+  }
+  65% {
+    transform: translateX(5px);
+  }
+}
+@keyframes leapin {
+  from {
+    transform: translateY(60px) scale(0.8);
+  }
+}
+@keyframes zoom {
+  from {
+    transform: scale(1.18);
+    opacity: 0.2;
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.015, 1.035);
+  }
+}
+@keyframes wind {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes trot {
+  from {
+    transform: translateX(-110%);
+  }
+}
+@keyframes step {
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+.spin {
+  animation: roll 2.4s linear infinite;
+}
+.enter {
+  animation: rise 0.3s ease-out backwards;
+}
+
+/* ---------- card reveal ---------- */
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  12%,
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) rotate(260deg) scale(0.5);
+  }
+}
+@keyframes sweep {
+  to {
+    left: 120%;
+  }
+}
+@keyframes drop {
+  0% {
+    transform: translateY(-120%) rotate(-14deg);
+  }
+  62% {
+    transform: translateY(16px) rotate(2deg);
+  }
+}
+@keyframes glowin {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+@keyframes hop {
+  0% {
+    transform: translateY(115%);
+  }
+  60% {
+    transform: translateY(-8%);
+  }
+}
+.tilt {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.2, 1.3, 0.4, 1);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.tilt.live {
+  transition: transform 0.08s linear;
+}
+.flip {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.5, -0.25, 0.25, 1.25);
+}
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  /* Safari can show the far side through the near one, so the sides also swap halfway round. */
+  transition: visibility 0s var(--half);
+  border-radius: calc(var(--w) * 0.087);
+  overflow: hidden;
+}
+
+/* ---------- launch ---------- */
+@keyframes ballin {
+  /* On a wide screen the picture has no edge to roll in from, so it fades in. */
+  8% {
+    opacity: 1;
+  }
+  0% {
+    opacity: 0;
+    left: -18%;
+    top: 75.8%;
+    transform: rotate(-900deg);
+  }
+}
+@keyframes ballhit {
+  100% {
+    transform: translate(84%, -26%) rotate(300deg);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 101;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes qout {
+  30% {
+    transform: rotate(7deg) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(31%, -7%) rotate(26deg) scale(0.7);
+    opacity: 0;
+  }
+}
+@keyframes leap {
+  6%,
+  94% {
+    opacity: 1;
+  }
+  0% {
+    opacity: 0;
+    left: -85%;
+    top: 66%;
+    transform: rotate(-16deg);
+  }
+  55% {
+    left: -10%;
+    top: 35.5%;
+    transform: rotate(-6deg);
+  }
+  100% {
+    opacity: 0;
+    left: 103%;
+    top: 51%;
+    transform: rotate(16deg);
+  }
+}
+@keyframes inout {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.86);
+  }
+  16% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.02);
+  }
+  24%,
+  86% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@keyframes wave {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+@keyframes popup {
+  from {
+    transform: translateY(75%);
+  }
+}
+@keyframes slideup {
+  from {
+    transform: translateY(calc(520 * var(--u)));
+  }
+}
+@keyframes across {
+  from {
+    left: -13%;
+    transform: rotate(-1080deg);
+  }
+  to {
+    left: 108%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    /* Not a short duration: that would switch transitions on for everything, font size included. */
+    transition: none !important;
+  }
+}
+
+/* ---------- typing ---------- */
+.field {
+  display: block;
+  width: 100%;
+  border: 0;
+  resize: none;
+  background: transparent;
+  color: inherit;
+  font-weight: 560;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-wrap: wrap;
+  scrollbar-width: none;
+}
+/* The blinking line already shows where typing goes. */
+.field:focus-visible {
+  outline: none;
+  caret-color: var(--coral);
+}
+.field::placeholder {
+  color: var(--ph);
+  opacity: 1;
+}
+.field.boxed {
+  border-radius: 24px;
+  padding: 16px 20px;
+  font-size: calc(22 * var(--t));
+  background: var(--card);
+  box-shadow: 0 5px 0 var(--edge);
+  color: var(--cardfg);
+}
+
+/* ---------- three questions side by side ---------- */
+.across {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+/* A scroll area of its own would swallow the sideways swipe. */
+.across .body {
+  overflow: visible;
+}
+.across > section {
+  position: relative;
+  flex: none;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: currentColor;
+  opacity: 0.45;
+  transition:
+    width 0.25s,
+    opacity 0.25s;
+}
+.dots i.on {
+  width: 22px;
+  opacity: 1;
+}

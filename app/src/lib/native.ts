@@ -1,0 +1,141 @@
+import { Capacitor, SystemBars, SystemBarsStyle, registerPlugin } from '@capacitor/core'
+import { Directory, Filesystem } from '@capacitor/filesystem'
+import { Haptics, ImpactStyle } from '@capacitor/haptics'
+import { LocalNotifications } from '@capacitor/local-notifications'
+import { Share } from '@capacitor/share'
+import { getState } from './store'
+import { blendEdges } from './web'
+
+const onPhone = Capacitor.isNativePlatform()
+// None of these are worth stopping for if the phone says no.
+const quietly = (p: Promise<unknown>) => void p.catch(() => {})
+
+// ---------- touch ----------
+/** iPhones don't let a website make them vibrate. */
+export const canBuzz = onPhone || 'vibrate' in navigator
+const tap = (style: ImpactStyle) => {
+  if (getState().settings.touch) quietly(Haptics.impact({ style }))
+}
+export const tick = () => tap(ImpactStyle.Light)
+export const softTap = () => tap(ImpactStyle.Medium)
+export const firmTap = () => tap(ImpactStyle.Heavy)
+export function revealPulses() {
+  softTap()
+  setTimeout(firmTap, 540)
+}
+
+// ---------- status bar ----------
+/**
+ * `dark` screens get light clock and battery icons. `paint` goes behind the
+ * page, where older phones would show a black strip under those icons. On the
+ * website the top of the screen's `picture` decides, when it has one.
+ */
+export function setBars(dark: boolean, paint = '', picture?: HTMLImageElement | null) {
+  if (!onPhone) return void blendEdges(paint, picture)
+  quietly(SystemBars.setStyle({ style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light }))
+  const [color] = paint.match(/#[0-9a-f]{6}/i) ?? []
+  if (color) quietly(CatPhone.paint({ color }))
+}
+
+// ---------- our own small plugin ----------
+interface CatPlugin {
+  /** True when the phone is on silent or vibrate. */
+  quiet(): Promise<{ quiet: boolean }>
+  canListen(): Promise<{ available: boolean }>
+  listen(options: { prompt: string }): Promise<{ text: string }>
+  paint(options: { color: string }): Promise<void>
+}
+const CatPhone = registerPlugin<CatPlugin>('CatPhone')
+
+export async function phoneIsQuiet(): Promise<boolean> {
+  if (!onPhone) return false
+  return (await CatPhone.quiet()).quiet
+}
+
+export async function canListen(): Promise<boolean> {
+  if (!onPhone) return false
+  try {
+    return (await CatPhone.canListen()).available
+  } catch {
+    return false
+  }
+}
+export async function listen(): Promise<string> {
+  try {
+    return (await CatPhone.listen({ prompt: 'What are you wondering?' })).text
+  } catch {
+    return ''
+  }
+}
+
+// ---------- the next-day gift ----------
+const GIFT_ID = 1
+
+/** Returns false when the person said no to notifications. The gift still waits in the app. */
+export async function scheduleGift(question: string, at: Date, ask: boolean): Promise<boolean> {
+  if (!onPhone) return false
+  try {
+    let { display } = await LocalNotifications.checkPermissions()
+    if (display !== 'granted' && ask) display = (await LocalNotifications.requestPermissions()).display
+    if (display !== 'granted') return false
+    await LocalNotifications.cancel({ notifications: [{ id: GIFT_ID }] })
+    await LocalNotifications.schedule({
+      notifications: [
+        {
+          id: GIFT_ID,
+          title: 'I found this while you were out',
+          body: question,
+          schedule: { at, allowWhileIdle: true },
+          smallIcon: 'ic_stat_cat',
+          iconColor: '#C4412C',
+          isExactNotification: false,
+        },
+      ],
+    })
+    return true
+  } catch {
+    return false
+  }
+}
+export function cancelGift() {
+  if (onPhone) quietly(LocalNotifications.cancel({ notifications: [{ id: GIFT_ID }] }))
+}
+
+// ---------- sharing a card ----------
+/** Opens the share menu with the card as a picture. Returns a line to show, if any. */
+export async function sharePicture(picture: Blob, title: string, text: string): Promise<string> {
+  const file = new File([picture], 'curious-cat-card.png', { type: 'image/png' })
+  try {
+    if (onPhone) {
+      const { uri } = await Filesystem.writeFile({
+        path: file.name,
+        directory: Directory.Cache,
+        data: await toBase64(picture),
+      })
+      await Share.share({ title, text, files: [uri], dialogTitle: 'Share your card' })
+      return ''
+    }
+    if (navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file], title, text })
+      return ''
+    }
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(picture)
+    link.download = file.name
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 10_000)
+    return 'Saved as a picture'
+  } catch (e) {
+    const cancelled = /abort|cancel/i.test(`${(e as Error)?.name} ${(e as Error)?.message}`)
+    return cancelled ? '' : 'That didn’t work. Try once more.'
+  }
+}
+
+function toBase64(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(String(reader.result).split(',')[1])
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(blob)
+  })
+}

@@ -44,5 +44,6 @@ I'm not a developer. I build through AI orchestration. I set the product directi
 | [`payload/`](payload/) | The AI layer: system prompt, validator, batch tests and their results |
 | [`app/`](app/) | The working React frontend |
 | [`api/`](api/) | Serverless endpoints that call the AI (API keys are server-side only) |
+| [`app/android/`](app/android/) | Android wrapper (Capacitor) around the same React app; see [`app/ANDROID.md`](app/ANDROID.md) |
 | [`mockups/`](mockups/), [`design/`](design/) | The 10 screen mockups and design system |
 | [`assets/`](assets/) | Theme illustrations and mascot artwork |

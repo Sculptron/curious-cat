@@ -6,6 +6,7 @@
 // object. Holds ANTHROPIC_API_KEY server-side only.
 import Anthropic from "@anthropic-ai/sdk";
 import { catalog, checkObject, choosePicture } from "../payload/picture-chooser.mjs";
+import { tooMany } from "../payload/request-limit.mjs";
 
 export const config = { maxDuration: 60 };
 
@@ -27,6 +28,8 @@ export default async function handler(req, res) {
     res.status(400).json({ error: '"object" is not in the picture catalogue' });
     return;
   }
+
+  if (await tooMany("choose-picture", req, res)) return;
 
   try {
     // Two calls in a row have to finish inside maxDuration.
