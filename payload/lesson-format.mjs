@@ -200,8 +200,11 @@ function checkDiagram(path, diagram, { fail, checkText }) {
       checkText(`${path}.items.${i}.when`, item.when, limits.when);
       checkText(`${path}.items.${i}.what`, item.what, limits.what);
       if (i > 0 && item.year < items[i - 1].year) fail(`${path}.items.${i}`, "is earlier than the one before it");
-      const shown = item.when.replace(/,/g, "").match(/\d{3,}/);
-      if (shown && Number(shown[0]) !== Math.abs(item.year)) {
+      const shown = item.when.replace(/,/g, "").match(/(\d{3,})(s?)/);
+      // "1970s" covers ten years and "1600s" covers a hundred.
+      const span = !shown?.[2] ? 1 : shown[1].endsWith("00") ? 100 : 10;
+      const past = shown ? Math.abs(item.year) - Number(shown[1]) : 0;
+      if (past < 0 || past >= span) {
         fail(`${path}.items.${i}`, `shows ${item.when} but its year is ${item.year}`);
       }
     });
