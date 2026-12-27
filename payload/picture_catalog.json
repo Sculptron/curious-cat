@@ -1464,6 +1464,512 @@
    "shows": "a wall calendar",
    "fits": "calendars, months, weeks, leap years, dates, New Year",
    "never": "one named date that was a tragedy, deadlines as a worry, ageing"
+  },
+  {
+   "id": "owl",
+   "shows": "a brown owl on a branch",
+   "fits": "owls, night animals, birds of prey that hunt at night, wisdom as a symbol",
+   "never": "other birds by name, eagles, ghosts, death omens"
+  },
+  {
+   "id": "frog",
+   "shows": "a green frog",
+   "fits": "frogs, toads, amphibians, tadpoles",
+   "never": "lizards, snakes, fish, dissection, frogs as food"
+  },
+  {
+   "id": "snake",
+   "shows": "a coiled green snake",
+   "fits": "snakes, venom, how snakes move, shedding skin",
+   "never": "snake bite as a worry, worms, eels, dragons, religion"
+  },
+  {
+   "id": "ant",
+   "shows": "a brown ant",
+   "fits": "ants, ant nests, how insects work together",
+   "never": "termites, bees, spiders, pest control worries, other insects by name"
+  },
+  {
+   "id": "snail",
+   "shows": "a snail with an orange shell",
+   "fits": "snails, slugs, slime, being slow",
+   "never": "shells on a beach, sea creatures, snails as food"
+  },
+  {
+   "id": "horse",
+   "shows": "a brown horse",
+   "fits": "horses, riding, horse racing, horsepower",
+   "never": "donkeys, zebras, camels, unicorns, horse meat, one named rider or battle"
+  },
+  {
+   "id": "cow",
+   "shows": "a black and white cow",
+   "fits": "cows, milk, farming of cattle, dairy, methane from cattle",
+   "never": "buffalo, bulls in sport, beef as a debate, cows as sacred, slaughter"
+  },
+  {
+   "id": "rabbit",
+   "shows": "a grey rabbit",
+   "fits": "rabbits, hares, burrows, pets in general that are small and furry",
+   "never": "mice, rats, animal testing, rabbits as food, Easter"
+  },
+  {
+   "id": "tortoise",
+   "shows": "a tortoise with a brown shell",
+   "fits": "tortoises, turtles on land, shells of reptiles, animals that live long",
+   "never": "sea turtles, snails, crabs, lizards"
+  },
+  {
+   "id": "bat",
+   "shows": "a purple bat with open wings",
+   "fits": "bats, echolocation, night flying mammals",
+   "never": "birds, vampires as a story, baseball or cricket bats, where a disease came from"
+  },
+  {
+   "id": "lion",
+   "shows": "a lion with a brown mane",
+   "fits": "lions, big cats in general, predators, the savanna",
+   "never": "tigers, leopards, house cats, one country's symbol, hunting for sport"
+  },
+  {
+   "id": "giraffe",
+   "shows": "a giraffe",
+   "fits": "giraffes, long necks, tall animals",
+   "never": "other animals by name, hunting"
+  },
+  {
+   "id": "flamingo",
+   "shows": "a pink flamingo standing on one leg",
+   "fits": "flamingos, pink birds, why birds stand on one leg",
+   "never": "other birds by name, swans"
+  },
+  {
+   "id": "mosquito",
+   "shows": "a mosquito",
+   "fits": "mosquitoes, why bites itch, flies that bite",
+   "never": "a journey about people dying of malaria, other insects by name, bees"
+  },
+  {
+   "id": "bear",
+   "shows": "a brown bear",
+   "fits": "bears, hibernation, animals of the forest",
+   "never": "polar bears, pandas, teddy bears, falling share prices, an attack on people"
+  },
+  {
+   "id": "camel",
+   "shows": "a camel with one hump",
+   "fits": "camels, humps, desert animals, desert trade by camel, caravans, the Sahara as a trade route",
+   "never": "horses, llamas, one country as a stereotype"
+  },
+  {
+   "id": "chicken",
+   "shows": "a white hen",
+   "fits": "chickens, hens, which came first, domestic birds, egg laying",
+   "never": "wild birds, turkeys, bird flu, slaughter, fried chicken"
+  },
+  {
+   "id": "jellyfish",
+   "shows": "a pink jellyfish",
+   "fits": "jellyfish, stinging sea animals, animals without a brain",
+   "never": "octopus, squid, plankton, an injury from a sting",
+   "subject": "sea"
+  },
+  {
+   "id": "crab",
+   "shows": "a red crab",
+   "fits": "crabs, lobsters, shellfish, walking sideways",
+   "never": "spiders, cancer, the star sign, crabs as food only",
+   "subject": "sea"
+  },
+  {
+   "id": "feather",
+   "shows": "a brown bird feather",
+   "fits": "feathers, plumage, how feathers work, lightness",
+   "never": "leaves, quill pens, one named bird, headdresses"
+  },
+  {
+   "id": "spiderweb",
+   "shows": "a spider web in a wooden frame",
+   "fits": "spider webs, spider silk, how spiders catch food",
+   "never": "the internet, insects by name, fear of spiders, abandoned houses"
+  },
+  {
+   "id": "blooddrop",
+   "shows": "a red drop of blood",
+   "fits": "blood, blood types, why blood is red, clotting, circulation",
+   "never": "war, violence, murder, period worries, blood cancer, a journey marked serious"
+  },
+  {
+   "id": "glasses",
+   "shows": "a pair of round red glasses",
+   "fits": "glasses, short sight, eyesight, lenses, reading glasses",
+   "never": "sunglasses, going blind, microscopes, drinking glasses"
+  },
+  {
+   "id": "stethoscope",
+   "shows": "a doctor's stethoscope",
+   "fits": "doctors, check-ups, medicine as a job, listening to the heart, hospitals",
+   "never": "one named illness, death, vets, music"
+  },
+  {
+   "id": "plaster",
+   "shows": "a sticking plaster",
+   "fits": "small cuts, healing of skin, scabs, plasters, first aid",
+   "never": "surgery, broken bones, war wounds, self-harm, plaster on walls"
+  },
+  {
+   "id": "stomach",
+   "shows": "a pink human stomach",
+   "fits": "the stomach, digestion, hunger, stomach acid, tummy rumbling",
+   "never": "eating disorders, pregnancy, cancer, dieting"
+  },
+  {
+   "id": "noodlebowl",
+   "shows": "a bowl of noodles with egg and chopsticks",
+   "fits": "noodles, ramen, pasta history, chopsticks, soup with noodles",
+   "never": "rice, sushi, one country as a stereotype, pizza"
+  },
+  {
+   "id": "cheese",
+   "shows": "a wedge of yellow cheese with holes",
+   "fits": "cheese, holes in cheese, dairy food, fermented milk",
+   "never": "butter, the Moon being made of cheese, one named cheese without holes"
+  },
+  {
+   "id": "garlic",
+   "shows": "a bulb of garlic",
+   "fits": "garlic, strong smells in cooking, garlic breath",
+   "never": "onions, vampires, garlic as a cure for illness"
+  },
+  {
+   "id": "banana",
+   "shows": "a ripe yellow banana",
+   "fits": "bananas, fruit ripening, tropical fruit, potassium",
+   "never": "other fruit by name, banana republics, racism in sport"
+  },
+  {
+   "id": "tomato",
+   "shows": "a red tomato",
+   "fits": "tomatoes, whether a tomato is a fruit, ketchup, vegetables in general",
+   "never": "peppers, apples, other vegetables by name"
+  },
+  {
+   "id": "carrot",
+   "shows": "an orange carrot",
+   "fits": "carrots, root vegetables, seeing in the dark, vitamin A",
+   "never": "other vegetables by name, rewards and punishment"
+  },
+  {
+   "id": "ricebowl",
+   "shows": "a blue bowl of white rice",
+   "fits": "rice, rice farming, staple foods",
+   "never": "noodles, famine, one country as a stereotype"
+  },
+  {
+   "id": "wheat",
+   "shows": "a bundle of ripe wheat",
+   "fits": "wheat, grain, harvest, farming, gluten, flour, the start of farming",
+   "never": "rice, maize, famine, coeliac disease as a worry, grass"
+  },
+  {
+   "id": "burger",
+   "shows": "a hamburger with cheese and lettuce",
+   "fits": "burgers, hamburgers, fast food",
+   "never": "hot dogs, vegetarianism as a debate, obesity, slaughter"
+  },
+  {
+   "id": "potato",
+   "shows": "two brown potatoes",
+   "fits": "potatoes, chips and crisps, food that came from the Americas",
+   "never": "the Irish famine, sweet potatoes, other vegetables by name"
+  },
+  {
+   "id": "candle",
+   "shows": "a lit white candle in a holder",
+   "fits": "candles, flames, wax, light before electricity",
+   "never": "funerals, a named tragedy, electric light, one religion's ceremony, house fires"
+  },
+  {
+   "id": "campfire",
+   "shows": "a campfire burning on logs",
+   "fits": "fire, how fire burns, early humans and fire, camping, smoke",
+   "never": "house fires, wildfires that killed people, bombs, burning of people or books, volcanoes"
+  },
+  {
+   "id": "umbrella",
+   "shows": "a red and white umbrella",
+   "fits": "umbrellas, staying dry, rain in cities",
+   "never": "storms that killed people, insurance, sunshades"
+  },
+  {
+   "id": "sewingmachine",
+   "shows": "a green sewing machine",
+   "fits": "sewing machines, stitches, clothes making, textiles at home",
+   "never": "factory disasters, forced labour, knitting, weaving looms"
+  },
+  {
+   "id": "needlethread",
+   "shows": "a spool of red thread and a needle",
+   "fits": "sewing, thread, needles, mending clothes, fabric",
+   "never": "medical stitches, injections, sewing machines by name"
+  },
+  {
+   "id": "microwave",
+   "shows": "a microwave oven heating a plate of food",
+   "fits": "microwave ovens, heating food, microwaves in cooking",
+   "never": "radiation as a danger, phone masts, ordinary ovens"
+  },
+  {
+   "id": "fridge",
+   "shows": "a green fridge",
+   "fits": "fridges, freezers, keeping food cold, refrigeration",
+   "never": "ice ages, air conditioning by name, winter"
+  },
+  {
+   "id": "washingmachine",
+   "shows": "a washing machine with clothes inside",
+   "fits": "washing machines, laundry, detergent, housework",
+   "never": "dishwashers, money laundering, drying clothes"
+  },
+  {
+   "id": "toilet",
+   "shows": "a white toilet",
+   "fits": "toilets, flushing, plumbing, sewage, sanitation",
+   "never": "bowel illness, constipation, drains in the street"
+  },
+  {
+   "id": "hammer",
+   "shows": "a hammer with a wooden handle",
+   "fits": "hammers, tools, building things, nails, levers",
+   "never": "court gavels, violence, one political symbol, Thor"
+  },
+  {
+   "id": "plug",
+   "shows": "an electric plug with a cord",
+   "fits": "electricity at home, plugs and sockets, mains power, electric shocks as a science topic",
+   "never": "batteries, lightning, power stations, bath plugs, execution"
+  },
+  {
+   "id": "hotairballoon",
+   "shows": "a striped hot air balloon",
+   "fits": "hot air balloons, why hot air rises, early flight",
+   "never": "party balloons, airships, aeroplanes, a crash"
+  },
+  {
+   "id": "helicopter",
+   "shows": "a red helicopter",
+   "fits": "helicopters, hovering, rotors",
+   "never": "aeroplanes, drones, war, a crash"
+  },
+  {
+   "id": "tractor",
+   "shows": "a green tractor",
+   "fits": "tractors, farming machines, modern farming, diesel engines on farms",
+   "never": "cars, trucks, farming before engines, protests"
+  },
+  {
+   "id": "windturbine",
+   "shows": "a white wind turbine",
+   "fits": "wind power, renewable energy, turbines, electricity from wind",
+   "never": "windmills for grain, fans, solar power, nuclear power"
+  },
+  {
+   "id": "tunnel",
+   "shows": "a road tunnel through stone",
+   "fits": "tunnels, digging underground, roads and railways underground",
+   "never": "caves, mines, a tunnel disaster, near-death experiences"
+  },
+  {
+   "id": "creditcard",
+   "shows": "two bank cards",
+   "fits": "credit cards, debit cards, card payments, contactless, credit",
+   "never": "cash, one person's debt as a worry, identity cards, a named bank"
+  },
+  {
+   "id": "goldbars",
+   "shows": "three gold bars",
+   "fits": "gold as money, why gold is valuable, gold reserves, bullion",
+   "never": "coins, jewellery, gold medals, conflict over mines"
+  },
+  {
+   "id": "shoppingtrolley",
+   "shows": "a shopping trolley full of goods",
+   "fits": "supermarkets, shopping, consumer prices, inflation in shops, buying habits",
+   "never": "online shopping, poverty, shoplifting, luxury goods"
+  },
+  {
+   "id": "laptop",
+   "shows": "an open laptop",
+   "fits": "laptops, personal computers, software, programs, websites, working online",
+   "never": "hacking of a named victim, phones, computers before 1980, robots"
+  },
+  {
+   "id": "spinningtop",
+   "shows": "a striped spinning top",
+   "fits": "spinning, gyroscopes, angular momentum, why spinning things stay up, old toys",
+   "never": "planets, dancing, tornadoes, dizziness"
+  },
+  {
+   "id": "radio",
+   "shows": "a wooden radio with dials",
+   "fits": "radio, broadcasting, radio waves, listening at home",
+   "never": "podcasts, television, radioactivity, propaganda in a genocide"
+  },
+  {
+   "id": "comet",
+   "shows": "a comet with a blue tail",
+   "fits": "comets, meteors, asteroids, shooting stars",
+   "never": "rockets, the death of the dinosaurs, planets, stars",
+   "subject": "space"
+  },
+  {
+   "id": "constellation",
+   "shows": "seven gold stars joined by lines",
+   "fits": "constellations, stars in the night sky, star patterns, finding north by stars, astrology",
+   "never": "the Sun, planets, galaxies, film stars, one country's flag",
+   "subject": "space"
+  },
+  {
+   "id": "earth",
+   "shows": "the planet Earth",
+   "fits": "the Earth as a planet, its spin, shape, gravity, atmosphere, oceans and continents together",
+   "never": "other planets, maps, one country, soil, a war",
+   "subject": "space"
+  },
+  {
+   "id": "eclipse",
+   "shows": "the Moon covering the Sun",
+   "fits": "solar eclipses, eclipses in general",
+   "never": "black holes, phases of the Moon, night, the end of the world",
+   "subject": "space"
+  },
+  {
+   "id": "cave",
+   "shows": "the mouth of a rocky cave with a lantern",
+   "fits": "caves, stalactites, limestone, life in caves, cave exploring",
+   "never": "mines, tunnels, a cave accident, bears"
+  },
+  {
+   "id": "waterfall",
+   "shows": "a waterfall between two rocks",
+   "fits": "waterfalls, rivers, erosion by water, fresh water, hydropower",
+   "never": "the sea, floods that killed people, showers, ice"
+  },
+  {
+   "id": "cyclone",
+   "shows": "a spiral storm cloud seen from above",
+   "fits": "hurricanes, cyclones, typhoons, how big storms spin, storm names",
+   "never": "tornadoes, one named storm that killed people, galaxies, whirlpools",
+   "subject": "weather"
+  },
+  {
+   "id": "snowman",
+   "shows": "a snowman with a hat and scarf",
+   "fits": "snow, snowmen, winter, cold weather fun",
+   "never": "avalanches, ice ages, polar regions, Christmas as a religious day"
+  },
+  {
+   "id": "vikingship",
+   "shows": "a Viking longship with a striped sail",
+   "fits": "Vikings, longships, Norse exploration",
+   "never": "other ships, pirates, Greek or Roman ships, one massacre",
+   "subject": "sea"
+  },
+  {
+   "id": "sword",
+   "shows": "a steel sword with a gold hilt",
+   "fits": "swords, how swords are made, medieval weapons, fencing",
+   "never": "modern war, a murder, execution, knives as crime, samurai by name"
+  },
+  {
+   "id": "knighthelmet",
+   "shows": "a knight's steel helmet",
+   "fits": "knights, armour, the Middle Ages, castles life, tournaments",
+   "never": "Roman or modern soldiers, the Crusades as killing, sports helmets"
+  },
+  {
+   "id": "stonecircle",
+   "shows": "a circle of standing stones",
+   "fits": "Stonehenge, stone circles, standing stones, prehistoric monuments",
+   "never": "pyramids, Roman or Greek ruins, natural rocks, Easter Island"
+  },
+  {
+   "id": "treasurechest",
+   "shows": "a wooden chest full of gold coins",
+   "fits": "treasure, pirates, buried gold, shipwreck treasure, hoards",
+   "never": "stolen colonial wealth, slavery, banks, modern money"
+  },
+  {
+   "id": "suitcase",
+   "shows": "a brown suitcase with travel stickers",
+   "fits": "travel, holidays, packing, tourism, moving abroad by choice",
+   "never": "refugees, deportation, work briefcases, a crash"
+  },
+  {
+   "id": "microphone",
+   "shows": "a metal microphone on a stand",
+   "fits": "public speaking, speeches, recording sound, singing, how microphones work, podcasts",
+   "never": "one named politician, music without voices, spying, telephones"
+  },
+  {
+   "id": "pinetree",
+   "shows": "a green pine tree",
+   "fits": "pine trees, conifers, evergreens, northern forests, cones, very old pines",
+   "never": "broad-leaved trees, rainforest, palm trees, Christmas, wildfires"
+  },
+  {
+   "id": "sunflower",
+   "shows": "a sunflower",
+   "fits": "sunflowers, flowers that follow the Sun, seeds in spirals",
+   "never": "other flowers by name, one painter, one country's symbol"
+  },
+  {
+   "id": "rose",
+   "shows": "a red rose",
+   "fits": "roses, thorns, scent of flowers, flowers as gifts, romance in general",
+   "never": "a break-up, funerals, other flowers by name, a political party"
+  },
+  {
+   "id": "treerings",
+   "shows": "a tree stump showing its rings",
+   "fits": "tree rings, the age of trees, how trees grow thicker, dating by wood, living for centuries as a tree",
+   "never": "deforestation as a debate, flowers, paper"
+  },
+  {
+   "id": "drum",
+   "shows": "a red drum with two sticks",
+   "fits": "drums, rhythm, percussion, beat",
+   "never": "other instruments by name, ears, war drums, oil drums"
+  },
+  {
+   "id": "basketball",
+   "shows": "an orange basketball",
+   "fits": "basketball, bouncing balls, dribbling",
+   "never": "other ball sports, one named player's life"
+  },
+  {
+   "id": "puzzlepiece",
+   "shows": "a green jigsaw piece",
+   "fits": "puzzles, jigsaws, problem solving, how things fit together",
+   "never": "autism, crime mysteries, crosswords by name, a lost person"
+  },
+  {
+   "id": "christmastree",
+   "shows": "a decorated Christmas tree",
+   "fits": "Christmas trees, Christmas customs, Santa Claus, winter holidays",
+   "never": "the birth of Jesus as belief, other religions' festivals, New Year, forests"
+  },
+  {
+   "id": "pumpkinlantern",
+   "shows": "a carved pumpkin lantern",
+   "fits": "Halloween, carved pumpkins, trick or treat, ghosts as fun stories",
+   "never": "death, the Day of the Dead, pumpkins as food, witch trials"
+  },
+  {
+   "id": "teddybear",
+   "shows": "a brown teddy bear",
+   "fits": "teddy bears, soft toys, childhood comfort, toys",
+   "never": "real bears, abuse, illness or death of a child, a journey marked serious"
   }
  ]
 }
