@@ -21,12 +21,21 @@ export const art = (name: string) => `${import.meta.env.BASE_URL}art/${name}.web
 /** A picture the app has no drawing for falls back to the neutral subject. */
 export const subjectKey = (key: string) => (key in SUBJECTS ? key : 'any')
 
+/** Things that live under the surface get the underwater picture, not a place in the sky above the waves. */
+const DEEP = new Set(['fish', 'shark', 'octopus', 'coral', 'seashell', 'submarine'])
+const isSea = (pic: Picture) => subjectKey(pic.subject) === 'sea'
+
+/** Which drawn background an opening or a card portrait uses. */
+export const backdrop = (pic: Picture) => (isSea(pic) && pic.object && DEEP.has(pic.object) ? 'deep' : subjectKey(pic.subject))
+
 /** Where an object stands. `size` is the scale of its 560 x 600 drawing. */
 export function place(pic: Picture, frame: 'scene' | 'portrait') {
   const object = pic.object!
   const floating = FLOATS.has(object)
-  const sea = subjectKey(pic.subject) === 'sea'
+  const sea = isSea(pic)
   const scale = SCALE[object] ?? 0.95
+  // A whale swims at the surface, with the waves in front of it.
+  if (sea && object === 'whale') return frame === 'scene' ? { x: 205, y: 668, size: scale, shadow: false, floating: false } : { x: 150, y: 372, size: (0.8 * scale) / 0.95, shadow: false, floating: false }
   if (frame === 'scene')
     return sea
       ? { x: 192, y: floating ? 560 : 612, size: scale, shadow: false, floating }

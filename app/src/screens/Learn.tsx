@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Diagram } from '../Diagram'
 import { SUBJECTS, art, preload, subjectKey } from '../lib/art'
 import { type Trouble, pictureFor } from '../lib/lesson'
@@ -199,6 +199,23 @@ function Lessons({ journey, lesson, picture, onLeave, onDone, onTrouble }: Ways 
   )
 }
 
+const TITLE_SIZES = [46, 38, 33, 29]
+/** The title steps down in size until it takes two lines, so it never pushes the words into the picture. */
+function OpeningTitle({ title }: { title: string }) {
+  const [step, setStep] = useState(title.length > 20 ? 1 : 0)
+  const box = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const h = box.current?.firstElementChild
+    if (!h || step === TITLE_SIZES.length - 1) return
+    if (h.getBoundingClientRect().height > parseFloat(getComputedStyle(h).lineHeight) * 2.5) setStep(step + 1)
+  }, [step, title])
+  return (
+    <div ref={box}>
+      <H s={TITLE_SIZES[step]}>{title}</H>
+    </div>
+  )
+}
+
 function Opening({ lesson, picture, onGo, onLeave }: { lesson: Lesson; picture: Picture; onGo: () => void; onLeave: () => void }) {
   const dark = SUBJECTS[subjectKey(picture.subject)].title === 'dark'
   return (
@@ -218,7 +235,7 @@ function Opening({ lesson, picture, onGo, onLeave }: { lesson: Lesson; picture: 
           </button>
         </div>
         <div className="mid" style={{ marginTop: u(-10), animation: 'rise .8s .3s backwards ease-out', color: dark ? 'var(--ink)' : 'var(--cream)' }}>
-          <H s={lesson.title.length > 20 ? 38 : 46}>{lesson.title}</H>
+          <OpeningTitle title={lesson.title} />
           <P s={18} style={{ marginTop: u(12), fontWeight: 650 }}>
             {lesson.subtitle}
           </P>

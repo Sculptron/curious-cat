@@ -1,4 +1,4 @@
-import { SUBJECTS, art, place, shownPicture, subjectKey } from './art'
+import { SUBJECTS, art, backdrop, place, shownPicture, subjectKey } from './art'
 import type { KeptCard } from './types'
 
 const EDGES = {
@@ -52,10 +52,11 @@ export async function cardPicture(card: KeptCard): Promise<Blob> {
   const picture = shownPicture(card)
   const k = subjectKey(picture.subject)
   const obj = picture.object
+  const scene = backdrop(picture)
   const [back, behind, front, object, cat] = await Promise.all([
     load(lesson.serious ? 'quiet' : 'reveal'),
-    load(`p-${k}-${obj ? 'ob' : 'plain'}`),
-    obj ? load(`p-${k}-front`) : null,
+    load(`p-${scene}-${obj ? 'ob' : 'plain'}`),
+    obj ? load(`p-${scene}-front`) : null,
     obj ? load(`o-${obj}`) : null,
     load('L-peek-head'),
   ])

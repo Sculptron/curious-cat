@@ -139,15 +139,21 @@ function Scale({ unit, low, high, low_word, high_word, items }: Extract<Data, { 
   const [x0, x1, y] = [26, W - 26, 196]
   const at = (v: number) => x0 + 10 + ((v - low) / (high - low || 1)) * (x1 - x0 - 20)
   const text = items.map((i) => ({ label: i.label, value: withUnit(i.value, unit) }))
-  const widths = text.map((i) => Math.max(wide(i.label, 15), wide(i.value, 17)) + 22)
+  // Three wide labels shrink together until they fit side by side.
+  const full = text.map((i) => Math.max(wide(i.label, 15), wide(i.value, 17)) + 22)
+  const room = W - 16 - 6 * (items.length - 1)
+  const k = Math.min(1, room / full.reduce((a, b) => a + b, 0))
+  const widths = full.map((w) => w * k)
+  // Cold to hot only means something for temperatures; on any other scale it would mislead.
+  const heat = /°\s*[CF]\b|^K$/i.test(unit.trim())
   const spots = spread(items.map((i) => at(i.value)), widths, 8, W - 8)
   return (
     <>
       <defs>
         <linearGradient id="heat">
-          <stop offset="0" stopColor="#3FB0A6" />
-          <stop offset=".5" stopColor="#F6C453" />
-          <stop offset="1" stopColor="#E9695A" />
+          <stop offset="0" stopColor={heat ? '#3FB0A6' : '#B79AE8'} />
+          {heat && <stop offset=".5" stopColor="#F6C453" />}
+          <stop offset="1" stopColor={heat ? '#E9695A' : '#D9C7F7'} />
         </linearGradient>
       </defs>
       <rect x={x0 - 6} y={y - 6} width={x1 - x0 + 12} height={40} rx={20} fill="#1A0D1E" opacity={0.4} />
@@ -157,8 +163,8 @@ function Scale({ unit, low, high, low_word, high_word, items }: Extract<Data, { 
           <path d={`M${spots[i]} 128L${at(item.value)} ${y + 2}`} stroke={CREAM} strokeWidth={4} strokeLinecap="round" />
           <circle cx={at(item.value)} cy={y + 14} r={9} fill={CREAM} />
           <rect x={spots[i] - widths[i] / 2} y={76} width={widths[i]} height={54} rx={16} fill={CREAM} />
-          <Words x={spots[i]} y={93} text={text[i].value} size={17} fill={INK} width={widths[i] - 14} />
-          <Words x={spots[i]} y={114} text={text[i].label} size={15} fill={INK} weight={600} width={widths[i] - 14} />
+          <Words x={spots[i]} y={93} text={text[i].value} size={17 * k} fill={INK} width={widths[i] - 12} />
+          <Words x={spots[i]} y={114} text={text[i].label} size={15 * k} fill={INK} weight={600} width={widths[i] - 12} />
         </g>
       ))}
       <Words x={x0} y={y + 54} text={low_word} size={17} anchor="start" />

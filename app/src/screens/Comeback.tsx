@@ -44,6 +44,8 @@ export function Recall({ card, onCards, onHome }: { card: KeptCard; onCards: () 
   const [was] = useState(card)
   const [pick, setPick] = useState<string | null>(null)
   const { recall, serious, title } = was.lesson
+  // A long question takes a fourth line, so it and the cat give up some room.
+  const long = recall.question.length > 52
   const right = pick === recall.answer
   const after = pick ? afterRecall(was, right, 0) : null
   const choose = (option: string) => {
@@ -61,11 +63,11 @@ export function Recall({ card, onCards, onHome }: { card: KeptCard; onCards: () 
         <P s={16} className="mid" style={{ marginTop: u(28), fontWeight: 650, color: '#CFE4E0' }}>
           From a few days ago
         </P>
-        <H s={33} className="mid" style={{ marginTop: u(8) }}>
+        <H s={long ? 28 : 33} className="mid" style={{ marginTop: u(8) }}>
           {recall.question}
         </H>
         <div className="push" />
-        <LiveCat pose={serious ? 'calm' : 'thinking'} size={235} style={{ alignSelf: 'center' }} />
+        <LiveCat pose={serious ? 'calm' : 'thinking'} size={long ? 205 : 235} style={{ alignSelf: 'center' }} />
         <div className="opts" style={{ marginTop: u(24) }}>
           {recall.options.map((o) => (
             <Opt key={o} onClick={() => choose(o)}>
@@ -81,13 +83,13 @@ export function Recall({ card, onCards, onHome }: { card: KeptCard; onCards: () 
   if (!right)
     return (
       <Screen bg="#4C2F63">
-        <H s={33} className="mid" style={{ marginTop: u(28) }}>
+        <H s={long ? 28 : 33} className="mid" style={{ marginTop: u(28) }}>
           {recall.question}
         </H>
         <div style={{ marginTop: u(26) }}>
           <Opt mark="right">{recall.answer}</Opt>
         </div>
-        {serious ? <LiveCat pose="calm" size={250} style={{ alignSelf: 'center', marginTop: u(24) }} /> : <Cat pose="encouraging" size={264} style={{ alignSelf: 'center', marginTop: u(24) }} />}
+        {serious ? <LiveCat pose="calm" size={long ? 225 : 250} style={{ alignSelf: 'center', marginTop: u(24) }} /> : <Cat pose="encouraging" size={long ? 235 : 264} style={{ alignSelf: 'center', marginTop: u(24) }} />}
         <div className="mid" role="status" style={{ marginTop: u(20) }}>
           <H s={33} as="h2">
             Things wander off.
@@ -103,7 +105,7 @@ export function Recall({ card, onCards, onHome }: { card: KeptCard; onCards: () 
 
   return (
     <Screen bg="#1C6068">
-      <H s={30} className="mid" style={{ marginTop: u(22) }}>
+      <H s={recall.question.length > 44 ? 26 : 30} className="mid" style={{ marginTop: u(22) }}>
         {recall.question}
       </H>
       <div style={{ marginTop: u(20) }}>

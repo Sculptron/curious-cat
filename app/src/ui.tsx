@@ -1,5 +1,5 @@
 import { type CSSProperties, type ReactNode, useEffect, useId } from 'react'
-import { SUBJECTS, art, place, subjectKey } from './lib/art'
+import { SUBJECTS, art, backdrop, place, subjectKey } from './lib/art'
 import { setBars, tick } from './lib/native'
 import { flipLook } from './lib/store'
 import type { Look } from './lib/look'
@@ -237,7 +237,7 @@ function Standing({ pic, frame }: { pic: Picture; frame: 'scene' | 'portrait' })
 
 /** The opening scene of a subject, with the object standing in it when there is one. */
 export function Scene({ pic }: { pic: Picture }) {
-  const k = subjectKey(pic.subject)
+  const k = backdrop(pic)
   return (
     <div className="cover middle">
       <img className="fill" src={art(`s-${k}-${pic.object ? 'ob' : 'plain'}`)} alt="" />
@@ -260,7 +260,7 @@ export function Thumb({ pic, size, radius }: { pic: Picture | null; size: number
 
 // ---------- the card you keep ----------
 export function KeptCardView({ pic, title, line, edge = 'copper', width }: { pic: Picture; title: string; line?: string; edge?: Edge; width: string }) {
-  const k = subjectKey(pic.subject)
+  const k = backdrop(pic)
   // Long titles step down so they never push the line off the card.
   const size = line ? (title.length > 20 ? 0.077 : 0.087) : 0.095
   return (

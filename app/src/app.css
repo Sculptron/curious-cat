@@ -816,7 +816,8 @@ p {
     animation-duration: 0.01s !important;
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01s !important;
+    /* Not a short duration: that would switch transitions on for everything, font size included. */
+    transition: none !important;
   }
 }
 
