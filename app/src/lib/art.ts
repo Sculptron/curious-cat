@@ -21,8 +21,13 @@ export const art = (name: string) => `${import.meta.env.BASE_URL}art/${name}.web
 /** A picture the app has no drawing for falls back to the neutral subject. */
 export const subjectKey = (key: string) => (key in SUBJECTS ? key : 'any')
 
+const DRAWN = new Set<string>(data.objects)
+
+/** The server can know newer drawings than this build has. Those show the plain scene, never a hole. */
+export const drawable = <T extends Picture>(pic: T): T => (pic.object && !DRAWN.has(pic.object) ? { ...pic, object: null } : pic)
+
 /** Things that live under the surface get the underwater picture, not a place in the sky above the waves. */
-const DEEP = new Set(['fish', 'shark', 'octopus', 'coral', 'seashell', 'submarine'])
+const DEEP = new Set(['fish', 'shark', 'octopus', 'coral', 'seashell', 'submarine', 'jellyfish', 'crab'])
 const isSea = (pic: Picture) => subjectKey(pic.subject) === 'sea'
 
 /** Which drawn background an opening or a card portrait uses. */

@@ -1,3 +1,4 @@
+import { drawable } from './art'
 import type { LessonReply, Level, Picture, SayBackReply } from './types'
 
 // On the web the API is same-origin, so the base is empty. The Android build
@@ -32,10 +33,12 @@ async function postJson<T>(path: string, body: unknown, timeoutMs: number): Prom
 export const LESSON_TIMEOUT_MS = 70_000
 
 export const fetchLesson = (question: string, level: Level) =>
-  postJson<LessonReply>('/api/lesson', { question, level }, LESSON_TIMEOUT_MS)
+  postJson<LessonReply>('/api/lesson', { question, level }, LESSON_TIMEOUT_MS).then((reply) =>
+    'picture' in reply && reply.picture ? { ...reply, picture: drawable(reply.picture) } : reply,
+  )
 
 export const fetchReply = (body: { question: string; say_back: string; answer: string; serious: boolean }) =>
   postJson<SayBackReply>('/api/say-back', body, 30_000)
 
 export const fetchPicture = (question: string) =>
-  postJson<Picture>('/api/choose-picture', { question }, 55_000)
+  postJson<Picture>('/api/choose-picture', { question }, 55_000).then(drawable)
