@@ -82,6 +82,14 @@ test("bad lessons are caught", () => {
   for (const [lesson, expected] of cases) assert.match(reasons(lesson), expected);
 });
 
+test("a timeline may show a decade or a century", () => {
+  const labels = (...items) =>
+    reasons(withCard(2, { diagram: { kind: "timeline", items: items.map(([year, when]) => ({ year, when, what: "x" })) } }));
+  assert.equal(labels([1650, "1600s AD"], [1973, "Early 1970s"], [2001, "2001"]), "");
+  assert.match(labels([1750, "1600s"], [1973, "1970s"], [2001, "2001"]), /its year is/);
+  assert.match(labels([1650, "1600s"], [1980, "1970s"], [2001, "2001"]), /its year is/);
+});
+
 test("text is tidied", () => {
   assert.deepEqual(tidy({ a: ["It's  gold — really "] }), { a: ["It’s gold, really"] });
 });
