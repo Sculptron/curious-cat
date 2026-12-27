@@ -180,6 +180,11 @@ p {
 .mid {
   text-align: center;
 }
+/* Centred lines look better even than full. */
+.mid.p,
+.mid .p {
+  text-wrap: balance;
+}
 .cream {
   color: var(--cream);
 }
