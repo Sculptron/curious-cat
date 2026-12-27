@@ -50,7 +50,7 @@ function clientWith(...replies) {
   return { requests, beta: { messages: { create } } };
 }
 const write = (client, seconds = 50, question = "Q") =>
-  writeLesson(client, question, { level: "novice", model: "claude-opus-5-6", effort: "medium", deadline: Date.now() + seconds * 1000 });
+  writeLesson(client, question, { level: "novice", deadline: Date.now() + seconds * 1000 });
 
 test("the approved sample lesson passes", () => {
   assert.equal(reasons(good()), "");

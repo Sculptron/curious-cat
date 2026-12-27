@@ -63,4 +63,4 @@ The app draws the diagram from your facts as plain shapes with labels. Use one w
 - scale: 2 or 3 things placed on one measured line. low and high are the ends, unit is at most 8 characters or empty, low_word and high_word name the ends in at most 9 characters each. Each mark has a label of at most 9 characters and a value between low and high. Marks must not sit on top of each other. Only for a real, evenly spaced measure.
 - steps: 3 or 4 stages of one process in order, each at most 13 characters.
 
-Before you finish, read the lesson once as the reader. Check that every sentence is complete and free of slips, that each answer is exactly one of its options, that the other options are really wrong, that nothing gives an answer away early, that numbers agree, and that every length fits.
+Before you finish, read the lesson once as the reader. Check that every sentence is complete and free of slips, options included (write "an attic", never "a attic", to save a letter), that each answer is exactly one of its options, that the other options are really wrong, that nothing gives an answer away early, that numbers agree, and that every length fits.
