@@ -16,6 +16,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { LEVELS, writeLesson } from "../payload/lesson-writer.mjs";
 import { MESSAGES } from "../payload/lesson-messages.mjs";
 import { NEUTRAL_SUBJECT, choosePicture } from "../payload/picture-chooser.mjs";
+import { tooMany } from "../payload/request-limit.mjs";
 
 export const config = { maxDuration: 60 };
 
@@ -37,6 +38,8 @@ export default async function handler(req, res) {
     res.status(400).json({ error: '"level" is not one of the allowed values' });
     return;
   }
+
+  if (await tooMany("lesson", req, res)) return;
 
   const deadline = Date.now() + TIME_BUDGET_MS;
   const asked = question.trim();

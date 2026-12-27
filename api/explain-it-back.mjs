@@ -9,6 +9,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { execFileSync } from "node:child_process";
 import { writeFileSync, unlinkSync } from "node:fs";
 import { fillExplainItBackPrompt } from "../payload/fill-explain-it-back-prompt.mjs";
+import { tooMany } from "../payload/request-limit.mjs";
 
 export const config = { maxDuration: 30 };
 
@@ -51,6 +52,8 @@ export default async function handler(req, res) {
     });
     return;
   }
+
+  if (await tooMany("explain-it-back", req, res)) return;
 
   let system;
   try {

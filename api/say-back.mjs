@@ -6,6 +6,7 @@
 // Holds ANTHROPIC_API_KEY server-side only.
 import Anthropic from "@anthropic-ai/sdk";
 import { MESSAGES } from "../payload/lesson-messages.mjs";
+import { tooMany } from "../payload/request-limit.mjs";
 import { replyToAnswer } from "../payload/say-back.mjs";
 
 export const config = { maxDuration: 30 };
@@ -26,6 +27,8 @@ export default async function handler(req, res) {
       return;
     }
   }
+
+  if (await tooMany("say-back", req, res)) return;
 
   try {
     const client = new Anthropic({ timeout: 12_000, maxRetries: 1 });

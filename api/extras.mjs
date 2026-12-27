@@ -9,6 +9,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { isLesson, writeExtras } from "../payload/extras.mjs";
 import { LEVELS } from "../payload/lesson-writer.mjs";
+import { tooMany } from "../payload/request-limit.mjs";
 
 export const config = { maxDuration: 60 };
 
@@ -33,6 +34,8 @@ export default async function handler(req, res) {
     res.status(400).json({ error: '"lesson" is not a lesson from /api/lesson' });
     return;
   }
+
+  if (await tooMany("extras", req, res)) return;
 
   try {
     const client = new Anthropic({ timeout: 40_000, maxRetries: 0 });

@@ -12,6 +12,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { execFileSync } from "node:child_process";
 import { writeFileSync, unlinkSync } from "node:fs";
 import { fillPrompt } from "../payload/fill-prompt.mjs";
+import { tooMany } from "../payload/request-limit.mjs";
 
 export const config = { maxDuration: 60 };
 
@@ -51,6 +52,8 @@ export default async function handler(req, res) {
     res.status(400).json({ error: 'Missing required fields: "user_query" and "ui_calibration"' });
     return;
   }
+
+  if (await tooMany("generate-journey", req, res)) return;
 
   let system;
   try {
