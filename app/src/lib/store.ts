@@ -1,5 +1,6 @@
 import { Preferences } from '@capacitor/preferences'
 import { useSyncExternalStore } from 'react'
+import { type Lesson, type Met, putOn, sidesOf, wornOf } from './cat'
 import { type Found, type Today, type When, afterAnswer, daysBetween, newlyFound, pickToday } from './daily'
 import { DAY_MS, RECALL_AFTER_DAYS, dayKey } from './days'
 import { type PickedLook, currentLook, phoneZone, sunLook } from './look'
@@ -36,6 +37,20 @@ interface Saved {
   seen: string | null
   /** Set once sounds were switched on for everyone. After that the choice in settings stands. */
   soundsCame: true
+  /** The shelves someone follows, in the order they chose them. */
+  follow: number[]
+  /** The cat's own name, or empty. */
+  catName: string
+  /** The things someone chose for the cat to wear, or null while it chooses for itself. */
+  wear: number[] | null
+  /** The sides someone has seen on the cat's page. */
+  sidesSeen: number[]
+  /** What the cat has shown so far, and when. */
+  met: Met
+  /** They found out on their own that the cat can be tapped. */
+  tapped: boolean
+  /** They have started a story from the cabinet. */
+  fromShelf: boolean
 }
 
 export interface State extends Saved {
@@ -62,6 +77,13 @@ let state: State = {
   seen: null,
   settings: { level: 'novice', sounds: true, touch: true },
   soundsCame: true,
+  follow: [],
+  catName: '',
+  wear: null,
+  sidesSeen: [],
+  met: {},
+  tapped: false,
+  fromShelf: false,
   cards: [],
   back: false,
   short: false,
@@ -90,8 +112,8 @@ function write(key: string, value: unknown) {
 }
 function save(next: Partial<Saved>) {
   set(next)
-  const { homeAsked, look, days, journey, waiting, settings, found, half, today, remind, seen, soundsCame } = state
-  write(STATE_KEY, { homeAsked, look, days, journey, waiting, settings, found, half, today, remind, seen, soundsCame } satisfies Saved)
+  const { homeAsked, look, days, journey, waiting, settings, found, half, today, remind, seen, soundsCame, follow, catName, wear, sidesSeen, met, tapped, fromShelf } = state
+  write(STATE_KEY, { homeAsked, look, days, journey, waiting, settings, found, half, today, remind, seen, soundsCame, follow, catName, wear, sidesSeen, met, tapped, fromShelf } satisfies Saved)
 }
 function saveCard(card: KeptCard) {
   const others = state.cards.filter((c) => c.id !== card.id)
@@ -142,7 +164,7 @@ const BACK_AFTER_DAYS = 4
 function openDay() {
   const now = Date.now()
   const day = dayKey(now)
-  const { today, found, half, seen } = state
+  const { today, found, half, seen, follow } = state
   const stale = today?.again && MADE.some((n) => !found.some((f) => f.n === n))
   if (today?.day === day && !stale && today.ids.every((n) => MADE.includes(n))) {
     if (seen !== day) save({ seen: day })
@@ -150,7 +172,7 @@ function openDay() {
   }
   const last = seen ? daysBetween(new Date(`${seen}T12:00`).getTime(), now) : 0
   set({ back: found.length > 0 && last >= BACK_AFTER_DAYS, now })
-  save({ today: pickToday(MADE, found, half?.n ?? null, day, today?.ids), seen: day })
+  save({ today: pickToday(MADE, found, half?.n ?? null, day, today?.ids, follow), seen: day })
 }
 
 /** Remembers the place reached in a story, for carrying on later. The first place needs no remembering. */
@@ -177,6 +199,41 @@ const withToday = (now: number) => {
 }
 export const setRemind = (remind: When | null) => save({ remind })
 export const setWaiting = (waiting: string | null) => save({ waiting })
+
+// ---------- the cat ----------
+/** Starts or stops following a shelf. It counts from the next day on. */
+export function followShelf(shelf: number, on: boolean) {
+  const rest = state.follow.filter((s) => s !== shelf)
+  save({ follow: on ? [...rest, shelf] : rest })
+}
+export const nameCat = (catName: string) => save({ catName })
+/** Remembers the day something was shown, so the next new thing waits for another. */
+export function meet(what: Lesson) {
+  if (!state.met[what]) save({ met: { ...state.met, [what]: dayKey(Date.now()) } })
+}
+export function tappedCat() {
+  if (!state.tapped) save({ tapped: true })
+}
+export function startedFromShelf() {
+  if (!state.fromShelf) save({ fromShelf: true })
+}
+/** The first thing to wear. Any others that are due stay new until the cat's page is opened. */
+export function openParcel(side: number) {
+  meet('side')
+  save({ sidesSeen: [side], wear: [side] })
+}
+/** The cat's page was opened. What it has just started to wear stays on. */
+export function seeSides() {
+  // Before the first parcel there is nothing to have seen.
+  if (!state.met.side) return
+  const sides = sidesOf(state.found)
+  if (sides.every((i) => state.sidesSeen.includes(i))) return
+  save({ wear: wornOf(sides, state.wear, state.sidesSeen), sidesSeen: sides })
+}
+export function dressCat(side: number, on: boolean) {
+  const worn = wornOf(sidesOf(state.found), state.wear, state.sidesSeen)
+  save({ wear: on ? putOn(worn, side) : worn.filter((i) => i !== side) })
+}
 
 // ---------- day and evening ----------
 export const useLook = () => {

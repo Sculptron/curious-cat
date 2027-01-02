@@ -28,9 +28,9 @@ export default defineConfig(({ mode }) => ({
       workbox: {
         navigateFallbackDenylist: [/^\/(api|j)\//],
         // The cabinet and the page of every story come along at once. Their pictures follow as they are needed.
-        globPatterns: ['**/*.{js,css,html}', 'cab/{door,board,drawer,things,shadows}.webp', 'j/{fonts,k}/*', 'art/cat-{peek,waving,idle,asleep,present,thinking,delighted}.webp'],
+        globPatterns: ['**/*.{js,css,html}', 'cab/{door,board,drawer,things,shadows}.webp', 'j/{fonts,k}/*', 'cat/*.webp', 'art/cat-{peek,waving,idle,asleep,present,thinking,delighted}.webp'],
         // Drawings, sounds and letters are there at once the second time, and without a connection.
-        runtimeCaching: [{ urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/(art|sounds|assets|cab|j)\//.test(url.pathname), handler: 'StaleWhileRevalidate', options: { cacheName: 'drawings' } }],
+        runtimeCaching: [{ urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/(art|sounds|assets|cab|cat|j)\//.test(url.pathname), handler: 'StaleWhileRevalidate', options: { cacheName: 'drawings' } }],
       },
     }),
   ],

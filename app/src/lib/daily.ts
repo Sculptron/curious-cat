@@ -15,6 +15,8 @@ export interface Today {
   day: string
   ids: number[]
   again?: boolean
+  /** The one that is there because of the reader: from a shelf they follow, or the one they read most. */
+  own?: { n: number; why: 'follow' | 'usual' }
 }
 
 export const PER_DAY = 3
@@ -35,8 +37,25 @@ function shuffle(ids: number[], day: string) {
   return [...ids].sort((a, b) => weight(a) - weight(b))
 }
 
-/** Three stories for a day, from different shelves while there is a choice. A half-finished one comes first. */
-export function pickToday(made: number[], found: Found[], half: number | null, day: string, before: number[] = []): Today {
+/** The shelf that one of the day's stories comes from, and why. Followed shelves take turns. */
+function ownShelf(open: number[], found: Found[], follow: number[], day: string): { s: number; why: 'follow' | 'usual' } | null {
+  const ready = new Set(open.map(shelfOf))
+  const mine = follow.filter((s) => ready.has(s))
+  if (mine.length) return { s: mine[Math.round(Date.parse(day) / DAY_MS || 0) % mine.length], why: 'follow' }
+  const count = new Map<number, number>()
+  for (const f of found) count.set(shelfOf(f.n), (count.get(shelfOf(f.n)) ?? 0) + 1)
+  // One story from a shelf can be chance. Two are the start of a habit. The latest shelf wins a tie.
+  const last = (s: number) => Math.max(...found.filter((f) => shelfOf(f.n) === s).map((f) => f.at))
+  const [top] = [...count].filter(([s, k]) => k > 1 && ready.has(s)).sort((a, b) => b[1] - a[1] || last(b[0]) - last(a[0]))
+  return top ? { s: top[0], why: 'usual' } : null
+}
+
+/**
+ * Three stories for a day. A half-finished one comes first. One comes from a shelf
+ * the reader follows or reads most, and the others from different shelves while
+ * there is a choice.
+ */
+export function pickToday(made: number[], found: Found[], half: number | null, day: string, before: number[] = [], follow: number[] = []): Today {
   const have = new Set(found.map((f) => f.n))
   const open = made.filter((n) => !have.has(n))
   if (!open.length) {
@@ -51,13 +70,17 @@ export function pickToday(made: number[], found: Found[], half: number | null, d
   // What was passed over yesterday waits behind what hasn't been offered.
   const order = [...mixed.filter((n) => !before.includes(n)), ...mixed.filter((n) => before.includes(n))]
   const ids = half && open.includes(half) ? [half] : []
-  for (const fresh of [true, false])
+  const own = ownShelf(open, found, follow, day)
+  const mine = own && (ids.find((n) => shelfOf(n) === own.s) ?? order.find((n) => shelfOf(n) === own.s))
+  if (mine && !ids.includes(mine)) ids.push(mine)
+  const used = (n: number) => ids.some((m) => shelfOf(m) === shelfOf(n))
+  // The rest are surprises, so the other followed shelves wait for their turn.
+  for (const fits of [(n: number) => !used(n) && !follow.includes(shelfOf(n)), (n: number) => !used(n), () => true])
     for (const n of order) {
       if (ids.length === PER_DAY) break
-      if (ids.includes(n) || (fresh && ids.some((m) => shelfOf(m) === shelfOf(n)))) continue
-      ids.push(n)
+      if (!ids.includes(n) && fits(n)) ids.push(n)
     }
-  return { day, ids }
+  return own && mine ? { day, ids, own: { n: mine, why: own.why } } : { day, ids }
 }
 
 export const newlyFound = (n: number, now: number): Found => ({ n, at: now, due: now + RECALL_AFTER_DAYS * DAY_MS, gold: false })

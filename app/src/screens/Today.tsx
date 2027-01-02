@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
-import { daysBetween, dueThing } from '../lib/daily'
-import { dueCard } from '../lib/days'
+import { daysBetween, dueThing, shelfOf } from '../lib/daily'
+import { dueCard, dayKey } from '../lib/days'
 import { tick } from '../lib/native'
 import { press } from '../lib/sound'
-import { useStore } from '../lib/store'
+import { SIDES, character, mayShow } from '../lib/cat'
+import catLines from '../data/catLines.json'
+import { meet, tappedCat, useStore } from '../lib/store'
 import { MADE, STORIES, TOPICS, cover, shelf } from '../lib/stories'
 import type { KeptCard } from '../lib/types'
 import { Thumb } from '../ui'
 import { Go, Pose, Thing } from './Bits'
+import { TheCat, useSides } from './TheCat'
 
+const yarn = `${import.meta.env.BASE_URL}cat/yarn.webp`
 const WORDS = ['none', 'one', 'two', 'three']
 
 /** What the top of the page says, and which cat says it. */
@@ -29,13 +33,49 @@ function useGreeting(first: boolean): [title: string, line: string, pose: string
   return [`Today’s ${WORDS[ids.length]}`, ids.length > 1 ? 'Pick one, or play them all.' : 'The last new story for now.', 'idle']
 }
 
+/** What the cat can tell: one true line for each finished story, the ones about what it wears first. */
+function useTalk(worn: number[]) {
+  const { found } = useStore()
+  const turn = useRef(0)
+  return () => {
+    const mine = [...found].reverse().sort((a, b) => +worn.includes(shelfOf(b.n)) - +worn.includes(shelfOf(a.n)))
+    const told = mine.flatMap(({ n }) => {
+      const s = STORIES.get(n)
+      const own = (catLines as Record<string, Said>)[n]
+      return own ? [own] : s ? [{ line: s.now.split(/(?<=\.) /)[0], from: s.hook }] : []
+    })
+    return told.length ? told[turn.current++ % told.length] : null
+  }
+}
+interface Said {
+  line: string
+  from?: string
+}
+
 const ago = (days: number) => (days === 1 ? 'From yesterday' : `From ${days} days ago`)
 
-export function Today({ first, onStart, onSee, onRecall, onRecallCard }: { first: boolean; onStart: (n: number) => void; onSee: (n: number) => void; onRecall: (n: number) => void; onRecallCard: (c: KeptCard) => void }) {
-  const { today, found, half, cards, now } = useStore()
+export function Today({ first, onStart, onSee, onRecall, onRecallCard, covered, onCat }: { first: boolean; covered: boolean; onCat: () => void; onStart: (n: number) => void; onSee: (n: number) => void; onRecall: (n: number) => void; onRecallCard: (c: KeptCard) => void }) {
+  const { today, found, half, cards, now, met, tapped, catName } = useStore()
   const ids = today?.ids ?? []
   const have = new Set(found.map((f) => f.n))
   const [title, line, pose] = useGreeting(first)
+  const { sides, worn, fresh } = useSides()
+  const talk = useTalk(worn)
+  const [said, setSaid] = useState<Said | null>(null)
+  const [lamp, setLamp] = useState(false)
+  const asleep = pose === 'asleep'
+  useEffect(() => {
+    if (!said) return
+    const timer = setTimeout(() => setSaid(null), said.from ? 5200 : 2400)
+    return () => clearTimeout(timer)
+  }, [said])
+  // From the second day on, yarn shows that the cat is worth a tap. It stays until someone tries.
+  const day = dayKey(now)
+  const later = found.length > 0 && dayKey(found[0].at) !== day
+  const invite = !first && !asleep && !tapped && later && (!!met.tap || mayShow('tap', met, day))
+  useEffect(() => {
+    if (invite && !covered) meet('tap')
+  }, [invite, covered])
   const row = useRef<HTMLDivElement>(null)
   const start = Math.max(0, half && ids.includes(half.n) ? ids.indexOf(half.n) : ids.findIndex((n) => !have.has(n)))
   const [at, setAt] = useState(start)
@@ -56,8 +96,11 @@ export function Today({ first, onStart, onSee, onRecall, onRecallCard }: { first
   const card = first || thing ? null : dueCard(cards, now)
   const asks = thing ? { days: daysBetween(thing.at, now), open: () => onRecall(thing.n) } : card ? { days: daysBetween(card.madeAt, now), open: () => onRecallCard(card) } : null
 
+  // Once someone knows about following, each cover says why it's there.
+  const kind = (n: number) => (!met.follow || !today?.own || half?.n === n ? '' : n !== today.own.n ? 'A surprise: ' : today.own.why === 'follow' ? 'You follow: ' : 'Your usual: ')
+
   return (
-    <section className="page today" aria-label="Today">
+    <section className={`page today ${lamp ? 'lamplit' : ''}`} aria-label="Today">
       {asks && (
         <button type="button" className="remember" onClick={() => (tick(), press(asks.open))}>
           {thing ? <Thing n={thing.n} /> : card && <Thumb pic={card.picture} size={48} radius={14} />}
@@ -67,12 +110,39 @@ export function Today({ first, onStart, onSee, onRecall, onRecallCard }: { first
           </span>
         </button>
       )}
-      <header>
-        <div>
+      <header className={first ? '' : 'with-cat'}>
+        <div className={said ? 'hushed' : ''}>
           <h1>{title}</h1>
           <p>{line}</p>
+          {!first && (
+            <button type="button" className="about" onClick={() => (tick(), onCat())}>
+              {catName || 'Your cat'}
+              {fresh.length ? ` is now ${SIDES[fresh[0]].trait} too` : sides.length ? `: ${character(sides)}` : ''}&nbsp;›
+              {fresh.length > 0 && <img src={yarn} alt="" />}
+            </button>
+          )}
         </div>
-        <Pose name={pose} />
+        {first ? (
+          <Pose name={pose} />
+        ) : (
+          <div className="spot">
+            <TheCat found={found} worn={worn} asleep={asleep} looking={invite} onTap={tappedCat} onTalk={() => setSaid(talk())} onSay={(line) => setSaid({ line })} onLamp={setLamp} sleepy={MADE.some((n) => !have.has(n)) ? 'Tomorrow. Your cabinet is open.' : 'Your cabinet is open.'} />
+            {invite && (
+              <>
+                <i className="pulse" />
+                <img className="ball" src={yarn} alt="" />
+              </>
+            )}
+          </div>
+        )}
+        <div className="says" role="status">
+          {said && (
+            <p>
+              {said.line}
+              {said.from && <small>From “{said.from}”</small>}
+            </p>
+          )}
+        </div>
       </header>
       <div
         ref={row}
@@ -95,7 +165,7 @@ export function Today({ first, onStart, onSee, onRecall, onRecallCard }: { first
           return (
             <article key={n} className={got && !today?.again ? 'got' : ''} style={{ backgroundImage: `url(${cover(s)})` }}>
               <div>
-                <span>{shelf(n).name}</span>
+                <span>{kind(n)}{shelf(n).name}</span>
                 <h2>{s.hook}</h2>
               </div>
               {got && <Thing n={n} />}

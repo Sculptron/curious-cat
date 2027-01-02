@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react'
 import { type When, WHEN, shelfOf, SHELF_SIZE } from '../lib/daily'
+import { nextOn } from '../lib/cat'
+import { dayKey } from '../lib/days'
 import { canMoveIn } from '../lib/homeScreen'
 import { canBuzz, canRemind, firmTap, mayRemind, softTap, tick } from '../lib/native'
 import { play } from '../lib/sound'
 import { answerThing, getState, setRemind, setSettings, useStore } from '../lib/store'
-import { SHELVES, STORIES, TOPICS, shelf, thing } from '../lib/stories'
+import { MADE, SHELVES, STORIES, TOPICS, shelf, thing } from '../lib/stories'
 import type { Level } from '../lib/types'
 import { isApple, onWeb } from '../lib/web'
 import { Go, Pose, Sheet, Soft, Thing } from './Bits'
@@ -106,10 +108,12 @@ export function RecallSheet({ n, onClose, onSee }: { n: number; onClose: () => v
 }
 
 /** What putting a thing down changed on its shelf. */
-export function PlacedSheet({ n, onDone }: { n: number; onDone: () => void }) {
+export function PlacedSheet({ n, onDone, onAnother }: { n: number; onDone: () => void; onAnother: (n: number) => void }) {
   const { found } = useStore()
   const s = shelfOf(n)
   const count = found.filter((f) => shelfOf(f.n) === s).length
+  // The first day stays as simple as it can be.
+  const another = dayKey(found[0].at) !== dayKey(Date.now()) && nextOn(s, MADE, found)
   const { name } = SHELVES[s]
   if (found.length === TOPICS || count === SHELF_SIZE)
     return (
@@ -129,6 +133,7 @@ export function PlacedSheet({ n, onDone }: { n: number; onDone: () => void }) {
       </h2>
       <p>{count === 3 ? 'Three found, so this shelf’s light is on.' : count < 3 ? `Find ${3 - count} more and this shelf lights up.` : `${SHELF_SIZE - count} to go.`}</p>
       <Go onClick={onDone}>Done</Go>
+      {another && <Soft onClick={() => onAnother(another)}>Another from this shelf</Soft>}
     </Sheet>
   )
 }
