@@ -21,11 +21,10 @@ export function Screen(props: {
   over?: ReactNode
   /** Something is open on top, so nothing underneath can be reached. */
   covered?: boolean
-  nav?: boolean
   children: ReactNode
   style?: CSSProperties
 }) {
-  const { bg, look = 'eve', darkTop = look === 'eve', vars, behind, over, covered, nav, children, style } = props
+  const { bg, look = 'eve', darkTop = look === 'eve', vars, behind, over, covered, children, style } = props
   const screen = useRef<HTMLElement>(null)
   useEffect(() => {
     const seen = (picture: string) => screen.current?.querySelector<HTMLImageElement>(picture)
@@ -34,7 +33,7 @@ export function Screen(props: {
   return (
     <main ref={screen} className={`screen ${look}`} style={{ '--bg': bg, ...vars } as CSSProperties}>
       {behind}
-      <div className={nav ? 'body has-nav' : 'body'} style={style} inert={covered}>
+      <div className="body" style={style} inert={covered}>
         {children}
       </div>
       {over}
@@ -43,7 +42,7 @@ export function Screen(props: {
 }
 
 /** Pictures whose sun shines past one edge, and on which side. */
-const SHINES: Record<string, number> = { home: 1, studio: 1, meadow: -1, meadown: -1 }
+const SHINES: Record<string, number> = { studio: 1 }
 
 /**
  * What lies beyond a full-screen picture when the screen is wider than it: the
@@ -57,7 +56,6 @@ export function Sides({ name, style }: { name: string; style?: CSSProperties }) 
   const far = plain ? name.slice(0, -2) : side ? `${name}-0` : name
   return (
     <div className="sides" style={style}>
-      {name.startsWith('mapnew') && <img className="rim" src={art(`x-${name}`)} alt="" loading="lazy" />}
       {[-3, -2, -1, 1, 2, 3].map((i) => (
         <img key={i} src={art(`x-${i === side ? name : far}`)} alt="" loading="lazy" style={{ left: `${i * 100}%`, transform: i % 2 ? 'scaleX(-1)' : undefined }} />
       ))}

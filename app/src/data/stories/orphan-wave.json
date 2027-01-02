@@ -1,0 +1,44 @@
+{
+  "topic": 57,
+  "hook": "In 1700, a giant wave hit Japan, and nobody had felt an earthquake.",
+  "now": "A huge earthquake off North America in January 1700 sent a wave across the Pacific. Dead forests and Japanese records fixed the time to about 9 in the evening.",
+  "unsure": "When the next one will come, and how strong it will be.",
+  "leads": {
+    "topic": 51,
+    "why": "Sea floor slides down in other places too. One of them is the deepest point on Earth."
+  },
+  "quiz": {
+    "question": "What caused the 1700 wave in Japan?",
+    "options": [
+      "A storm",
+      "An earthquake off America",
+      "A volcano in Japan"
+    ],
+    "answer": 1
+  },
+  "tell": "A wave that hit Japan in 1700 is how we know the exact evening of a giant earthquake in America.",
+  "files": [
+    "index.html",
+    "art/boat.webp",
+    "art/bump.webp",
+    "art/city.webp",
+    "art/clock-jp.webp",
+    "art/clock-us.webp",
+    "art/fire.webp",
+    "art/flood.webp",
+    "art/hero.webp",
+    "art/notes.webp",
+    "art/ocean.webp",
+    "art/odds.webp",
+    "art/plate-low.webp",
+    "art/plate-up.webp",
+    "art/ring.webp",
+    "art/sign.webp",
+    "art/soil.webp",
+    "art/tide.webp",
+    "art/town.webp",
+    "art/water.webp",
+    "art/wood-dead.webp",
+    "art/wood-live.webp"
+  ]
+}

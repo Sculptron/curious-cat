@@ -1,8 +1,9 @@
 import { Preferences } from '@capacitor/preferences'
 import { useSyncExternalStore } from 'react'
-import { DAY_MS, SILVER_AFTER_DAYS, dayKey } from './days'
+import { type Found, type Today, type When, afterAnswer, daysBetween, newlyFound, pickToday } from './daily'
+import { DAY_MS, RECALL_AFTER_DAYS, dayKey } from './days'
 import { type PickedLook, currentLook, phoneZone, sunLook } from './look'
-import { type Deal, HOME_SPARKS, MORE_SPARKS, pickSparks } from './sparks'
+import { MADE } from './stories'
 import type { Journey, KeptCard, Settings } from './types'
 
 // Everything the app remembers lives on the phone: one entry for the small
@@ -10,23 +11,29 @@ import type { Journey, KeptCard, Settings } from './types'
 const STATE_KEY = 'cc2.state'
 const CARD_PREFIX = 'cc2.card.'
 
-export interface Gift {
-  question: string
-  /** The day it was picked. It turns up on any later day. */
-  day: string
+/** A story left before its end. */
+export interface Half {
+  n: number
+  at: number
+  of: number
 }
 
 interface Saved {
-  introSeen: boolean
   /** The website offered to move to the home screen, and was told not now. */
   homeAsked?: boolean
   look: PickedLook | null
   days: string[]
-  gift: Gift | null
   journey: Journey | null
+  /** A question asked without a connection, sent as soon as there is one. */
+  waiting: string | null
   settings: Settings
-  /** Suggested questions already offered, so each opening brings new ones. */
-  shown: string[]
+  found: Found[]
+  half: Half | null
+  today: Today | null
+  /** When the cat writes, or null for never. */
+  remind: When | null
+  /** The last day the app was open. */
+  seen: string | null
   /** Set once sounds were switched on for everyone. After that the choice in settings stands. */
   soundsCame: true
 }
@@ -34,8 +41,9 @@ interface Saved {
 export interface State extends Saved {
   ready: boolean
   cards: KeptCard[]
-  sparks: Deal
-  /** The screen is too low for Home at its usual size. */
+  /** Back after a few days away, until the first story of the visit. */
+  back: boolean
+  /** The screen is too low for everything at its usual size. */
   short: boolean
   /** Moves once a minute, so the evening look comes on while the app is open. */
   now: number
@@ -43,16 +51,19 @@ export interface State extends Saved {
 
 let state: State = {
   ready: false,
-  introSeen: false,
   look: null,
   days: [],
-  gift: null,
   journey: null,
+  waiting: null,
+  found: [],
+  half: null,
+  today: null,
+  remind: null,
+  seen: null,
   settings: { level: 'novice', sounds: true, touch: true },
-  shown: [],
   soundsCame: true,
   cards: [],
-  sparks: { home: [], more: [] },
+  back: false,
   short: false,
   now: Date.now(),
 }
@@ -79,8 +90,8 @@ function write(key: string, value: unknown) {
 }
 function save(next: Partial<Saved>) {
   set(next)
-  const { introSeen, homeAsked, look, days, gift, journey, settings, shown, soundsCame } = state
-  write(STATE_KEY, { introSeen, homeAsked, look, days, gift, journey, settings, shown, soundsCame } satisfies Saved)
+  const { homeAsked, look, days, journey, waiting, settings, found, half, today, remind, seen, soundsCame } = state
+  write(STATE_KEY, { homeAsked, look, days, journey, waiting, settings, found, half, today, remind, seen, soundsCame } satisfies Saved)
 }
 function saveCard(card: KeptCard) {
   const others = state.cards.filter((c) => c.id !== card.id)
@@ -110,46 +121,62 @@ export async function load() {
     if (saved && !saved.soundsCame) settings.sounds = true
     set({ ...saved, soundsCame: true, settings, cards: good.sort((a, b) => a.madeAt - b.madeAt) })
   } finally {
-    dealSparks()
-    set({ ready: true, now: Date.now() })
+    openDay()
+    set({ ready: true })
   }
 }
 
 export const setShort = (short: boolean) => {
   if (short !== state.short) set({ short })
 }
-export const touchClock = () => set({ now: Date.now() })
+export function touchClock() {
+  set({ now: Date.now() })
+  if (state.ready) openDay()
+}
 
-// ---------- questions to start from ----------
-/** Android keeps the app alive for days, so coming back after this long counts as opening it. */
-const AWAY_MS = 30 * 60_000
-let asleepSince = 0
+// ---------- today's stories ----------
+/** Away for this many days counts as coming back. */
+const BACK_AFTER_DAYS = 4
 
-function pick(count: number) {
-  const { picked, shown } = pickSparks(count, new Set(state.cards.map((c) => c.question)), state.shown)
-  save({ shown })
-  return picked
+/** Lays out three stories when a new day has begun, and tops up after an app update brought new ones. */
+function openDay() {
+  const now = Date.now()
+  const day = dayKey(now)
+  const { today, found, half, seen } = state
+  const stale = today?.again && MADE.some((n) => !found.some((f) => f.n === n))
+  if (today?.day === day && !stale && today.ids.every((n) => MADE.includes(n))) {
+    if (seen !== day) save({ seen: day })
+    return
+  }
+  const last = seen ? daysBetween(new Date(`${seen}T12:00`).getTime(), now) : 0
+  set({ back: found.length > 0 && last >= BACK_AFTER_DAYS, now })
+  save({ today: pickToday(MADE, found, half?.n ?? null, day, today?.ids), seen: day })
 }
-function dealSparks() {
-  const picked = pick(HOME_SPARKS + MORE_SPARKS)
-  set({ sparks: { home: picked.slice(0, HOME_SPARKS), more: picked.slice(HOME_SPARKS) } })
+
+/** Remembers the place reached in a story, for carrying on later. The first place needs no remembering. */
+export function reachStory(n: number, at: number, of: number) {
+  if (state.found.some((f) => f.n === n)) return
+  if (at > 0) save({ half: { n, at, of } })
+  else if (state.half?.n === n) save({ half: null })
 }
-/** An answered question makes room for a new one. */
-function replaceSpark(question: string) {
-  const { home, more } = state.sparks
-  if (![...home, ...more].some((s) => s.question === question)) return
-  const [next] = pick(1)
-  const swap = (s: (typeof home)[number]) => (s.question === question ? next : s)
-  set({ sparks: { home: home.map(swap), more: more.map(swap) } })
+
+/** Puts a story's thing on its shelf, and counts the day. */
+export function findThing(n: number) {
+  const now = Date.now()
+  const { found, half } = state
+  if (found.some((f) => f.n === n)) return
+  set({ back: false })
+  save({ found: [...found, newlyFound(n, now)], half: half?.n === n ? null : half, days: withToday(now) })
 }
-export const sleep = () => {
-  asleepSince = Date.now()
+export function answerThing(n: number, right: boolean) {
+  save({ found: state.found.map((f) => (f.n === n ? afterAnswer(f, right, Date.now()) : f)) })
 }
-export function wake() {
-  if (state.ready && asleepSince && Date.now() - asleepSince > AWAY_MS) dealSparks()
-  asleepSince = 0
-  touchClock()
+const withToday = (now: number) => {
+  const day = dayKey(now)
+  return state.days.includes(day) ? state.days : [...state.days, day]
 }
+export const setRemind = (remind: When | null) => save({ remind })
+export const setWaiting = (waiting: string | null) => save({ waiting })
 
 // ---------- day and evening ----------
 export const useLook = () => {
@@ -168,15 +195,14 @@ export function flipLook() {
 
 // ---------- the lesson in hand ----------
 export const askedHome = () => save({ homeAsked: true })
-export const finishIntro = () => save({ introSeen: true })
 export const setJourney = (journey: Journey | null) => save({ journey })
 export function patchJourney(patch: Partial<Journey>) {
   if (state.journey) save({ journey: { ...state.journey, ...patch } })
 }
 
-/** Turns the finished lesson into a card, and picks up tomorrow's gift. */
+/** Turns the finished lesson into a card for the drawer. */
 export function keepCard(): KeptCard | null {
-  const { journey, cards, days } = state
+  const { journey, cards } = state
   if (!journey?.lesson || !journey.picture) return null
   const old = cards.find((c) => c.id === journey.again)
   if (old) {
@@ -192,19 +218,12 @@ export function keepCard(): KeptCard | null {
     extras: journey.extras,
     madeAt: now,
     edge: 'copper',
-    due: now + SILVER_AFTER_DAYS * DAY_MS,
+    due: now + RECALL_AFTER_DAYS * DAY_MS,
   }
   saveCard(card)
-  const today = dayKey(now)
-  save({
-    journey: null,
-    days: days.includes(today) ? days : [...days, today],
-    gift: { question: card.lesson.gift, day: today },
-  })
-  replaceSpark(card.question)
+  save({ journey: null, days: withToday(now) })
   return card
 }
 
 export const updateCard = (card: KeptCard, patch: Partial<KeptCard>) => saveCard({ ...card, ...patch })
 export const setSettings = (patch: Partial<Settings>) => save({ settings: { ...state.settings, ...patch } })
-export const setGift = (gift: Gift | null) => save({ gift })

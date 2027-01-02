@@ -1,0 +1,30 @@
+{
+  "topic": 31,
+  "hook": "Only about 4 in 100 babies are born on their due date.",
+  "now": "The baby’s lungs, the placenta and the mother all seem to have a say in when labour starts.",
+  "unsure": "What sets it off in people. Much of the evidence comes from mice.",
+  "leads": {
+    "topic": 32,
+    "why": "Cells from a baby can stay in the mother for decades."
+  },
+  "quiz": {
+    "question": "How many babies arrive on their due date?",
+    "options": [
+      "About 4 in 100",
+      "About 25 in 100",
+      "About half"
+    ],
+    "answer": 0
+  },
+  "tell": "Only about 4 in 100 babies are born on their due date, and science still can’t fully explain what starts labour.",
+  "files": [
+    "index.html",
+    "art/clock.webp",
+    "art/hero.webp",
+    "art/lungs-off.webp",
+    "art/lungs-on.webp",
+    "art/mouse.webp",
+    "art/phone.webp",
+    "art/womb.webp"
+  ]
+}

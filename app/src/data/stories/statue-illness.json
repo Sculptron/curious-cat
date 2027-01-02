@@ -1,0 +1,39 @@
+{
+  "topic": 47,
+  "hook": "About 100 years ago, an illness left people as still as statues.",
+  "now": "The illness damaged the parts of the brain that control sleep and movement. Some patients could only move while music was playing.",
+  "unsure": "The cause. Flu, another virus and an immune attack have all been suggested.",
+  "leads": {
+    "topic": 33,
+    "why": "Survivors of the 1918 flu still had cells that recognised it about 90 years later."
+  },
+  "quiz": {
+    "question": "What helped some frozen patients move?",
+    "options": [
+      "Bright light",
+      "Music",
+      "Cold water"
+    ],
+    "answer": 1
+  },
+  "tell": "In the 1920s, a mystery illness left people as still as statues for decades. Some could only move while music was playing.",
+  "files": [
+    "index.html",
+    "art/bed-sleep.webp",
+    "art/bed-stiff.webp",
+    "art/bed-wake.webp",
+    "art/gram.webp",
+    "art/hero.webp",
+    "art/phone.webp",
+    "art/pills.webp",
+    "art/profile.webp",
+    "art/sit-rose.webp",
+    "art/sit-still.webp",
+    "art/sit-young.webp",
+    "art/st-shake.webp",
+    "art/st-up.webp",
+    "art/v-flu.webp",
+    "art/v-other.webp",
+    "art/v-self.webp"
+  ]
+}

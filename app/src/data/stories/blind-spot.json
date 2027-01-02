@@ -1,0 +1,34 @@
+{
+  "topic": 30,
+  "hook": "Each of your eyes has a hole in its view.",
+  "now": "Each eye has a gap where the nerve leaves for the brain. Your brain covers it by copying what’s around it.",
+  "unsure": "Exactly how the brain does the copying.",
+  "leads": {
+    "topic": 34,
+    "why": "The eye isn’t the only odd piece of design in your body."
+  },
+  "quiz": {
+    "question": "What covers the gap in your eye’s view?",
+    "options": [
+      "Your brain copies what’s around it",
+      "Your eyelid",
+      "A second lens"
+    ],
+    "answer": 0
+  },
+  "tell": "Each of your eyes has a hole big enough to hide a face two metres away. Your brain covers it up.",
+  "files": [
+    "index.html",
+    "art/ball.webp",
+    "art/bird.webp",
+    "art/chart.webp",
+    "art/cyclist.webp",
+    "art/eye.webp",
+    "art/eyec.webp",
+    "art/eyeo.webp",
+    "art/hero.webp",
+    "art/octo.webp",
+    "art/road.webp",
+    "art/walker.webp"
+  ]
+}

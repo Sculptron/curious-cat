@@ -1,0 +1,42 @@
+{
+  "topic": 60,
+  "hook": "Finland is about to bury waste that stays dangerous for 100,000 years.",
+  "now": "The tomb is about 430 metres down. The plan is meant to work even if everyone forgets it’s there.",
+  "unsure": "How long the copper will last. Scientists disagree.",
+  "leads": {
+    "topic": 52,
+    "why": "Finland dug 430 metres. Soviet scientists drilled 12 km."
+  },
+  "quiz": {
+    "question": "How deep is Finland’s tomb?",
+    "options": [
+      "43 metres",
+      "430 metres",
+      "4,300 metres"
+    ],
+    "answer": 1
+  },
+  "tell": "Finland will bury nuclear waste for 100,000 years, in a place picked partly for being too boring to dig up.",
+  "files": [
+    "index.html",
+    "art/copper.webp",
+    "art/hero.webp",
+    "art/l-clay.webp",
+    "art/l-copper.webp",
+    "art/l-iron.webp",
+    "art/l-rock.webp",
+    "art/lift.webp",
+    "art/pool.webp",
+    "art/rock.webp",
+    "art/site-0.webp",
+    "art/site-1.webp",
+    "art/t-ice.webp",
+    "art/t-nea.webp",
+    "art/t-pyr.webp",
+    "art/tunnel.webp",
+    "art/w-cat-a.webp",
+    "art/w-cat-b.webp",
+    "art/w-thorn.webp",
+    "art/w-tre.webp"
+  ]
+}

@@ -14,9 +14,9 @@ export default defineConfig(({ mode }) => ({
       manifest: {
         name: 'Curious Cat',
         short_name: 'Curious Cat',
-        description: 'Ask anything. Learn it in a few minutes. Keep the card.',
-        theme_color: '#EE9F6E',
-        background_color: '#EE9F6E',
+        description: 'True stories you’ll want to tell someone, and a cabinet to keep what you find.',
+        theme_color: '#4A2145',
+        background_color: '#4A2145',
         id: '/',
         start_url: '/',
         display: 'standalone',
@@ -26,9 +26,11 @@ export default defineConfig(({ mode }) => ({
         ],
       },
       workbox: {
-        navigateFallbackDenylist: [/^\/api\//],
+        navigateFallbackDenylist: [/^\/(api|j)\//],
+        // The cabinet and the page of every story come along at once. Their pictures follow as they are needed.
+        globPatterns: ['**/*.{js,css,html}', 'cab/{door,board,drawer,things,shadows}.webp', 'j/{fonts,k}/*', 'art/cat-{peek,waving,idle,asleep,present,thinking,delighted}.webp'],
         // Drawings, sounds and letters are there at once the second time, and without a connection.
-        runtimeCaching: [{ urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/(art|sounds|assets)\//.test(url.pathname), handler: 'StaleWhileRevalidate', options: { cacheName: 'drawings' } }],
+        runtimeCaching: [{ urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/(art|sounds|assets|cab|j)\//.test(url.pathname), handler: 'StaleWhileRevalidate', options: { cacheName: 'drawings' } }],
       },
     }),
   ],

@@ -37,7 +37,7 @@ export function Next({ card, onAsk, onDone }: { card: KeptCard; onAsk: (q: strin
     >
       <LookSwitch look={look} style={{ alignSelf: 'flex-end', marginRight: u(-4) }} />
       <H s={34} className="mid" style={{ marginTop: u(8) }}>
-        Which thread do you pull?
+        Want to ask one of these?
       </H>
       <div className="enter" style={{ display: 'flex', flexDirection: 'column', gap: u(14), margin: `${u(24)} ${u(-4)} 0` }}>
         {card.lesson.next.map((q) => (
@@ -48,7 +48,7 @@ export function Next({ card, onAsk, onDone }: { card: KeptCard; onAsk: (q: strin
       <div className="cream" style={{ display: 'flex', alignItems: 'center', gap: 12, margin: `${u(8)} 0 ${u(16)} ${u(-10)}` }}>
         {card.lesson.serious ? <LiveCat pose="calm" size={size} /> : <Cat pose="waving" size={size} />}
         <P s={17} style={{ fontWeight: 600 }}>
-          Or stop here. I’ll go exploring and bring you something.
+          Or stop here. Your card goes in the drawer under your cabinet.
         </P>
       </div>
       <Quiet outline onClick={onDone} style={{ color: 'var(--cream)' }}>

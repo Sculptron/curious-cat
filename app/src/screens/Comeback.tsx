@@ -1,42 +1,11 @@
 import { useState } from 'react'
-import { art, shownPicture } from '../lib/art'
+import { shownPicture } from '../lib/art'
 import { afterRecall } from '../lib/days'
 import { firmTap, softTap } from '../lib/native'
 import { play } from '../lib/sound'
-import { updateCard, useLook } from '../lib/store'
+import { updateCard } from '../lib/store'
 import type { KeptCard } from '../lib/types'
-import { Btn, Cat, Cover, H, KeptCardView, LiveCat, LookSwitch, Opt, P, Quiet, Screen, u } from '../ui'
-
-/** The question the cat found overnight. */
-export function GiftScreen({ question, onOpen, onLater }: { question: string; onOpen: () => void; onLater: () => void }) {
-  const look = useLook()
-  const eve = look === 'eve'
-  return (
-    <Screen bg={eve ? '#1A1740' : '#F2A878'} look={look} vars={eve ? { '--card': '#46367A', '--edge': '#100B26' } : { '--edge': '#0F3F40' }} behind={<Cover name="meadow" night="meadown" look={look} />}>
-      <LookSwitch look={look} style={{ alignSelf: 'flex-end', marginRight: u(-4) }} />
-      <H s={35} className="mid" style={{ marginTop: u(12) }}>
-        I found this while you were out
-      </H>
-      <div style={{ width: u(300), height: u(300), alignSelf: 'center', marginTop: u(74), animation: 'trot 1.5s ease-out both' }}>
-        <img src={art('cat-gift')} alt="Curious Cat hugging a wrapped parcel" style={{ width: '100%', height: '100%', animation: 'step .3s 5 ease-in-out' }} />
-      </div>
-      <div className="mid" style={{ margin: `${u(4)} ${u(-4)} 0`, borderRadius: 28, background: 'var(--card)', color: 'var(--cardfg)', boxShadow: '0 6px 0 var(--edge)', padding: '20px 22px 22px' }}>
-        <H s={26} as="h2">
-          {question}
-        </H>
-      </div>
-      <div className="push" />
-      <div style={{ display: 'flex', gap: 12 }}>
-        <Quiet onClick={onLater} style={{ flex: 1, color: 'var(--cream)', minHeight: 58 }}>
-          Later
-        </Quiet>
-        <Btn onClick={() => (void play('gift'), onOpen())} style={{ flex: 2 }}>
-          Unwrap it
-        </Btn>
-      </div>
-    </Screen>
-  )
-}
+import { Btn, Cat, H, KeptCardView, LiveCat, Opt, P, Quiet, Screen, u } from '../ui'
 
 /** Lets the answer ring out before the card's new edge does, in seconds. */
 const EDGE_AFTER = 0.6
@@ -99,10 +68,10 @@ export function Recall({ card, onCards, onHome }: { card: KeptCard; onCards: () 
         {serious ? <LiveCat pose="calm" size={long ? 225 : 250} style={{ alignSelf: 'center', marginTop: u(24) }} /> : <Cat pose="encouraging" size={long ? 235 : 264} style={{ alignSelf: 'center', marginTop: u(24) }} />}
         <div className="mid" role="status" style={{ marginTop: u(20) }}>
           <H s={33} as="h2">
-            Things wander off.
+            Not quite, and nothing is lost.
           </H>
           <P s={18} style={{ marginTop: u(12), fontWeight: 550 }}>
-            I’ll ask again another day. Your card stays just as it was.
+            I’ll ask again another day. Your card stays as it was.
           </P>
         </div>
         <div className="push" />
@@ -129,11 +98,11 @@ export function Recall({ card, onCards, onHome }: { card: KeptCard; onCards: () 
       <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 10, margin: `${u(6)} 0 ${u(14)} ${u(-14)}` }}>
         {serious ? <LiveCat pose="calm" size={140} /> : <Cat pose="delighted" size={150} />}
         <H s={21} as="h2">
-          {`Still in there. Your card just turned ${after.edge}.`}
+          You still know it. Your card has a gold edge now.
         </H>
       </div>
       <Btn hush={serious} onClick={onCards}>
-        See my cards
+        See it in your drawer
       </Btn>
     </Screen>
   )

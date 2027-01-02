@@ -165,7 +165,7 @@ export function Reveal({ card, onDone }: { card: KeptCard; onDone: () => void })
       }
     >
       <div key={`${open}${run}`} className="mid" style={{ marginTop: u(34), minHeight: t(34), ...wait(open ? (calm ? 1.2 : 1.5) : 0.7) }}>
-        <H s={28}>{open ? 'That one’s yours to keep.' : calm ? 'Here is your card.' : 'Something for your trouble'}</H>
+        <H s={28}>{open ? 'This one is yours to keep.' : 'Here is your card.'}</H>
       </div>
       <div key={run} style={{ display: 'flex', flexDirection: 'column', marginTop: u(28) }}>
         <TiltCard card={card} open={open} onFlip={flip} drop />
@@ -179,7 +179,7 @@ export function Reveal({ card, onDone }: { card: KeptCard; onDone: () => void })
             </div>
             <div style={{ display: 'flex', gap: 12 }}>
               <ShareButton onClick={share} />
-              <Btn hush={calm} onClick={onDone}>Put it on my map</Btn>
+              <Btn hush={calm} onClick={onDone}>Put it in your drawer</Btn>
             </div>
             {!calm && (
               <Quiet
@@ -217,7 +217,7 @@ export function CardView({ card: opened, onClose, onRead }: { card: KeptCard; on
   return (
     <Screen bg="#4C2F63">
       <div className="bar">
-        <Close onClick={onClose} label="Back to your cards" />
+        <Close onClick={onClose} label="Back to your drawer" />
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', marginTop: u(22) }} className="enter">
         <TiltCard card={card} open width={KEPT_WIDTH} />

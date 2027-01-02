@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { currentLook, sunLook, sunTimes } from './look.ts'
-import { DAY_MS, afterRecall, dayKey, dueCard, giftTime } from './days.ts'
+import { DAY_MS, afterRecall, dueCard } from './days.ts'
 import type { KeptCard } from './types.ts'
 
 const near = (a: number, b: number, min: number) => assert.ok(Math.abs(a - b) < min * 60_000, `${new Date(a).toISOString()} vs ${new Date(b).toISOString()}`)
@@ -40,10 +40,8 @@ test('a look picked by hand ends at the next change', () => {
 
 const card = (over: Partial<KeptCard>) => ({ id: 'a', edge: 'copper', due: 0, ...over }) as KeptCard
 
-test('recall turns a card silver, then gold, and never takes an edge away', () => {
-  const silver = afterRecall(card({}), true, 0)
-  assert.deepEqual(silver, { edge: 'silver', due: 14 * DAY_MS })
-  assert.deepEqual(afterRecall(card({ edge: 'silver' }), true, 0), { edge: 'gold', due: null })
+test('one right answer turns a card gold, and a wrong one takes nothing away', () => {
+  assert.deepEqual(afterRecall(card({}), true, 0), { edge: 'gold', due: null })
   assert.deepEqual(afterRecall(card({ edge: 'silver' }), false, 0), { edge: 'silver', due: 3 * DAY_MS })
 })
 
@@ -51,11 +49,4 @@ test('the card that has waited longest comes back first', () => {
   const cards = [card({ id: 'late', due: 50 }), card({ id: 'early', due: 10 }), card({ id: 'gold', due: null }), card({ id: 'future', due: 999 })]
   assert.equal(dueCard(cards, 100)?.id, 'early')
   assert.equal(dueCard(cards, 5), null)
-})
-
-test('the gift arrives the next day at a polite hour', () => {
-  const night = giftTime(new Date(2026, 11, 31, 23, 40).getTime())
-  assert.equal(dayKey(night.getTime()), '2027-01-01')
-  assert.equal(night.getHours(), 20)
-  assert.equal(giftTime(new Date(2026, 11, 27, 3, 5).getTime()).getHours(), 9)
 })

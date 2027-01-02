@@ -1,0 +1,40 @@
+{
+  "topic": 51,
+  "hook": "The deepest place in the sea is almost 11 km down. An explorer saw a plastic bag there.",
+  "now": "The deepest place on Earth is about 10,935 metres down. Animals live there, and plastic has reached it.",
+  "unsure": "What lives on the rest of the deep sea floor. Cameras have seen less than 0.001 percent of it.",
+  "leads": {
+    "topic": 52,
+    "why": "The sea floor is 11 km down. On land, people drilled even deeper."
+  },
+  "quiz": {
+    "question": "How many people had been to the deepest place on Earth by 2022?",
+    "options": [
+      "27",
+      "2,700",
+      "27,000"
+    ],
+    "answer": 0
+  },
+  "tell": "The deepest place on Earth is nearly 11 km under the sea, and an explorer saw a plastic bag there.",
+  "files": [
+    "index.html",
+    "art/amph.webp",
+    "art/bag.webp",
+    "art/bits.webp",
+    "art/cup.webp",
+    "art/fish-dark.webp",
+    "art/fish-red.webp",
+    "art/globe.webp",
+    "art/glow.webp",
+    "art/hero.webp",
+    "art/p1000.webp",
+    "art/p10935.webp",
+    "art/p200.webp",
+    "art/p3800.webp",
+    "art/p8336.webp",
+    "art/snail.webp",
+    "art/sub.webp",
+    "art/whale.webp"
+  ]
+}
