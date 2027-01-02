@@ -1,0 +1,39 @@
+{
+  "topic": 19,
+  "hook": "In 1924, rival bulb makers agreed to make light bulbs die sooner.",
+  "now": "The big makers agreed on a 1,000-hour life and fined factories whose bulbs lasted longer. Longer-lasting bulbs also gave less light for the same power.",
+  "unsure": "How much was greed and how much was a fair trade-off.",
+  "leads": {
+    "topic": 11,
+    "why": "In the same years, lead was going into petrol."
+  },
+  "quiz": {
+    "question": "What happened to a factory whose bulbs lasted too long?",
+    "options": [
+      "It won a prize",
+      "It was fined",
+      "It was shut down"
+    ],
+    "answer": 1
+  },
+  "tell": "In 1924, rival bulb makers agreed on a 1,000-hour life, and fined any factory whose bulbs lasted longer.",
+  "files": [
+    "index.html",
+    "art/b-1901.webp",
+    "art/b-big.webp",
+    "art/b-dead.webp",
+    "art/b-on.webp",
+    "art/deal.webp",
+    "art/f-uk.webp",
+    "art/f-us.webp",
+    "art/hero.webp",
+    "art/lamp.webp",
+    "art/led.webp",
+    "art/ledger.webp",
+    "art/r-cfl.webp",
+    "art/r-led.webp",
+    "art/rack.webp",
+    "art/table.webp",
+    "art/washer.webp"
+  ]
+}

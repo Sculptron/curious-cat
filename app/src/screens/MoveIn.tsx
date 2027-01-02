@@ -256,7 +256,7 @@ const BG = { day: '#F1A777', eve: '#1A1740' }
  */
 export function MoveIn({ onDone, settled }: { onDone: () => void; settled?: boolean }) {
   const look = useLook()
-  const { cards, short } = useStore()
+  const { cards, found, short } = useStore()
   const [route] = useState(homeRoute)
   const [stage, setStage] = useState<'hello' | 'try' | 'learned' | 'real' | 'done'>('hello')
   const [at, setAt] = useState(0)
@@ -393,7 +393,7 @@ export function MoveIn({ onDone, settled }: { onDone: () => void; settled?: bool
       ? ['I’m on my way', 'Look for me on your home screen, and open me from there.', settled ? 'Done' : 'Stay here for now', onDone]
       : stage === 'learned'
         ? ['That’s all it takes', 'Ready to do it on your own phone?', 'Now for real', () => setStage('real')]
-        : ['Keep me on your home screen', cards.length && isApple ? 'I start fresh there. The cards you made here stay here.' : 'I’ll open like a real app, one tap away.', oneTap || offered ? 'Add me' : 'Show me how', oneTap || offered ? () => void add() : begin]
+        : ['Keep me on your home screen', (cards.length || found.length) && isApple ? 'I start empty there. What you found here stays here.' : 'I’ll open like a real app, one tap away.', oneTap || offered ? 'Add me' : 'Show me how', oneTap || offered ? () => void add() : begin]
   return shell(
     <>
       <div className="move-head">

@@ -60,51 +60,69 @@ export async function canListen(): Promise<boolean> {
     return false
   }
 }
-export async function listen(): Promise<string> {
+export async function listen(prompt: string): Promise<string> {
   try {
-    return (await CatPhone.listen({ prompt: 'What are you wondering?' })).text
+    return (await CatPhone.listen({ prompt })).text
   } catch {
     return ''
   }
 }
 
-// ---------- the next-day gift ----------
-const GIFT_ID = 1
+// ---------- the reminder ----------
+/** The December version's next-day gift used this number. */
+const OLD_GIFT_ID = 1
+const FIRST_ID = 100
 
-/** Returns false when the person said no to notifications. The gift still waits in the app. */
-export async function scheduleGift(question: string, at: Date, ask: boolean): Promise<boolean> {
-  if (!onPhone) return false
+/** Websites can't send reminders on their own, so only the app offers them. */
+export const canRemind = onPhone
+
+/** Asks the phone for permission. Only ever called after someone picks a time. */
+export async function mayRemind(): Promise<boolean> {
   try {
-    let { display } = await LocalNotifications.checkPermissions()
-    if (display !== 'granted' && ask) display = (await LocalNotifications.requestPermissions()).display
-    if (display !== 'granted') return false
-    await LocalNotifications.cancel({ notifications: [{ id: GIFT_ID }] })
-    await LocalNotifications.schedule({
-      notifications: [
-        {
-          id: GIFT_ID,
-          title: 'I found this while you were out',
-          body: question,
-          schedule: { at, allowWhileIdle: true },
-          smallIcon: 'ic_stat_cat',
-          iconColor: '#C4412C',
-          isExactNotification: false,
-        },
-      ],
-    })
-    return true
+    const { display } = await LocalNotifications.checkPermissions()
+    return display === 'granted' || (await LocalNotifications.requestPermissions()).display === 'granted'
   } catch {
     return false
   }
 }
-export function cancelGift() {
-  if (onPhone) quietly(LocalNotifications.cancel({ notifications: [{ id: GIFT_ID }] }))
+
+let planning: Promise<unknown> = Promise.resolve()
+/** Replaces everything planned before with one question a day for the coming week. */
+export function planReminders(plan: { n: number; at: Date; question: string }[]) {
+  if (!onPhone) return
+  planning = planning
+    .then(async () => {
+      await LocalNotifications.cancel({ notifications: [OLD_GIFT_ID, ...Array.from({ length: 7 }, (_, i) => FIRST_ID + i)].map((id) => ({ id })) })
+      if (!plan.length || (await LocalNotifications.checkPermissions()).display !== 'granted') return
+      await LocalNotifications.schedule({
+        notifications: plan.map(({ n, at, question }, i) => ({
+          id: FIRST_ID + i,
+          title: question,
+          body: 'Tap to find out.',
+          extra: { n },
+          schedule: { at, allowWhileIdle: true },
+          smallIcon: 'ic_stat_cat',
+          iconColor: '#C8432F',
+          isExactNotification: false,
+        })),
+      })
+    })
+    .catch(() => {})
+}
+/** Calls back with the story of a tapped reminder, also when the tap is what opened the app. */
+export function onReminder(open: (n: number) => void) {
+  if (!onPhone) return () => {}
+  const handle = LocalNotifications.addListener('localNotificationActionPerformed', ({ notification }) => {
+    const n = Number(notification.extra?.n)
+    if (n) open(n)
+  })
+  return () => void handle.then((h) => h.remove())
 }
 
 // ---------- sharing a card ----------
 /** Opens the share menu with the card as a picture. Returns a line to show, if any. */
 export async function sharePicture(picture: Blob, title: string, text: string): Promise<string> {
-  const file = new File([picture], 'curious-cat-card.png', { type: 'image/png' })
+  const file = new File([picture], 'curious-cat.png', { type: 'image/png' })
   try {
     if (onPhone) {
       const { uri } = await Filesystem.writeFile({
@@ -112,7 +130,7 @@ export async function sharePicture(picture: Blob, title: string, text: string): 
         directory: Directory.Cache,
         data: await toBase64(picture),
       })
-      await Share.share({ title, text, files: [uri], dialogTitle: 'Share your card' })
+      await Share.share({ title, text, files: [uri], dialogTitle: 'Send this picture' })
       return ''
     }
     if (navigator.canShare?.({ files: [file] })) {

@@ -39,7 +39,7 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- The next-day gift can arrive a few minutes either side, so this is not needed. -->
+    <!-- The reminder can arrive a few minutes either side, so this is not needed. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
 
     <!-- Lets the app see whether the phone has a voice window for the mic button. -->

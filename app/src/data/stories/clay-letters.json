@@ -1,0 +1,36 @@
+{
+  "topic": 9,
+  "hook": "Nearly 4,000 years ago, an angry customer wrote a complaint about bad copper.",
+  "now": "Nanni complained to a dealer called Ea-nasir around 1750 BC. Diggers found other unhappy letters in what was probably the dealer’s house.",
+  "unsure": "Whether Ea-nasir was really a crook.",
+  "leads": {
+    "topic": 3,
+    "why": "Centuries later, several rich trading kingdoms fell within decades."
+  },
+  "quiz": {
+    "question": "What was Nanni angry about?",
+    "options": [
+      "Late grain",
+      "A broken boat",
+      "Bad copper"
+    ],
+    "answer": 2
+  },
+  "tell": "One of the oldest customer complaints is about 3,800 years old. It was written on clay, and it’s about bad copper.",
+  "files": [
+    "index.html",
+    "art/copper.webp",
+    "art/donkey.webp",
+    "art/envelope.webp",
+    "art/hero.webp",
+    "art/layers.webp",
+    "art/scanner.webp",
+    "art/shelf.webp",
+    "art/t-a.webp",
+    "art/t-b.webp",
+    "art/t-c.webp",
+    "art/t-nanni.webp",
+    "art/tunic-new.webp",
+    "art/tunic-old.webp"
+  ]
+}

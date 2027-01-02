@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Angry letters from 4,000 years ago</title>
+<meta name="claude:search" content="An illustrated story about complaints written on clay nearly 4,000 years ago, told in seven places. Swiping travels down through time to a copper dealer in Ur, a school in Larsa, traders' wives and a modern scanner; tapping a tablet reads out what it says.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../journey.css">
+<style>
+.ln{left:30px;width:170px;height:34px;border-radius:10px;background:#FFE9A8;mix-blend-mode:soft-light;opacity:0;transition:opacity .3s}.ln.on{opacity:1}
+.pt{left:214px;width:160px;height:52px;border-radius:16px;background:#12081F80;border:2px solid #FFF1D950;font:700 15px/1.15 Pj;text-align:left;padding:0 34px 0 14px;transition:.25s}.pt.hit{border-radius:16px}.pt.sel{background:#FFF1D9;color:#3A1B33}.pt:before{left:136px!important}
+.let{width:50px;transition:filter .4s,transform .4s}.let.bad{filter:sepia(1) saturate(4) hue-rotate(-38deg) brightness(.95);transform:translateY(-6px) rotate(-4deg)}
+#env{transition:transform 1.5s cubic-bezier(.5,0,.3,1),opacity .4s}#in{opacity:0;transition:opacity .8s}#beam{width:4px;height:86px;background:#FFE36E;box-shadow:0 0 14px 4px #FFE36E;opacity:0}
+.hit.tr:before{left:84%;top:14%}.hit.lo:before{top:86%}
+</style></head><body><div id="scenes">
+ <div class="scene" id="s0"><img class="hero" src="art/hero.webp" alt="A giant clay tablet covered in wedge-shaped writing, standing in the desert near the city of Ur."></div>
+ <div class="scene" id="s1"><div class="viz"><img src="art/t-nanni.webp" alt="" style="width:200px;left:8px;top:-160px"><i class="ln" id="l1" style="top:-130px"></i><i class="ln" id="l2" style="top:-62px"></i><i class="ln" id="l3" style="top:6px"></i><i class="ln" id="l4" style="top:76px"></i>
+  <button class="pt hit hot" data-k="p1" style="top:-140px">What he was promised</button><button class="pt hit hot" data-k="p2" style="top:-72px">What happened</button><button class="pt hit hot" data-k="p3" style="top:-4px">What he wants</button><button class="pt hit hot" data-k="p4" style="top:66px">What he’ll do next</button></div></div>
+ <div class="scene" id="s2"><div class="viz"><img src="art/shelf.webp" alt="" style="width:372px;left:9px;top:-180px"><div id="lets"></div><img src="art/copper.webp" alt="" style="width:190px;left:8px;top:52px"><img src="art/t-b.webp" alt="" style="width:78px;left:258px;top:38px;rotate:6deg">
+  <button class="hit hot" data-k="shelf" aria-label="The letters on his shelf" style="left:20px;top:-176px;width:350px;height:190px"></button><button class="hit hot" data-k="copper" aria-label="The copper" style="left:30px;top:48px;width:150px;height:84px"></button><button class="hit hot" data-k="note" aria-label="His own letter" style="left:250px;top:38px;width:96px;height:104px"></button>
+  <span class="tag" style="left:100px;top:142px">His copper</span><span class="tag" style="left:298px;top:150px">His own note</span></div></div>
+ <div class="scene" id="s3"><div class="viz"><svg width="390" height="40" style="left:0;top:-152px;overflow:visible"><path d="M-10 6Q195 44 400 2" fill="none" stroke="#F2D9A8" stroke-width="3.5"/></svg><img src="art/tunic-old.webp" alt="" style="width:158px;left:8px;top:-136px"><img src="art/tunic-new.webp" alt="" style="width:128px;left:168px;top:-134px"><img src="art/tunic-new.webp" alt="" style="width:128px;left:262px;top:-140px;filter:hue-rotate(160deg)"><img src="art/t-a.webp" alt="" style="width:98px;left:146px;top:22px;rotate:-5deg">
+  <button class="hit hot" data-k="old" aria-label="His old clothes" style="left:24px;top:-116px;width:124px;height:130px"></button><button class="hit hot" data-k="new" aria-label="The other boy's new clothes" style="left:196px;top:-120px;width:170px;height:126px"></button><button class="hit hot" data-k="mum" aria-label="The end of his letter" style="left:140px;top:24px;width:108px;height:124px"></button>
+  <span class="tag" style="left:82px;top:26px">His clothes</span><span class="tag" style="left:310px;top:26px">Another boy’s</span><span class="tag" style="left:195px;top:154px">How he ended it</span></div></div>
+ <div class="scene" id="s4"><div class="viz"><img src="art/donkey.webp" alt="" style="width:250px;left:72px;top:-190px"><img src="art/t-c.webp" alt="" style="width:98px;left:56px;top:38px;rotate:-5deg"><img src="art/t-b.webp" alt="" style="width:98px;left:238px;top:38px;rotate:4deg">
+  <button class="hit hot" data-k="don" aria-label="The donkey" style="left:96px;top:-140px;width:180px;height:150px"></button><button class="hit hot" data-k="lam" aria-label="Lamassi's letter" style="left:50px;top:38px;width:110px;height:128px"></button><button class="hit hot" data-k="tar" aria-label="Taram-Kubi's letter" style="left:232px;top:38px;width:110px;height:128px"></button>
+  <span class="tag" style="left:104px;top:170px">Lamassi, weaver</span><span class="tag" style="left:288px;top:170px">Taram-Kubi, at home</span></div></div>
+ <div class="scene" id="s5"><div class="viz"><img src="art/scanner.webp" alt="" style="width:330px;left:30px;top:-180px"><img id="in" src="art/t-a.webp" alt="" style="width:60px;left:164px;top:-155px;filter:sepia(1) hue-rotate(130deg) saturate(3) brightness(1.3);rotate:90deg"><i id="beam" style="left:120px;top:-152px"></i><img id="env" src="art/envelope.webp" alt="" style="width:150px;left:120px;top:62px">
+  <button class="hit hot" data-k="env" aria-label="The sealed clay envelope" style="left:124px;top:60px;width:142px;height:104px"></button><button class="hit hot" data-k="scan" aria-label="The scanner" style="left:60px;top:-60px;width:270px;height:96px"></button><span class="tag" style="left:195px;top:172px">Sealed letter</span></div></div>
+ <div class="scene" id="s6"><img class="hero" src="art/hero.webp" alt="" style="filter:brightness(.55)"></div>
+</div>
+<script src="../journey.js"></script><script>{
+const {$,cl,say,done,hot,later,tone,tink,buzz,noise,link:L}=J,clack=()=>{noise(.12,.35,1600);buzz(12)};
+let s='';for(let i=0;i<12;i++)s+=`<img class="let" data-i="${i}" src="art/t-${'abc'[i*5%3]}.webp" alt="" style="left:${36+(i%6)*54}px;top:${[-161,-70][i/6|0]}px">`;$('#lets').innerHTML=s;
+const line=i=>{for(let j=1;j<5;j++){$('#l'+j).classList.toggle('on',j==i);$(`[data-k=p${j}]`).classList.toggle('sel',j==i)}clack()},seen=new Set();
+const ride={ms:3400,html:'<img src="art/layers.webp" alt="" style="width:390px;left:0;top:0">',
+ draw(q,H){$('#r0 img').style.transform=`translateY(${-q*(2600-H)}px)`},
+ chip:q=>{const y=Math.round(2027-3777*Math.min(1,q*1.06));return y>0?'The year is '+y:'The year is '+Math.max(1,Math.min(1750,1-y))+' BC'},cat:(q,H)=>[195+70*Math.sin(q*11),H*.5,.72]};
+const PL=[
+ {c:'#7A3F3A',h:'Nearly 4,000 years ago, an angry customer wrote a complaint about bad copper.',p:'He pressed it into wet clay, which dried hard and survived. We can still read it, and others like it.',nav:'dig down to his letter',cat:'amazed',at:[272,176,.74],go:ride},
+ {c:'#6E3A30',h:'Nanni was complaining to a copper dealer called Ea-nasir.',p:'The letter comes from Ur, in today’s Iraq, around 1750 BC. Tap each part to read it.',nav:'inside the dealer’s house',cat:'listening',box:330,go:'in'},
+ {c:'#4A2A4A',h:'Ea-nasir had more than one unhappy customer.',p:'Diggers found 26 tablets in what was probably his house in Ur. Twelve were letters. Tap to see what they show.',nav:'a schoolboy’s letter',cat:'thinking',box:366,go:'side'},
+ {c:'#22506E',h:'A schoolboy told his mother that his clothes were embarrassing.',p:'Iddin-Sin was away at school in Larsa, not far from Ur. Tap to see what he was so upset about.',nav:'the traders’ wives',cat:'calm',box:340,go:'side'},
+ {c:'#7A4A2A',h:'Women ran family businesses by letter, and they didn’t hold back.',p:'Around 1900 BC, traders from Assur, in Iraq, worked in Kanesh, in today’s Turkey. Their wives made the cloth and ran the home. Tap to hear from two.',nav:'a letter never opened',cat:'listening',box:380,go:'out'},
+ {c:'#1D5F78',h:'Some letters were never opened. Now they can be read while still shut.',p:'Letters were sent inside an envelope that was also made of clay. Tap the envelope, then the scanner.',nav:'the short version',cat:'back',box:376,go:'out'},
+ {c:'#7A3F3A',h:'They had the same arguments you do.',p:'Bad goods, missing money, clothes and family. Over 23,000 tablets were found at Kanesh, and fewer than half have been translated and published.',cat:'asleep'}];
+const part=(i,b,h,p)=>{done(b);line(i);seen.add(i);say(h,p)};
+J.start({places:PL,tell:'One of the oldest customer complaints is about 3,800 years old. It was written on clay, and it’s about bad copper.',
+acts:{
+ p1(b){part(1,b,'“Fine quality copper ingots.”','That is what Ea-nasir had promised him. What Nanni’s messenger was shown was low-grade metal.')},
+ p2(b){part(2,b,'“If you do not want to take them, go away!”','That is how Nanni says the dealer spoke to his messenger. He had also paid already, and the dealer was holding on to his money.')},
+ p3(b){part(3,b,'He wants his money back, in full.','From now on he’ll only take good copper, and he will “select and take the ingots individually in my own yard”.')},
+ p4(b){part(4,b,'“Because you despised me, I shall inflict grief on you!”','Leave out the threat and the letter still works. US consumer advice today lists the same things: what you bought, what went wrong, what you want and what you’ll do next.')},
+ shelf(b){done(b);for(const e of document.querySelectorAll('.let'))e.classList.toggle('bad',[1,4,6,9].includes(+e.dataset.i));clack();say('Four of the twelve letters are complaints.','They came from three people who had put money into his trading trips. One of them wrote twice about the same problem.')},
+ copper(b){done(b);tone(700,500,.5,.14,'triangle');say('This was big business: over 18,000 kg on one trip.','The copper came by sea from Dilmun, today’s Bahrain. In another record he owes more than 5,000 kg of it in tax.')},
+ note(b){done(b);clack();say('“Do not be critical! Do not fear!”','He wrote this when two men came looking for missing metal. Was he a cheat? Four complaints are too few to prove it.')},
+ old(b){done(b);tone(300,220,.3,.15);say('“You reduce my clothing from year to year.”','Everyone else’s clothes were getting better, he said, while his got worse. And this in a house where wool was “consumed like bread”.')},
+ new(b){done(b);tone(500,660,.25,.15);say('Another boy had two new outfits, and his father worked for Iddin-Sin’s father.','“You keep worrying about my one garment,” he told his mother.')},
+ mum(b){done(b);clack();say('He ended with: “You do not love me.”','The other boy was adopted, he wrote, and his mother loves him. One historian calls Iddin-Sin “a clever and manipulative child”.')},
+ don(b){done(b);tone(220,160,.3,.2);later(()=>tone(200,150,.25,.2),240);say('Each letter travelled about 1,200 km by donkey.','The trip took around six weeks. If you sent an angry question, the answer was about three months away.')},
+ lam(b){done(b);clack();say('“Who is this man who is criticizing the textiles?”','Lamassi made cloth for her husband to sell abroad, and she was tired of the feedback. “I try my best,” she told him.')},
+ tar(b){done(b);clack();say('“You cleared out the house and emptied everything.”','Taram-Kubi’s husband left on a trading trip without leaving her any silver. He had accused her of spending too much.')},
+ env(b){done(b);clack();say('The envelope worked like a lock.','The sender rolled a personal seal across the wet clay. To read the letter you had to break it, so museums stopped opening them.')},
+ scan(b){done(b);done($('[data-k=env]'));J.hold=true;$('#env').style.transform='translateY(-173px) scale(.72)';later(()=>{const m=$('#beam');$('#env').style.opacity=.25;tone(900,1200,1.2,.08);m.animate([{opacity:1,transform:'none'},{opacity:1,transform:'translateX(150px)'},{opacity:0,transform:'translateX(150px)'}],{duration:1400});$('#in').style.opacity=1},1500);
+  later(()=>{J.hold=false;say('Inside: a wife trying to get back money that was owed.','Anna-anna wrote to her husband about silver that a man hadn’t repaid. X-rays read it in 2024, still sealed after almost 4,000 years.')},2600)}},
+sources:[
+ `<b>Nanni and Ea-nasir.</b> Quotes as translated in ${L('https://www.nationalgeographic.com/history/article/ea-nasir-copper-merchant-ur','National Geographic')}. The tablets, the amounts and the question of whether he was a cheat: ${L('https://www.penn.museum/blog/the-man-behind-the-meme/','Penn Museum')}.`,
+ `<b>The date.</b> The British Museum says about 1750 BC. The Penn Museum’s researcher thinks the letter is somewhat older.`,
+ `<b>Complaint advice.</b> ${L('https://consumer.ftc.gov/articles/sample-customer-complaint-letter','The US Federal Trade Commission’s sample letter')}.`,
+ `<b>The schoolboy.</b> ${L('https://www.soas.ac.uk/baplar/recordings/old-babylonian-letter-school-boy-his-mother','SOAS, University of London')} for the translation, and ${L('https://en.wikipedia.org/wiki/Letter_from_Iddin-Sin_to_Zinu','Wikipedia')} for the school and the historian’s comment.`,
+ `<b>The traders’ wives.</b> ${L('https://archaeology.org/issues/november-december-2023/features/assyrian-women-of-letters','Archaeology magazine')} and ${L('https://www.csmc.uni-hamburg.de/publications/mesopotamia/2020-10-31.html','the University of Hamburg')}. Lamassi’s first quote is shortened.`,
+ `<b>The sealed letter.</b> ${L('https://www.csmc.uni-hamburg.de/news/2026-05-26-enci.html','University of Hamburg, May 2026')}, and ${L('https://greekreporter.com/2026/06/27/ct-technology-read-cuneiform/','a report on the scanner')}.`,
+ `<b>The pictures.</b> The marks on our tablets only look like the real writing. They don’t spell anything.`]});
+}</script></body></html>

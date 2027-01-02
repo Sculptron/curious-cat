@@ -1,0 +1,39 @@
+{
+  "topic": 37,
+  "hook": "This woman feels almost no pain. She was 65 before anyone noticed.",
+  "now": "Jo Cameron feels almost no pain because two gene changes let a natural calming molecule build up in her body.",
+  "unsure": "Whether a safe painkiller can be made from it.",
+  "leads": {
+    "topic": 21,
+    "why": "She hardly needs painkillers. Most people need to be put under completely."
+  },
+  "quiz": {
+    "question": "Why does Jo Cameron feel almost no pain?",
+    "options": [
+      "She trained herself",
+      "A natural calming molecule builds up",
+      "Her nerves were cut"
+    ],
+    "answer": 1
+  },
+  "tell": "A Scottish woman feels so little pain that she smells her skin burning before she notices it.",
+  "files": [
+    "index.html",
+    "art/brain.webp",
+    "art/chilli.webp",
+    "art/dna.webp",
+    "art/doc.webp",
+    "art/eye.webp",
+    "art/faah.webp",
+    "art/hand.webp",
+    "art/hero.webp",
+    "art/hob.webp",
+    "art/jo.webp",
+    "art/knee.webp",
+    "art/level.webp",
+    "art/mol.webp",
+    "art/pills.webp",
+    "art/plaster.webp",
+    "art/xray.webp"
+  ]
+}

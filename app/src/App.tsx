@@ -1,55 +1,38 @@
 import { App as Phone } from '@capacitor/app'
 import { Capacitor } from '@capacitor/core'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { dayKey, dueCard, giftTime } from './lib/days'
+import { shownPicture } from './lib/art'
 import { fit } from './lib/fit'
 import { canMoveIn } from './lib/homeScreen'
-import { followKeyboard } from './lib/web'
-import { watchSound } from './lib/sound'
 import type { Trouble } from './lib/lesson'
-import { cancelGift, scheduleGift } from './lib/native'
-import { askedHome, finishIntro, getState, keepCard, load, patchJourney, setGift, setJourney, setShort, sleep, touchClock, wake, useStore } from './lib/store'
+import { closeSheet } from './lib/sheet'
+import { watchSound } from './lib/sound'
+import { askedHome, getState, keepCard, load, patchJourney, setJourney, setShort, touchClock, useStore } from './lib/store'
 import type { KeptCard } from './lib/types'
+import { followKeyboard, isApple } from './lib/web'
 import { Build, LostThread, NoLesson } from './screens/Build'
-import { shownPicture } from './lib/art'
-import { Cards } from './screens/Cards'
-import { GiftScreen, Recall } from './screens/Comeback'
-import { Home } from './screens/Home'
-import { Launch } from './screens/Launch'
+import { Recall } from './screens/Comeback'
 import { Learn } from './screens/Learn'
-import { WorldMap } from './screens/Map'
+import { Main, type Tab } from './screens/Main'
 import { MoveIn } from './screens/MoveIn'
-import type { Tab } from './screens/Nav'
 import { Next } from './screens/Next'
 import { CardView, Reveal } from './screens/Reveal'
-import { SettingsScreen } from './screens/Settings'
-import { Sparks } from './screens/Sparks'
-import { closeSheet } from './lib/sheet'
 
 type At =
-  | { screen: 'launch' | 'build' | 'learn' | 'sparks' | 'map' | 'gift' | 'settings' }
-  | { screen: 'move'; settled: boolean }
-  | { screen: 'home'; welcome?: boolean }
+  | { screen: 'main'; tab: Tab; drawer?: boolean }
+  | { screen: 'move' | 'build' | 'learn' }
   | { screen: 'trouble'; trouble: Trouble }
-  | { screen: 'reveal' | 'next' | 'recall'; card: KeptCard }
-  | { screen: 'cards'; subject: string | null }
-  | { screen: 'card'; card: KeptCard; subject: string | null }
+  | { screen: 'reveal' | 'next' | 'recall' | 'card'; card: KeptCard }
 
-/** What the app opens on: on the website the way to the home screen, the hello once, then at most one surprise, then Home. */
-function firstScreen(): At {
-  const { introSeen, homeAsked, cards, gift, journey } = getState()
-  // Before anything else: an iPhone keeps what was made in the browser apart from the home screen.
-  if (!introSeen && !homeAsked && canMoveIn()) return { screen: 'move', settled: false }
-  if (!introSeen) return { screen: 'launch' }
-  // Halfway through something is no time for a surprise.
-  if (!journey) {
-    const now = Date.now()
-    const due = dueCard(cards, now)
-    if (due) return { screen: 'recall', card: due }
-    if (gift && gift.day < dayKey(now)) return { screen: 'gift' }
-  }
-  return { screen: 'home', welcome: true }
-}
+const TODAY: At = { screen: 'main', tab: 'today' }
+const ASK: At = { screen: 'main', tab: 'ask' }
+const DRAWER: At = { screen: 'main', tab: 'cabinet', drawer: true }
+
+/**
+ * An iPhone keeps what was found in the browser apart from the home screen app,
+ * so only there the way to the home screen comes before the first story.
+ */
+const firstScreen = (): At => (isApple && canMoveIn() && !getState().homeAsked && !getState().found.length ? { screen: 'move' } : TODAY)
 
 /** Sizes one drawing-board pixel for this screen. See the top of app.css. */
 function useBoard(frame: React.RefObject<HTMLDivElement | null>) {
@@ -104,13 +87,16 @@ function useBoard(frame: React.RefObject<HTMLDivElement | null>) {
 export default function App() {
   const frame = useRef<HTMLDivElement>(null)
   useBoard(frame)
-  const { ready, journey, gift } = useStore()
+  const { ready, journey } = useStore()
   const [at, setAt] = useState<At | null>(null)
+  // The doors open once each time the app starts.
+  const [doors, setDoors] = useState(true)
+  const doorsOpen = useCallback(() => setDoors(false), [])
 
   useEffect(() => {
     void load().then(() => setAt(firstScreen()))
     const clock = setInterval(touchClock, 60_000)
-    const turn = () => (document.visibilityState === 'visible' ? wake() : sleep())
+    const turn = () => document.visibilityState === 'visible' && touchClock()
     document.addEventListener('visibilitychange', turn)
     return () => {
       clearInterval(clock)
@@ -120,15 +106,13 @@ export default function App() {
 
   useEffect(() => (ready ? watchSound() : undefined), [ready])
 
-  const home = useCallback(() => setAt({ screen: 'home' }), [])
-  const tab = (t: Tab) => setAt(t === 'ask' ? { screen: 'home' } : t === 'map' ? { screen: 'map' } : { screen: 'cards', subject: null })
+  const toAsk = () => setAt(ASK)
   const ask = (question: string) => {
-    if (!getState().introSeen) finishIntro()
     setJourney({ question, hunch: '', startedAt: Date.now(), step: 0, picks: {} })
     setAt({ screen: 'build' })
   }
   const carryOn = () => {
-    if (!getState().journey) return home()
+    if (!getState().journey) return toAsk()
     if (getState().journey?.lesson) return setAt({ screen: 'learn' })
     patchJourney({ startedAt: Date.now() })
     setAt({ screen: 'build' })
@@ -138,11 +122,14 @@ export default function App() {
   const back = useRef<() => boolean>(() => false)
   back.current = () => {
     if (closeSheet()) return true
-    if (!at || at.screen === 'home' || at.screen === 'launch') return false
-    if (at.screen === 'reveal') setAt({ screen: 'next', card: at.card })
-    else if (at.screen === 'card') setAt({ screen: 'cards', subject: at.subject })
-    else if (at.screen === 'cards' && at.subject) setAt({ screen: 'cards', subject: null })
-    else home()
+    if (!at) return false
+    if (at.screen === 'main') {
+      if (at.tab === 'today') return false
+      setAt(TODAY)
+    } else if (at.screen === 'reveal') setAt({ screen: 'next', card: at.card })
+    else if (at.screen === 'card' || at.screen === 'next') setAt(DRAWER)
+    else if (at.screen === 'recall' || at.screen === 'move') setAt(TODAY)
+    else toAsk()
     return true
   }
   useEffect(() => {
@@ -159,29 +146,36 @@ export default function App() {
       case 'move':
         return (
           <MoveIn
-            settled={at.settled}
+            settled={getState().found.length > 0}
             onDone={() => {
               askedHome()
-              setAt({ screen: at.settled ? 'settings' : 'launch' })
+              setAt(TODAY)
             }}
           />
         )
-      case 'launch':
-        return <Launch onAsk={ask} />
-      case 'home':
-        return <Home welcome={!!at.welcome} onAsk={ask} onCarryOn={carryOn} onSparks={() => setAt({ screen: 'sparks' })} onSettings={() => setAt({ screen: 'settings' })} onTab={tab} />
-      case 'build':
-        return <Build onReady={() => setAt({ screen: 'learn' })} onTrouble={(trouble) => setAt({ screen: 'trouble', trouble })} onLeave={home} />
-      case 'trouble':
-        return at.trouble.kind === 'message' ? (
-          <NoLesson trouble={at.trouble} onHome={home} onAsk={ask} />
-        ) : (
-          <LostThread kind={at.trouble.kind} onRetry={carryOn} onCards={() => tab('cards')} onHome={home} />
+      case 'main':
+        return (
+          <Main
+            tab={at.tab}
+            drawer={at.drawer}
+            doors={doors}
+            onDoorsOpen={doorsOpen}
+            onTab={(tab) => setAt({ screen: 'main', tab })}
+            onAsk={ask}
+            onCarryOn={carryOn}
+            onCard={(card) => setAt({ screen: 'card', card })}
+            onRecallCard={(card) => setAt({ screen: 'recall', card })}
+            onMoveIn={() => setAt({ screen: 'move' })}
+          />
         )
+      case 'build':
+        return <Build onReady={() => setAt({ screen: 'learn' })} onTrouble={(trouble) => setAt({ screen: 'trouble', trouble })} onLeave={toAsk} />
+      case 'trouble':
+        return at.trouble.kind === 'message' ? <NoLesson trouble={at.trouble} onHome={toAsk} onAsk={ask} /> : <LostThread kind={at.trouble.kind} onRetry={carryOn} onStories={() => setAt(TODAY)} onHome={toAsk} />
       case 'learn':
         return (
           <Learn
-            onLeave={home}
+            onLeave={toAsk}
             onTrouble={(trouble) => {
               // Words like these are not something to keep a card of.
               setJourney(null)
@@ -190,35 +184,20 @@ export default function App() {
             onDone={() => {
               const again = !!journey?.again
               const card = keepCard()
-              if (!card) home()
-              else setAt(again ? { screen: 'card', card, subject: null } : { screen: 'reveal', card })
+              if (!card) toAsk()
+              else setAt({ screen: again ? 'card' : 'reveal', card })
             }}
           />
         )
       case 'reveal':
         return <Reveal card={at.card} onDone={() => setAt({ screen: 'next', card: at.card })} />
       case 'next':
-        return (
-          <Next
-            card={at.card}
-            onAsk={ask}
-            onDone={() => {
-              const now = Date.now()
-              // The one place that asks to send a notification, right after the cat offers.
-              if (gift) void scheduleGift(gift.question, giftTime(now), true)
-              setAt({ screen: 'map' })
-            }}
-          />
-        )
-      case 'map':
-        return <WorldMap onTab={tab} onSubject={(subject) => setAt({ screen: 'cards', subject })} />
-      case 'cards':
-        return <Cards subject={at.subject} onSubject={(subject) => setAt({ screen: 'cards', subject })} onTab={tab} onOpen={(card) => setAt({ screen: 'card', card, subject: at.subject })} />
+        return <Next card={at.card} onAsk={ask} onDone={() => setAt(DRAWER)} />
       case 'card':
         return (
           <CardView
             card={at.card}
-            onClose={() => setAt({ screen: 'cards', subject: at.subject })}
+            onClose={() => setAt(DRAWER)}
             onRead={(card) => {
               const { id, question, lesson, extras } = card
               const picture = shownPicture(card)
@@ -227,28 +206,8 @@ export default function App() {
             }}
           />
         )
-      case 'gift':
-        return gift ? (
-          <GiftScreen
-            question={gift.question}
-            onOpen={() => {
-              setGift(null)
-              cancelGift()
-              ask(gift.question)
-            }}
-            onLater={() => {
-              // It comes back tomorrow, not on the next launch.
-              setGift({ ...gift, day: dayKey(Date.now()) })
-              home()
-            }}
-          />
-        ) : null
       case 'recall':
-        return <Recall card={at.card} onCards={() => tab('cards')} onHome={home} />
-      case 'settings':
-        return <SettingsScreen onDone={home} onMoveIn={() => setAt({ screen: 'move', settled: true })} />
-      case 'sparks':
-        return <Sparks onAsk={ask} onClose={home} />
+        return <Recall card={at.card} onCards={() => setAt(DRAWER)} onHome={() => setAt(TODAY)} />
     }
   }
   return (

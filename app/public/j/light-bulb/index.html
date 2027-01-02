@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The deal to make light bulbs die</title>
+<meta name="claude:search" content="An illustrated story about the 1924 agreement between light bulb makers to cut bulb life to 1,000 hours, told in seven places. Swiping travels back to Geneva, into a test lab, inside a bulb and home again; tapping runs the test clock and turns the heat of the wire up and down.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../journey.css">
+<style>
+.seat{background:#FFF1D9;color:#3A1B33;border-radius:12px;padding:6px 10px;font:700 14px/1.15 Pj;text-align:center;translate:-50% -50%;white-space:nowrap}.seat small{font:500 12.5px/1.1 Pj;display:block}
+.stamp{left:0;top:0;width:390px;text-align:center;transform:scale(2.2);opacity:0;transition:.35s cubic-bezier(.3,1.6,.5,1)}.stamp.on{opacity:1;transform:none}.stamp b{display:inline-block;rotate:-7deg;border:4px solid #C8432F;color:#C8432F;background:#FFF3DCf2;border-radius:10px;padding:5px 12px;font:700 27px/1 Fr}
+#clock{left:0;width:390px;text-align:center;top:140px;font:700 15px/1.2 Pj}#clock b{font:620 34px/1 Fr;margin-right:6px}
+.slot img{left:0;top:0;width:104px;transition:opacity .25s}.slot{width:104px;height:110px}
+#fine{left:287px;top:96px;translate:-50% -50%;background:#C8432F;color:#FFF6E8;font:700 17px/1 Pj;padding:8px 14px;border-radius:10px;rotate:-8deg;opacity:0;scale:1.8;transition:.35s}#fine.on{opacity:1;scale:1}
+.ctl{width:112px;height:52px;border-radius:16px;background:#12081F80;border:2px solid #FFF1D950;font:700 15px/1.1 Pj;transition:.25s}.ctl.sel{background:#FFF1D9;color:#3A1B33;border-color:#FFF1D9}.ctl:before{top:-4px!important;left:104px!important}
+.bar{left:238px;width:130px;font:600 14.5px/1.2 Pj}.bar b{display:block;font:620 27px/1.05 Fr}.bar i{display:block;height:9px;border-radius:5px;background:#FFF1D92e;margin-top:6px;overflow:hidden}.bar i:before{content:"";display:block;height:100%;border-radius:5px;width:var(--w);background:var(--k);transition:width .7s}
+.hit.r:before{left:112%}.hit.b:before{left:86%;top:88%}
+</style></head><body><div id="scenes">
+ <div class="scene" id="s0"><img class="hero" src="art/hero.webp" alt="Three light bulbs hanging over a city at night. The middle one has burned out."></div>
+ <div class="scene" id="s1"><div class="viz"><img src="art/table.webp" alt="" style="width:372px;left:9px;top:-126px">
+  <span class="seat" style="left:96px;top:-112px">Osram<small>Germany</small></span><span class="seat" style="left:206px;top:-130px">Philips<small>Netherlands</small></span><span class="seat" style="left:312px;top:-106px">Tungsram<small>Hungary</small></span><span class="seat" style="left:82px;top:112px">Tokyo Electric<small>Japan</small></span><span class="seat" style="left:206px;top:132px">AEI<small>Britain</small></span><span class="seat" style="left:310px;top:108px">Lampes<small>France</small></span>
+  <img src="art/deal.webp" alt="" style="width:100px;left:84px;top:-62px"><img src="art/ledger.webp" alt="" style="width:132px;left:194px;top:-50px"><div class="stamp" style="left:-61px;top:-18px" id="st"><b>1,000 hours</b></div>
+  <button class="hit hot" data-k="deal" aria-label="Read the agreement" style="left:84px;top:-62px;width:100px;height:122px"></button><button class="hit hot" data-k="ledger" aria-label="Open the sales book" style="left:196px;top:-52px;width:128px;height:104px"></button></div></div>
+ <div class="scene" id="s2"><div class="viz"><img src="art/rack.webp" alt="" style="width:380px;left:5px;top:-178px"><div id="slots"></div><span id="fine">Fined</span><div id="clock"><b>0</b>hours</div>
+  <button class="hit hot r" data-k="clock" aria-label="Start the test clock" style="left:120px;top:126px;width:150px;height:56px"></button><button class="hit" data-k="best" aria-label="The bulb that lasted too long" style="left:235px;top:-16px;width:104px;height:120px;visibility:hidden"></button></div></div>
+ <div class="scene" id="s3"><div class="viz"><img src="art/b-big.webp" alt="" style="width:250px;left:-4px;top:-182px"><img id="lit" src="art/b-on.webp" alt="" style="width:250px;left:-4px;top:-182px;transition:opacity .6s,filter .6s">
+  <div class="bar" style="top:-142px;--k:#F6C453;--w:59%" id="bl"><b>100%</b>light<i></i></div><div class="bar" style="top:-52px;--k:#E9695A;--w:50%" id="bh"><b>1,000 h</b>life<i></i></div><img src="art/b-1901.webp" alt="" style="width:118px;left:252px;top:30px"><span class="tag" style="left:311px;top:166px">Lit since 1901</span>
+  <button class="ctl hit hot" data-k="cool" style="left:6px;top:112px">Cooler wire</button><button class="ctl hit hot" data-k="warm" style="left:128px;top:112px">Hotter wire</button><button class="hit hot" data-k="old" aria-label="The bulb that has been lit since 1901" style="left:262px;top:56px;width:98px;height:104px"></button></div></div>
+ <div class="scene" id="s4"><div class="viz"><img class="pop" id="fu" src="art/f-uk.webp" alt="" style="width:188px;left:4px;top:-112px"><img class="pop" id="fs" src="art/f-us.webp" alt="" style="width:188px;left:198px;top:-112px"><button class="hit hot b" data-k="uk" aria-label="Open the British report" style="left:14px;top:-100px;width:166px;height:176px"></button><button class="hit hot b" data-k="us" aria-label="Open the US court judgment" style="left:208px;top:-100px;width:166px;height:176px"></button></div></div>
+ <div class="scene" id="s5"><div class="viz"><img src="art/lamp.webp" alt="" style="width:170px;left:110px;top:-180px"><img src="art/led.webp" alt="" style="width:112px;left:34px;top:-12px"><img src="art/washer.webp" alt="" style="width:180px;left:201px;top:-38px">
+  <button class="hit hot" data-k="led" aria-label="The cut-open LED bulb" style="left:36px;top:-8px;width:108px;height:150px"></button><button class="hit hot" data-k="lamp" aria-label="The closed ceiling lamp" style="left:134px;top:-142px;width:122px;height:112px"></button><button class="hit hot" data-k="wash" aria-label="The washing machine" style="left:226px;top:4px;width:130px;height:130px"></button>
+  <span class="tag" style="left:90px;top:146px">LED bulb, cut open</span><span class="tag" style="left:291px;top:146px">Other machines</span><span class="tag" style="left:306px;top:-96px">Closed lamp</span></div></div>
+ <div class="scene" id="s6"><img class="hero" src="art/hero.webp" alt="" style="filter:brightness(.6)"></div>
+</div>
+<script src="../journey.js"></script><script>{
+const {$,cl,say,done,hot,later,tone,tink,buzz,noise,link:L}=J;
+// ---- six bulbs on test
+const LIFE=[960,1040,985,1090,1010,1e9],rack=$('#slots'),pos=i=>[[30,143,256][i%3],[-170,-27][i/3|0]];
+LIFE.forEach((_,i)=>{const[x,y]=pos(i);rack.insertAdjacentHTML('beforeend',`<div class="slot" style="position:absolute;left:${x}px;top:${y}px"><img src="art/b-dead.webp" alt=""><img src="art/b-on.webp" alt="" class="on"></div>`)});
+const bulbs=[...document.querySelectorAll('.slot .on')];let hrs=0,run=false,ended=false;
+const reset=()=>{hrs=0;bulbs.forEach(b=>b.style.opacity=1);$('#fine').classList.remove('on')};
+const heat=(v)=>{const o={'-1':[.84,'brightness(.8) saturate(1.2)','83%','2,000 h','49%','100%'],1:[1,'brightness(1.16)','117%','500 h','69%','25%']}[v];$('#lit').style.opacity=o[0];$('#lit').style.filter=o[1];$('#bl b').textContent=o[2];$('#bh b').textContent=o[3];$('#bl').style.setProperty('--w',o[4]);$('#bh').style.setProperty('--w',o[5]);$('[data-k=cool]').classList.toggle('sel',v<0);$('[data-k=warm]').classList.toggle('sel',v>0);tone(v>0?520:330,v>0?760:240,.3,.16)};
+const go0={ms:3000,html:['r-led','r-cfl','b-on'].map((n,i)=>`<img src="art/${n}.webp" alt="" style="width:190px;left:${[170,20,180][i]}px;top:0" data-c="${[.16,.42,.74][i]}">`).join(''),
+ draw(q,H){for(const e of document.querySelectorAll('#r0 img'))e.style.transform=`translateY(${H*.42-(q-e.dataset.c)*H*3.1}px) rotate(${(q-e.dataset.c)*40}deg)`},
+ chip:q=>'The year is '+Math.round(2027-103*q),cat:(q,H)=>[195+60*Math.sin(q*9),H*.56,.8]};
+const PL=[
+ {c:'#3A2458',h:'In 1924, rival bulb makers agreed to make light bulbs die sooner.',p:'They set a limit of 1,000 hours and fined factories that went over. Their excuse was partly true.',nav:'Geneva, 1924',cat:'thinking',at:[196,164,.78],go:go0},
+ {c:'#5A2A4A',h:'Two days before Christmas, the biggest bulb makers met in Geneva.',p:'A good bulb then lasted 1,500 to 2,000 hours, so people rarely needed a new one. Tap the papers on the table.',nav:'the test lab',cat:'listening',box:330,go:'side'},
+ {c:'#3E2450',h:'Every factory had to send in bulbs to be timed.',p:'A shared lab in Switzerland kept them burning until they died. Tap the clock to start a test.',nav:'inside a bulb',cat:'back',box:384,go:'in'},
+ {c:'#7A4A24',h:'The makers had a point: a bulb that lasts longer gives less light.',p:'Light comes from a hot wire. The hotter it runs, the brighter it is and the sooner it breaks. Tap to change the heat.',nav:'so was it a scam?',cat:'thinking',box:380,go:'out'},
+ {c:'#2C3A78',h:'Two countries looked into it and came away with different answers.',p:'Both agreed that the deal was real. They saw the reason for it differently. Tap each file.',nav:'your own ceiling',cat:'calm',box:240,go:'up'},
+ {c:'#1D6F78',h:'LED bulbs last far longer, but heat can still kill them early.',p:'Nobody is setting a limit this time. Tap the three things to see what to check at home.',nav:'the short version',cat:'encouraging',box:372,go:'out'},
+ {c:'#3A2458',h:'The deal was real, and so was the trade-off.',p:'Makers fined each other to keep bulb life short, and shorter life did buy brighter light. How much was greed is still argued over.',cat:'asleep'}];
+PL[2].tick=(dt,now)=>{if(!run)return;hrs=Math.min(1600,hrs+dt*(hrs<850?620:170));$('#clock b').textContent=Math.round(hrs).toLocaleString('en-GB');
+ LIFE.forEach((l,i)=>{if(hrs>l&&bulbs[i].style.opacity!=='0'){bulbs[i].style.opacity=0;noise(.15,.3,2400);buzz(12)}});
+ if(hrs>=1600){run=false;ended=true;J.hold=false;$('#fine').classList.add('on');tone(160,90,.3,.3);buzz([40,40,60]);const b=$('[data-k=best]');b.style.visibility='visible';hot(b);hot($('[data-k=clock]'));
+  say('One bulb was still going at 1,600 hours, so its maker was fined.','Lasting too long was the offence. In 1929 alone, the cartel’s fines came to 304,000 Swiss francs. Tap that bulb.')}};
+J.start({places:PL,tell:'In 1924, rival bulb makers agreed on a 1,000-hour life, and fined any factory whose bulbs lasted longer.',
+acts:{
+ deal(b){done(b);$('#st').classList.add('on');later(()=>{tone(140,60,.2,.5);buzz(30)},200);say('The new standard: a household bulb should last 1,000 hours.','The group called itself Phoebus. It also shared out the world’s markets, so members wouldn’t compete in each other’s countries.')},
+ ledger(b){done(b);tone(600,300,.4,.16);say('They were worried because sales had collapsed.','Osram sold 63 million bulbs in Germany one year and 28 million the next. Bulbs that wear out sooner have to be replaced sooner.')},
+ clock(b){done(b);reset();run=true;J.hold=true;tink();say('The clock is running.','Watch which bulbs die near 1,000 hours, and which one doesn’t.')},
+ best(b){done(b);tink();say('It worked. Bulbs really did get worse.','The average test bulb lasted 1,800 hours in 1926 and 1,205 by 1934. One Japanese maker said its sales jumped fivefold after the change.')},
+ cool(b){done(b);heat(-1);say('Cooler wire: twice the life, about a sixth less light.','That is what 5% less voltage does. You’d need more bulbs, and more electricity, to light the same room.')},
+ warm(b){done(b);heat(1);say('Hotter wire: brighter, but it lasts half as long.','That is 5% more voltage. The tungsten slowly boils away until the wire snaps. 1,000 hours sits between the two.')},
+ old(b){done(b);tone(240,300,.5,.14);say('This bulb has glowed since 1901 because it barely shines.','It hangs in a fire station in Livermore, California, and uses about 4 watts. Its glow is barely visible.')},
+ uk(b){done(b);$('#fu').style.transform='translateY(-8px) rotate(-3deg)';$('#fs').style.transform='';tone(500,700,.2,.15);say('Britain heard that 1,000 hours was a fair balance.','Witnesses told a 1951 inquiry it was “the best possible compromise at the present time” between long life and good light.')},
+ us(b){done(b);$('#fs').style.transform='translateY(-8px) rotate(3deg)';$('#fu').style.transform='';tone(160,80,.25,.4);say('A US court decided the main aim was profit.','In 1949 it accepted that life and brightness are linked. But it found that General Electric, a partner in the deal, put profit first when it set bulb life.')},
+ led(b){done(b);tink();say('The light part rarely fails. The electronics below it do.','A small circuit turns mains power into what the LEDs need. That circuit is the weak link in some bulbs, and heat wears it out.')},
+ lamp(b){done(b);tone(300,420,.3,.15);say('A closed lamp traps heat around the bulb.','If your LEDs keep dying in one lamp, this may be why. Look for “suitable for enclosed fixtures” on the box.')},
+ wash(b){done(b);tone(200,260,.4,.2);say('In the EU, you can now ask a maker to repair some products.','Since 31 July 2026 this covers things like washing machines and phones. Choosing repair under guarantee adds at least 12 months to it.')}},
+sources:[
+ `<b>The deal, lab, fines and sales.</b> ${L('https://spectrum.ieee.org/the-great-lightbulb-conspiracy','IEEE Spectrum')}, by the historian Markus Krajewski, who worked from company archives. He believes profit was the motive. The 1929 total for fines is from ${L('https://www.npr.org/transcripts/707382853','his NPR interview')}.`,
+ `<b>How long bulbs lasted before.</b> Sources differ. This story uses 1,500 to 2,000 hours. The same article also says a 1924 household bulb could pass 2,500.`,
+ `<b>Heat, light and life.</b> ${L('https://lamptech.co.uk/Documents/IN%20Voltage.htm','Lamptech')}: 5% less voltage roughly doubles the life, and light changes about 3.5% for each 1% of voltage.`,
+ `<b>The 1901 bulb.</b> ${L('https://popsci.com/technology/worlds-oldest-lightbulb-explanation','Popular Science, August 2026')}. Exactly why it has lasted is still a best guess.`,
+ `<b>The two investigations.</b> ${L('https://en.wikipedia.org/wiki/Phoebus_cartel','Wikipedia’s summary')} quotes both. We couldn’t open the original report or the full judgment.`,
+ `<b>LED bulbs.</b> ${L('https://www.energy.gov/sites/prod/files/2014/04/f14/life-reliability_fact-sheet.pdf','US Department of Energy')} on what fails, and ${L('https://blog.1000bulbs.com/home/what-is-an-enclosed-fixture-rating','a bulb seller’s guide')} on closed lamps.`,
+ `<b>Repair rights.</b> ${L('https://commission.europa.eu/news-and-media/news/right-repair-new-consumer-rights-easy-and-attractive-repairs-2026-07-31_en','European Commission, July 2026')}.`,
+ `<b>The test in the lab</b> is an illustration. The six bulbs and their hours are made up to show how it worked.`]});
+}</script></body></html>

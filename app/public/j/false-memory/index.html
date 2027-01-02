@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The memory that never happened</title>
+<meta name="claude:search" content="An illustrated story about false memories, told in eight places. It starts with a word test the reader takes, then swiping goes to a 1974 car crash study, a famous lost-in-a-mall study, a rat experiment and a police line-up; tapping changes one word in a question, rebuilds a memory and shows what to do to protect one.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../journey.css">
+<style>.ctl{border-radius:16px;background:#12081F80;border:2px solid #FFF1D950;font:700 15px/1.15 Pj;transition:.25s;padding:0 34px 0 14px;text-align:left}.ctl.hit{border-radius:16px}.ctl.sel{background:#FFF1D9;color:#3A1B33;border-color:#FFF1D9}.ctl:before{left:calc(100% - 20px)!important}.slow{transition:all 1.2s}.mid{transition:all .6s}
+.viz .w{position:absolute;width:156px;text-align:center;font:620 25px/48px Fr;color:#3A1B33;background:#FFF1D9;border-radius:12px}</style></head><body><div id="scenes">
+ <div class="scene" id="s0"><img class="hero" src="art/hero.webp" alt="Three old photographs on a table, the largest showing a hot-air balloon."></div>
+ <div class="scene" id="s1"><div class="viz"><div id="wl" class="mid" style="left:0;top:0"><i class="w" style="left:30px;top:-160px">nurse</i><i class="w" style="left:200px;top:-160px">sick</i><i class="w" style="left:30px;top:-102px">lawyer</i><i class="w" style="left:200px;top:-102px">medicine</i><i class="w" style="left:30px;top:-44px">health</i><i class="w" style="left:200px;top:-44px">hospital</i><i class="w" style="left:30px;top:14px">dentist</i><i class="w" style="left:200px;top:14px">physician</i></div>
+  <button class="ctl hit hot" data-k="ready" style="left:70px;top:96px;width:250px;height:58px">I’ve read all eight</button></div></div>
+ <div class="scene" id="s2"><div class="viz"><button class="ctl hit hot" data-k="hosp" style="left:24px;top:-150px;width:166px;height:62px">Hospital</button>
+  <button class="ctl hit hot" data-k="doc" style="left:200px;top:-150px;width:166px;height:62px">Doctor</button>
+  <button class="ctl hit hot" data-k="tree" style="left:24px;top:-72px;width:166px;height:62px">Mountain</button>
+  <button class="ctl hit hot" data-k="den" style="left:200px;top:-72px;width:166px;height:62px">Dentist</button>
+  <div class="num gone fade" id="ans" style="left:30px;width:330px;text-align:center;top:22px;font:600 19px/1.35 Pj">nurse · sick · lawyer · medicine<br>health · hospital · dentist · physician</div></div></div>
+ <div class="scene" id="s3"><div class="viz"><img src="art/road.webp" alt="" style="left:7px;top:-70px;width:376px">
+  <img id="ca" class="mid" src="art/car1.webp" alt="" style="left:64px;top:-116px;width:140px">
+  <img id="cb" class="mid" src="art/car2.webp" alt="" style="left:186px;top:-116px;width:140px">
+  <img id="cr" class="mid gone" src="art/crash.webp" alt="" style="left:158px;top:-158px;width:76px">
+  <img id="gl" class="mid gone" src="art/glass.webp" alt="" style="left:75px;top:-44px;width:240px">
+  <div class="num" id="sp" style="left:0;width:390px;text-align:center;top:0;font:620 30px/1.1 Fr">How fast were they going?</div>
+  <button class="ctl hit hot" data-k="hit" style="left:24px;top:62px;width:166px;height:64px">“When they hit each other”</button>
+  <button class="ctl hit hot" data-k="smash" style="left:200px;top:62px;width:166px;height:64px">“When they smashed into each other”</button></div></div>
+ <div class="scene" id="s4"><div class="viz"><img src="art/mall.webp" alt="" style="left:61px;top:-172px;width:268px">
+  <img id="kd" class="mid gone" src="art/kid.webp" alt="" style="left:152px;top:-128px;width:88px">
+  <button class="ctl hit hot" data-k="m95" style="left:14px;top:22px;width:176px;height:62px">The first study, 1995</button>
+  <button class="ctl hit hot" data-k="m23" style="left:200px;top:22px;width:176px;height:62px">The repeat, 2023</button>
+  <button class="ctl hit hot" data-k="crit" style="left:74px;top:98px;width:242px;height:56px">What critics say</button></div></div>
+ <div class="scene" id="s5"><div class="viz"><img id="n0" class="mid gone" src="art/net-off.webp" alt="" style="left:139px;top:-176px;width:112px">
+  <img id="n1" class="mid" src="art/net-on.webp" alt="" style="left:139px;top:-176px;width:112px">
+  <img id="ms" src="art/mouse.webp" alt="" style="left:88px;top:-40px;width:214px">
+  <button class="ctl hit hot" data-k="call" style="left:24px;top:88px;width:166px;height:60px">Bring it back</button>
+  <button class="ctl hit hot" data-k="drug" style="left:200px;top:88px;width:166px;height:60px">Give the drug</button></div></div>
+ <div class="scene" id="s6"><div class="viz"><img src="art/sus1.webp" alt="" style="left:20px;top:-166px;width:106px">
+  <img src="art/sus2.webp" alt="" style="left:142px;top:-166px;width:106px">
+  <img src="art/sus3.webp" alt="" style="left:264px;top:-166px;width:106px">
+  <img src="art/pad.webp" alt="" style="left:52px;top:4px;width:104px">
+  <button class="hit hot" data-k="line" aria-label="The line-up" style="left:16px;top:-170px;width:358px;height:146px"></button>
+  <button class="hit hot" data-k="pad" aria-label="What to do" style="left:44px;top:2px;width:120px;height:118px"></button>
+  <button class="ctl hit hot" data-k="why" style="left:184px;top:36px;width:184px;height:60px">How to avoid this</button>
+  <span class="tag" style="left:195px;top:-18px">Pick the man you saw</span>
+  <span class="tag" style="left:106px;top:132px">What you can do</span></div></div>
+ <div class="scene" id="s7"><img class="hero" src="art/hero.webp" alt="" style="filter:brightness(.55)"></div>
+</div>
+<script src="../journey.js"></script><script>{
+const {$,cl,say,done,hot,later,tone,tink,buzz,noise,thud,link:L}=J,C={},on=(s,c='gone')=>$(s).classList.remove(c),off=(s,c='gone')=>$(s).classList.add(c),css=(s,o)=>Object.assign($(s).style,o),low=()=>tone(300,180,.5,.25),high=()=>tone(300,700,.5,.16);
+const pick=(s,k)=>{for(const b of document.querySelectorAll(s+' .ctl'))b.classList.toggle('sel',b.dataset.k==k)};
+
+J.start({places:[
+ {c:"#4A3A7A",h:"You can clearly remember something that never happened.",p:"Your memory isn’t a recording. Your brain rebuilds it each time, and mistakes get in. First, test your own. It takes one minute.",nav:"start the test",cat:"amazed",at:[200, 84, 0.58],go:"in"},
+ {c:"#3A3A6E",h:"Read these eight words once, slowly.",p:"Then tap the button to hide them, and swipe.",nav:"what do you remember?",cat:"thinking",box:330,go:"in"},
+ {c:"#3A3A6E",h:"Which of these words did you see?",p:"Don’t swipe back to check. Tap each one that was on the list.",nav:"how one word changed a memory",cat:"listening",box:250,go:"side"},
+ {c:"#5A2F44",h:"In 1974, one word in a question changed what people remembered.",p:"People watched a film of a car crash. Then they were asked how fast the cars were going. Tap each way of asking.",nav:"a whole false event",cat:"thinking",box:320,go:"in"},
+ {c:"#2F5A5E",h:"Some people came to believe they once got lost in a shopping centre.",p:"It had never happened. Their families had agreed to help researchers make it up. Tap the two studies, then the critics.",nav:"why the brain allows this",cat:"amazed",box:340,go:"in"},
+ {c:"#4A2F5A",h:"Each time you remember something, your brain has to store it again.",p:"That was shown in rats, which had learned to fear a beep. Tap “bring it back”, then give the drug.",nav:"where this does real harm",cat:"calm",box:340,go:"out"},
+ {c:"#3A3F5A",h:"False memories have put innocent people in prison.",p:"In the first 239 US cases where DNA proved someone innocent, about three in four involved a witness who picked the wrong person.",nav:"the short version",cat:"listening",box:330,go:"out"},
+ {c:"#4A3A7A",h:"A strong, clear memory can still be wrong.",p:"Most of what you remember is good enough to live by. How easily a whole false event can be planted is still argued about.",cat:"asleep"}],
+tell:"People who were asked about cars that “smashed” remembered broken glass that was never there.",
+acts:{
+ ready(b){done(b);off('#wl');tink();say("Good. They’re hidden now.","Keep them in mind and swipe up. The next screen asks what you saw.")},
+ hosp(b){done(b);tink();pick('#s2','hosp');say("Yes, “hospital” was on the list.","That one is a real memory. Now try “doctor”.")},
+ doc(b){done(b);high();pick('#s2','doc');on('#ans');say("“Doctor” was never on the list.","If you felt sure you saw it, you just made a false memory. The other words all point to it, so your brain added it. In a 2023 online study, missing words like this came up about 1 time in 8. In older laboratory tests, it was closer to half.")},
+ tree(b){done(b);low();pick('#s2','tree');say("No, “mountain” wasn’t there, and that was easy.","It has nothing to do with the other words. Your brain makes mistakes that make sense.")},
+ den(b){done(b);tink();pick('#s2','den');say("Yes, “dentist” was on the list.","Now try “doctor”, if you haven’t yet.")},
+ hit(b){done(b);pick('#s3','hit');off('#cr');off('#gl');css('#ca',{transform:''});css('#cb',{transform:''});$('#sp').textContent='About 55 km/h';tone(180,120,.3,.3);say("Asked with “hit”, people guessed about 55 km an hour.","A week later, they were asked if they’d seen broken glass. About 1 in 7 said yes. There was no broken glass in the film.")},
+ smash(b){done(b);pick('#s3','smash');css('#ca',{transform:'translateX(12px)'});css('#cb',{transform:'translateX(-12px)'});on('#cr');on('#gl');$('#sp').textContent='About 66 km/h';noise(.5,.4,900);buzz(40);say("Asked with “smashed”, they guessed about 66 km an hour.","It was the same film. A week later, about 1 in 3 remembered broken glass. One word had changed the memory, and not just the answer.")},
+ m95(b){done(b);pick('#s4','m95');on('#kd');low();say("6 out of 24 people came to remember getting lost.","Some added details nobody had told them, such as what they felt. The study is by the psychologist Elizabeth Loftus.")},
+ m23(b){done(b);pick('#s4','m23');on('#kd');low();say("In a bigger repeat with 123 people, about 1 in 3 were fooled.","That’s how the researchers scored it. Only 14 percent said themselves that they remembered it.")},
+ crit(b){done(b);pick('#s4','crit');tink();say("Critics say full false memories are much rarer than that.","Two psychologists rechecked the data. They found about five clear false memories, and about half the people had really been lost at some time.")},
+ call(b){done(b);high();off('#n1');on('#n0');css('#ms',{scale:1.05});say("Hearing the beep brought the memory back, and made it loose.","While it’s loose, it can be changed. Normally the brain then locks it in again.")},
+ drug(b){done(b);low();off('#n1');on('#n0');css('#n0',{opacity:.25});css('#ms',{scale:1});say("With the drug, it couldn’t be stored again. The fear was gone.","The drug stopped brain cells making the proteins they need for this. In people, this is still being studied.")},
+ line(b){done(b);low();say("If the real person isn’t there, people often pick the closest match.","After that, the chosen face can replace the one they saw. By the trial, they may be completely sure.")},
+ why(b){done(b);tink();say("The officer running it shouldn’t know who the suspect is.","That way they can’t give hints. The witness is told that the person may not be there, and has to say at once how sure they are.")},
+ pad(b){done(b);high();say("If something important happens, write it down straight away.","Do it before you talk to other people or read about it. Put down what you saw, and how sure you are. That note stays the same. Your memory won’t.")}},
+sources:[
+ "<b>The word test.</b> The method is called DRM, after the researchers Deese, Roediger and McDermott. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC10698482\" target=\"_blank\" rel=\"noopener\">A 2023 online study</a> found a much lower rate than older tests in a laboratory.",
+ "<b>The car crash.</b> <a href=\"https://bpb-us-e2.wpmucdn.com/faculty.sites.uci.edu/dist/c/571/files/2024/08/LoftusPalmer_ReconstructionAuto_JVLVB1974.pdf\" target=\"_blank\" rel=\"noopener\">Loftus and Palmer, 1974</a>. They measured in miles: about 34 and 41 miles an hour.",
+ "<b>Lost in a shopping centre.</b> <a href=\"https://www.scientificamerican.com/article/people-likely-arent-as-susceptible-to-false-memories-as-researchers-thought/\" target=\"_blank\" rel=\"noopener\">The criticism, in Scientific American</a>. Researchers still disagree on how common this is.",
+ "<b>The rats.</b> <a href=\"https://www.smithsonianmag.com/science-nature/how-our-brains-make-memories-14466850/\" target=\"_blank\" rel=\"noopener\">Smithsonian Magazine on Karim Nader’s work</a>.",
+ "<b>Wrongful convictions and line-ups.</b> <a href=\"https://innocenceproject.org/reevaluating-lineups-why-witnesses-make-mistakes-and-how-to-reduce-the-chance-of-a-misidentification/\" target=\"_blank\" rel=\"noopener\">The Innocence Project</a>."]});
+}</script></body></html>

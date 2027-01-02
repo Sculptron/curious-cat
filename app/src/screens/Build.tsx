@@ -6,7 +6,7 @@ import { patchJourney, useStore } from '../lib/store'
 import { Btn, Cat, Cover, Field, H, LiveCat, P, Quiet, Screen, Yarn, t, u } from '../ui'
 
 // Any question can be behind this screen, a sad one too, so no jokes that could hurt.
-const WAITING = ['Let me go and look.', 'Reading it. Then reading it again.', 'Mixing the colours. I’m fussy.', 'Checking the small print.', 'Pulling the threads together.', 'Some threads are longer than others.']
+const WAITING = ['Let me go and look.', 'Reading it. Then reading it again.', 'Mixing the colours. I’m fussy.', 'Checking the small print.', 'Putting it in order.', 'This one needs a little longer.']
 const LINE_SECONDS = 5
 /** When each part of the card is painted. */
 const PAINTED_AT = [3, 8, 13, 18]
@@ -163,14 +163,14 @@ function Wait({ started, hunch, onLeave }: { started: number; hunch: string; onL
 }
 
 const LOST = {
-  offline: { size: 36, title: 'I’ve lost the thread.', line: 'No connection. Your question is safe with me.' },
-  failed: { size: 34, title: 'That one slipped away.', line: 'Something went wrong on my side. Your question is safe with me.' },
-  soon: { size: 34, title: 'I need a little nap.', line: 'So many questions at once. Your question is safe with me. Try again in ten minutes.' },
-  tomorrow: { size: 34, title: 'I’m all wondered out.', line: 'That’s all the lessons I can make today. Your question is safe with me until tomorrow.' },
+  offline: { size: 36, title: 'You’re offline.', line: 'Your question is saved. Try again when you have a connection.' },
+  failed: { size: 34, title: 'That didn’t work.', line: 'Something went wrong on my side. Your question is saved.' },
+  soon: { size: 34, title: 'I need a short break.', line: 'Too many questions came in at once. Your question is saved. Try again in ten minutes.' },
+  tomorrow: { size: 34, title: 'That’s all for today.', line: 'I can’t write any more lessons today. Your question is saved, so try again tomorrow.' },
 }
 
 /** No connection, a lesson that never came, or too many questions for one day. The question is kept either way. */
-export function LostThread({ kind, onRetry, onCards, onHome }: { kind: keyof typeof LOST; onRetry: () => void; onCards: () => void; onHome: () => void }) {
+export function LostThread({ kind, onRetry, onStories, onHome }: { kind: keyof typeof LOST; onRetry: () => void; onStories: () => void; onHome: () => void }) {
   const { size, title, line } = LOST[kind]
   // Asking again won't help before tomorrow.
   const spent = kind === 'tomorrow'
@@ -188,9 +188,9 @@ export function LostThread({ kind, onRetry, onCards, onHome }: { kind: keyof typ
         </P>
       </div>
       <div className="push" />
-      <Btn onClick={spent ? onCards : onRetry}>{spent ? 'Look through my cards' : 'Try again'}</Btn>
-      <Quiet onClick={kind === 'failed' || spent ? onHome : onCards} style={{ marginTop: u(12) }}>
-        {spent ? 'Back to Home' : kind === 'failed' ? 'Ask something else' : 'Look through my cards'}
+      <Btn onClick={spent ? onStories : onRetry}>{spent ? 'Play a story instead' : 'Try again'}</Btn>
+      <Quiet onClick={kind === 'failed' || spent ? onHome : onStories} style={{ marginTop: u(12) }}>
+        {spent ? 'Back' : kind === 'failed' ? 'Ask something else' : 'Play a story instead'}
       </Quiet>
     </Screen>
   )
@@ -217,7 +217,7 @@ export function NoLesson({ trouble, onHome, onAsk }: { trouble: Extract<Trouble,
         <div className="push" />
         <Btn onClick={again}>Try again</Btn>
         <Quiet onClick={onHome} style={{ marginTop: u(12) }}>
-          Back to Home
+          Back
         </Quiet>
       </Screen>
     )
@@ -250,7 +250,7 @@ export function NoLesson({ trouble, onHome, onAsk }: { trouble: Extract<Trouble,
       </div>
       <div className="push" />
       {crisis ? (
-        <Quiet onClick={onHome}>Back to Home</Quiet>
+        <Quiet onClick={onHome}>Back</Quiet>
       ) : (
         <Btn hush onClick={onHome} style={SOFT}>
           Ask something else

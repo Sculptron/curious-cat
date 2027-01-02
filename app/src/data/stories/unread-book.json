@@ -1,0 +1,42 @@
+{
+  "topic": 41,
+  "hook": "This book is about 600 years old, and nobody can read a word of it.",
+  "now": "The Voynich manuscript is a real book from the early 1400s. A 2025 test showed its strange writing could be a code, but it hasn’t been solved.",
+  "unsure": "Whether the book says anything at all.",
+  "leads": {
+    "topic": 9,
+    "why": "This writing has never been read. Cuneiform was, and it turned out to be letters between people."
+  },
+  "quiz": {
+    "question": "How old is the book nobody can read?",
+    "options": [
+      "About 100 years",
+      "About 600 years",
+      "About 2,000 years"
+    ],
+    "answer": 1
+  },
+  "tell": "There’s a 600-year-old book nobody can read, and every page is free to look at online.",
+  "files": [
+    "index.html",
+    "art/bars.webp",
+    "art/bk-bath.webp",
+    "art/bk-plant.webp",
+    "art/bk-star.webp",
+    "art/cards.webp",
+    "art/claim.webp",
+    "art/code1.webp",
+    "art/code2.webp",
+    "art/code3.webp",
+    "art/cross.webp",
+    "art/dice.webp",
+    "art/hero.webp",
+    "art/leaf.webp",
+    "art/leaf5.webp",
+    "art/letter.webp",
+    "art/library.webp",
+    "art/scope.webp",
+    "art/shut.webp",
+    "art/words.webp"
+  ]
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The town that couldn’t stop dancing</title>
+<meta name="claude:search" content="An illustrated story about the dancing plague of 1518 in Strasbourg, told in seven places. Swiping goes through the street, the council, the shrine, the suspects and two modern outbreaks; tapping fills the street with dancers, tries the town’s cures and tests each explanation.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../journey.css">
+<style>.ctl{border-radius:16px;background:#12081F80;border:2px solid #FFF1D950;font:700 15px/1.15 Pj;transition:.25s;padding:0 34px 0 14px;text-align:left}.ctl.hit{border-radius:16px}.ctl.sel{background:#FFF1D9;color:#3A1B33;border-color:#FFF1D9}.ctl:before{left:calc(100% - 20px)!important}.slow{transition:all 1.2s}.mid{transition:all .6s}
+.viz .sway{}</style></head><body><div id="scenes">
+ <div class="scene" id="s0"><img class="hero" src="art/hero.webp" alt="A frightened woman dancing in a medieval street while two other people start to dance behind her."></div>
+ <div class="scene" id="s1"><div class="viz"><img src="art/street.webp" alt="" style="left:7px;top:-170px;width:376px">
+  <img id="d1" src="art/d1.webp" alt="" style="left:140px;top:-142px;width:110px">
+  <img id="d2" class="mid gone" src="art/d2.webp" alt="" style="left:74px;top:-128px;width:92px">
+  <img id="d3" class="mid gone" src="art/d3.webp" alt="" style="left:232px;top:-128px;width:92px">
+  <img id="d4" class="mid gone" src="art/d4.webp" alt="" style="left:16px;top:-118px;width:84px">
+  <img id="d5" class="mid gone" src="art/d5.webp" alt="" style="left:298px;top:-120px;width:84px">
+  <div class="num" id="n" style="left:0;width:390px;text-align:center;top:24px;font:620 46px/1 Fr">1 person</div>
+  <button class="ctl hit hot" data-k="day1" style="left:14px;top:100px;width:116px;height:54px">The first days</button>
+  <button class="ctl hit hot" data-k="week" style="left:138px;top:100px;width:116px;height:54px">After a week</button>
+  <button class="ctl hit hot" data-k="month" style="left:262px;top:100px;width:116px;height:54px">After a month</button></div></div>
+ <div class="scene" id="s2"><div class="viz"><img src="art/doctor.webp" alt="" style="left:24px;top:-170px;width:120px">
+  <img src="art/band.webp" alt="" style="left:168px;top:-156px;width:196px">
+  <img id="e1" class="mid gone" src="art/d2.webp" alt="" style="left:180px;top:2px;width:62px">
+  <img id="e2" class="mid gone" src="art/d3.webp" alt="" style="left:236px;top:2px;width:62px">
+  <img id="e3" class="mid gone" src="art/d5.webp" alt="" style="left:292px;top:2px;width:62px">
+  <img src="art/ban.webp" alt="" style="left:84px;top:60px;width:82px">
+  <button class="hit hot" data-k="doc" aria-label="The doctor" style="left:30px;top:-168px;width:110px;height:190px"></button>
+  <button class="hit hot" data-k="band" aria-label="The musicians" style="left:164px;top:-160px;width:200px;height:110px"></button>
+  <button class="hit hot" data-k="ban" aria-label="The ban" style="left:74px;top:56px;width:108px;height:118px"></button>
+  <span class="tag" style="left:84px;top:24px">The doctors</span>
+  <span class="tag" style="left:286px;top:-20px">Hired musicians</span>
+  <span class="tag" style="left:214px;top:104px">The ban</span></div></div>
+ <div class="scene" id="s3"><div class="viz"><img src="art/hill.webp" alt="" style="left:7px;top:-178px;width:376px">
+  <img src="art/shoes.webp" alt="" style="left:42px;top:96px;width:132px">
+  <img src="art/cross.webp" alt="" style="left:250px;top:88px;width:60px">
+  <button class="hit hot" data-k="up" aria-label="The shrine" style="left:110px;top:-150px;width:180px;height:130px"></button>
+  <button class="hit hot" data-k="shoes" aria-label="The red shoes" style="left:36px;top:92px;width:144px;height:78px"></button>
+  <button class="hit hot" data-k="cr" aria-label="The small cross" style="left:230px;top:86px;width:100px;height:90px"></button>
+  <span class="tag" style="left:108px;top:166px">Red shoes</span>
+  <span class="tag" style="left:280px;top:176px">A small cross</span></div></div>
+ <div class="scene" id="s4"><div class="viz"><img src="art/bread.webp" alt="" style="left:30px;top:-152px;width:140px">
+  <img src="art/field.webp" alt="" style="left:222px;top:-164px;width:140px">
+  <img src="art/brain.webp" alt="" style="left:130px;top:6px;width:128px">
+  <i></i>
+  <button class="hit hot" data-k="bread" aria-label="Poisoned bread" style="left:26px;top:-156px;width:148px;height:110px"></button>
+  <button class="hit hot" data-k="field" aria-label="Hard years" style="left:218px;top:-164px;width:148px;height:120px"></button>
+  <button class="hit hot" data-k="brain" aria-label="Fear and belief" style="left:124px;top:2px;width:140px;height:130px"></button>
+  <span class="tag" style="left:100px;top:-48px">Mouldy bread</span>
+  <span class="tag" style="left:292px;top:-34px">Hunger and disease</span>
+  <span class="tag" style="left:195px;top:136px">Fear and belief</span></div></div>
+ <div class="scene" id="s5"><div class="viz"><img src="art/school.webp" alt="" style="left:20px;top:-150px;width:190px">
+  <img src="art/school.webp" alt="" style="left:200px;top:-40px;width:170px">
+  <button class="hit hot" data-k="tan" aria-label="The school in Tanganyika" style="left:20px;top:-150px;width:190px;height:124px"></button>
+  <button class="hit hot" data-k="roy" aria-label="The school in the United States" style="left:200px;top:-40px;width:170px;height:116px"></button>
+  <button class="ctl hit hot" data-k="help" style="left:70px;top:110px;width:250px;height:54px">What makes it stop?</button>
+  <span class="tag" style="left:110px;top:-20px">Tanganyika, 1962</span>
+  <span class="tag" style="left:288px;top:82px">New York State, 2011</span></div></div>
+ <div class="scene" id="s6"><img class="hero" src="art/hero.webp" alt="" style="filter:brightness(.55)"></div>
+</div>
+<script src="../journey.js"></script><script>{
+const {$,cl,say,done,hot,later,tone,tink,buzz,noise,thud,link:L}=J,C={},on=(s,c='gone')=>$(s).classList.remove(c),off=(s,c='gone')=>$(s).classList.add(c),css=(s,o)=>Object.assign($(s).style,o),low=()=>tone(300,180,.5,.25),high=()=>tone(300,700,.5,.16);
+const pick=(s,k)=>{for(const b of document.querySelectorAll(s+' .ctl'))b.classList.toggle('sel',b.dataset.k==k)};
+let T0=0;const sw=['#d1','#d2','#d3','#d4','#d5'];
+J.start({places:[
+ {c:"#5A3A6E",h:"In 1518, people in one town started dancing and couldn’t stop.",p:"It went on for weeks, and some danced until they collapsed. Doctors now think we know roughly why, and it can still happen today.",nav:"the street where it began",cat:"amazed",at:[48, 86, 0.58],go:"in"},
+ {c:"#5A3A5E",h:"It began on 14 July with one woman, known as Frau Troffea.",p:"She stepped into the street in Strasbourg, in today’s France, and danced. There was no music. Tap to see it spread.",nav:"what the town did",cat:"listening",box:340,go:"side",tick:(dt,now,a)=>{if(a)sw.forEach((q,i)=>$(q).style.rotate=Math.sin(now/190+i*1.7)*5+"deg")}},
+ {c:"#3A3A66",h:"The town council hired musicians, and made it much worse.",p:"The council wanted to help, so it asked the doctors. Tap the doctor, the musicians and the ban, in that order.",nav:"the last cure they tried",cat:"thinking",box:360,go:"out"},
+ {c:"#2F5A4E",h:"In the end, the dancers were taken to a shrine in the hills.",p:"People believed a saint called Vitus could curse you with dancing, and could also lift the curse. Tap to see what was done there.",nav:"what really caused it",cat:"back",box:380,go:"in"},
+ {c:"#4A2F4E",h:"Nobody can prove the cause, but one idea fits best.",p:"There are no patients left to examine, only town records and old chronicles. Tap each suspect.",nav:"the same thing in our time",cat:"thinking",box:340,go:"in"},
+ {c:"#2F4A66",h:"It still happens. It just looks different each time.",p:"Doctors call it mass psychogenic illness: real symptoms that spread between people with no germ or poison. Tap the two schools.",nav:"the short version",cat:"calm",box:350,go:"out"},
+ {c:"#5A3A6E",h:"The dancing was real. Fear and belief are the most likely cause.",p:"Most of what we know comes from a few old accounts. How many people danced, and how many died, is still uncertain.",cat:"asleep"}],
+tell:"In 1518 a crowd of people couldn’t stop dancing, so the town hired a band. It got worse.",
+acts:{
+ day1(b){done(b);pick('#s1','day1');$('#n').textContent='1 person';tone(260,300,.3,.2);say("She danced for days, and her husband couldn’t stop her.","Accounts say she kept going for four to six days. By the third day, other people had started to join in.")},
+ week(b){done(b);pick('#s1','week');$('#n').textContent='More than 30';on('#d2');on('#d3');tone(260,400,.4,.2);say("Within days, more than 30 people were dancing.","They didn’t look happy. They cried out for help, and they still couldn’t stop.")},
+ month(b){done(b);pick('#s1','month');$('#n').textContent='50 to 400';for(const q of['#d2','#d3','#d4','#d5'])on(q);tone(260,520,.5,.2);say("Within a month, it may have been as many as 400.","That number comes from one family’s chronicle. Other accounts give as few as 50. Nobody kept an exact count.")},
+ doc(b){done(b);low();say("The doctors blamed “overheated blood”.","That was normal medicine in 1518. The usual cure was to drain some blood, but this time they said the dancers should dance it out.")},
+ band(b){done(b);for(const[i,f]of[262,330,392,330].entries())tone(f,f,.25,.2,'triangle',i*.22);on('#e1');on('#e2');on('#e3');say("The town built stages and paid musicians. More people joined.","Anyone walking past could now see and hear it. Many took it as proof that the curse was real, and then it caught them too.")},
+ ban(b){done(b);thud();for(const q of['#e1','#e2','#e3'])off(q);say("Then the council did the opposite and banned dancing.","The stages came down, and nearly all music and dancing was forbidden until September. Weddings could still have some quiet string music.")},
+ up(b){done(b);low();say("The worst cases went by wagon, about 50 km, to the town of Saverne.","The trip took three days. It also got them out of the crowd, which may have helped as much as the ceremony did.")},
+ shoes(b){done(b);tink();say("They were given red shoes, blessed with holy water and oil.","Nobody is sure why the shoes were red. What mattered is that the dancers believed it would work.")},
+ cr(b){done(b);tink();say("They were handed small crosses, and the dancing began to fade.","By early September it was over. It had lasted well over a month.")},
+ bread(b){done(b);low();buzz(20);say("Poisoned bread is a famous idea, but it doesn’t fit well.","A mould on rye can cause fits and visions. But it also cuts off blood to the arms and legs, so nobody could dance on it for days.")},
+ field(b){done(b);low();say("These people had been through several terrible years.","Harvests had failed, food was scarce, and new diseases had arrived. Long stress like that makes outbreaks like this more likely.")},
+ brain(b){done(b);high();say("People feared this exact curse, so their fear took this shape.","Under extreme stress, people can slip into a state where they lose control of their bodies. Around ten such outbreaks had hit this region since 1374. Historian John Waller argues this is the answer.")},
+ tan(b){done(b);high();say("In 1962, girls at a boarding school couldn’t stop laughing and crying.","It happened in what’s now Tanzania. Attacks lasted from a few hours to 16 days. Fourteen schools had to close, and about 1,000 people were affected.")},
+ roy(b){done(b);high();say("In 2011, students in Le Roy, New York, began to twitch and shout.","At least 15 people were affected, almost all of them teenage girls. Officials tested for poison and found none.")},
+ help(b){done(b);tink();say("It fades faster when the attention stops.","In Le Roy, doctors saw most patients improve once the TV cameras left. The symptoms aren’t faked. Calm, privacy and treatment help, and a crowd doesn’t.")}},
+sources:[
+ "<b>What happened in 1518.</b> <a href=\"https://publicdomainreview.org/essay/the-dancing-plague-of-1518/\" target=\"_blank\" rel=\"noopener\">The Public Domain Review</a>, based on the town’s records and chronicles, and <a href=\"https://www.nationalgeographic.com/history/article/dancing-plague-of-1518-strasbourg-choreomania\" target=\"_blank\" rel=\"noopener\">National Geographic</a>.",
+ "<b>Deaths.</b> Some later accounts say up to 15 people died a day. The town’s own records from the time don’t mention deaths. <a href=\"https://en.wikipedia.org/wiki/Dancing_plague_of_1518\" target=\"_blank\" rel=\"noopener\">Dancing plague of 1518</a>.",
+ "<b>The cause.</b> Fear and belief is the leading idea, mainly from the historian John Waller. It can’t be proven now.",
+ "<b>The 1962 outbreak.</b> <a href=\"https://en.wikipedia.org/wiki/Tanganyika_laughter_epidemic\" target=\"_blank\" rel=\"noopener\">Tanganyika laughter epidemic</a>.",
+ "<b>The 2011 outbreak.</b> <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC3536509\" target=\"_blank\" rel=\"noopener\">Doctors’ account of the Le Roy case</a>. Some parents didn’t accept the finding."]});
+}</script></body></html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>What happens when you’re put under</title>
+<meta name="claude:search" content="An illustrated story about general anaesthesia, told in seven places. Swiping goes from the first public operation with ether in 1846 to a modern operating room, into a brain cell, out to the whole brain and on to what patients notice; tapping gives the drug, opens the quieting gates and compares an awake brain with one that is under.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../journey.css">
+<style>.ctl{border-radius:16px;background:#12081F80;border:2px solid #FFF1D950;font:700 15px/1.15 Pj;transition:.25s;padding:0 34px 0 14px;text-align:left}.ctl.hit{border-radius:16px}.ctl.sel{background:#FFF1D9;color:#3A1B33;border-color:#FFF1D9}.ctl:before{left:calc(100% - 20px)!important}.slow{transition:all 1.2s}.mid{transition:all .6s}
+</style></head><body><div id="scenes">
+ <div class="scene" id="s0"><img class="hero" src="art/hero.webp" alt="A patient lying on an operating table with a mask on, and an anaesthetist in green watching over them."></div>
+ <div class="scene" id="s1"><div class="viz"><img src="art/dome.webp" alt="" style="left:7px;top:-176px;width:376px">
+  <img id="mn" src="art/man.webp" alt="" style="left:78px;top:-112px;width:130px">
+  <img id="sg" src="art/surg.webp" alt="" style="left:210px;top:-126px;width:130px">
+  <img src="art/saw.webp" alt="" style="left:34px;top:78px;width:116px">
+  <img src="art/flask.webp" alt="" style="left:242px;top:64px;width:92px">
+  <button class="hit hot" data-k="saw" aria-label="Before ether" style="left:28px;top:66px;width:130px;height:76px"></button>
+  <button class="hit hot" data-k="flask" aria-label="The ether" style="left:236px;top:60px;width:104px;height:100px"></button>
+  <button class="hit hot" data-k="man" aria-label="The patient" style="left:84px;top:-112px;width:120px;height:120px"></button>
+  <span class="tag" style="left:92px;top:144px">Before</span>
+  <span class="tag" style="left:288px;top:166px">Ether</span></div></div>
+ <div class="scene" id="s2"><div class="viz"><img src="art/table.webp" alt="" style="left:14px;top:-60px;width:290px">
+  <img src="art/anae.webp" alt="" style="left:250px;top:-170px;width:116px">
+  <img src="art/syr.webp" alt="" style="left:30px;top:-140px;width:130px">
+  <img src="art/monitor.webp" alt="" style="left:226px;top:40px;width:130px">
+  <button class="hit hot" data-k="syr" aria-label="The drug" style="left:26px;top:-150px;width:138px;height:62px"></button>
+  <button class="hit hot" data-k="doc" aria-label="The anaesthetist" style="left:252px;top:-168px;width:112px;height:190px"></button>
+  <button class="hit hot" data-k="mon" aria-label="The screen" style="left:224px;top:36px;width:134px;height:116px"></button>
+  <span class="tag" style="left:98px;top:-84px">The drug</span>
+  <span class="tag" style="left:290px;top:166px">The screen</span></div></div>
+ <div class="scene" id="s3"><div class="viz"><img id="g0" class="mid" src="art/gate0.webp" alt="" style="left:7px;top:-84px;width:376px">
+  <img id="g1" class="mid gone" src="art/gate1.webp" alt="" style="left:7px;top:-84px;width:376px">
+  <img id="dr" class="mid gone" src="art/drug.webp" alt="" style="left:88px;top:-150px;width:42px">
+  <img id="ds" class="mid gone" src="art/drug.webp" alt="" style="left:180px;top:-150px;width:42px">
+  <img id="dt" class="mid gone" src="art/drug.webp" alt="" style="left:276px;top:-150px;width:42px">
+  <button class="ctl hit hot" data-k="give" style="left:76px;top:66px;width:250px;height:60px">Add the drug</button>
+  <button class="ctl hit hot" data-k="other" style="left:76px;top:130px;width:250px;height:50px">Do all drugs do this?</button></div></div>
+ <div class="scene" id="s4"><div class="viz"><img src="art/profile.webp" alt="" style="left:66px;top:-176px;width:258px">
+  <img id="li" class="mid" src="art/lit.webp" alt="" style="left:66px;top:-176px;width:258px">
+  <img id="lo" class="mid gone" src="art/lone.webp" alt="" style="left:66px;top:-176px;width:258px">
+  <button class="ctl hit hot" data-k="awake" style="left:24px;top:124px;width:166px;height:58px">Awake</button>
+  <button class="ctl hit hot" data-k="under" style="left:200px;top:124px;width:166px;height:58px">Under</button></div></div>
+ <div class="scene" id="s5"><div class="viz"><img src="art/hand.webp" alt="" style="left:30px;top:-150px;width:140px">
+  <img src="art/people.webp" alt="" style="left:45px;top:20px;width:300px">
+  <button class="hit hot" data-k="hand" aria-label="The hand squeeze" style="left:26px;top:-154px;width:150px;height:130px"></button>
+  <button class="ctl hit hot" data-k="rem" style="left:196px;top:-140px;width:176px;height:60px">Does anyone remember?</button>
+  <button class="ctl hit hot" data-k="dream" style="left:196px;top:-68px;width:176px;height:60px">What about dreams?</button>
+  <span class="tag" style="left:195px;top:78px">About 1 in 10 squeezed a hand</span></div></div>
+ <div class="scene" id="s6"><div class="viz"><img src="art/form.webp" alt="" style="left:24px;top:-150px;width:150px">
+  <button class="ctl hit hot" data-k="tell" style="left:196px;top:-150px;width:176px;height:62px">What to tell them</button>
+  <button class="ctl hit hot" data-k="fast" style="left:196px;top:-76px;width:176px;height:62px">Eating and drinking</button>
+  <button class="ctl hit hot" data-k="worry" style="left:196px;top:-2px;width:176px;height:62px">If you’re worried</button></div></div>
+ <div class="scene" id="s7"><img class="hero" src="art/hero.webp" alt="" style="filter:brightness(.55)"></div>
+</div>
+<script src="../journey.js"></script><script>{
+const {$,cl,say,done,hot,later,tone,tink,buzz,noise,thud,link:L}=J,C={},on=(s,c='gone')=>$(s).classList.remove(c),off=(s,c='gone')=>$(s).classList.add(c),css=(s,o)=>Object.assign($(s).style,o),low=()=>tone(300,180,.5,.25),high=()=>tone(300,700,.5,.16);
+const pick=(s,k)=>{for(const b of document.querySelectorAll(s+' .ctl'))b.classList.toggle('sel',b.dataset.k==k)};
+
+J.start({places:[
+ {c:"#1F6070",h:"Being “put under” isn’t sleep. Nobody can just wake you up.",p:"Doctors do it safely more than 350 million times a year. How it switches off your awareness still isn’t fully known.",nav:"the day it began, in 1846",cat:"amazed",at:[48, 92, 0.58],go:"in"},
+ {c:"#5A3A42",h:"Before 1846, most people were awake while surgeons cut them.",p:"On 16 October that year, doctors in Boston watched a man have a growth cut from his neck. He didn’t struggle. Tap to see why.",nav:"an operating room today",cat:"thinking",box:356,go:"side"},
+ {c:"#1F5060",h:"Today it takes less than a minute, and you won’t feel it happen.",p:"A drug goes into your arm, and people often can’t count to ten. Tap the drug, the doctor and the screen.",nav:"inside your brain cells",cat:"listening",box:360,go:"in"},
+ {c:"#3A2F6A",h:"Your brain cells have tiny gates that calm them down.",p:"When a gate opens, the cell goes quiet for a moment. This is part of normal life. Tap to add the drug.",nav:"the whole brain",cat:"calm",box:366,go:"out"},
+ {c:"#4A2F4E",h:"Awake, distant parts of your brain talk to each other all the time.",p:"Many scientists think this talk is what lets you notice things. Tap to compare awake and under.",nav:"is everyone really gone?",cat:"thinking",box:370,go:"in"},
+ {c:"#2F4A5E",h:"Some people can answer while they’re under, and then forget it.",p:"In one study, doctors asked 338 young adults to squeeze a hand just after they were put under. Tap the hand.",nav:"before your own operation",cat:"amazed",box:270,go:"out"},
+ {c:"#1F5A5A",h:"If you need an operation, a few facts from you make it safer.",p:"The anaesthetist will ask you questions before it starts. Tap to see what’s worth telling them.",nav:"the short version",cat:"listening",box:250,go:"out"},
+ {c:"#1F6070",h:"The drugs stop distant parts of your brain from working together.",p:"Doctors know how to do it safely. Exactly how awareness goes, and comes back, is still being worked out.",cat:"asleep"}],
+tell:"Being put under isn’t sleep. Doctors do it millions of times a year and still can’t fully explain it.",
+acts:{
+ saw(b){done(b);noise(.5,.2,500);say("Before that, the best surgeons were the fastest ones.","A leg could come off in under 30 seconds. Patients were held down, and many chose to live with a problem instead.")},
+ flask(b){done(b);high();say("He had breathed in ether, a gas from a strong-smelling liquid.","A dentist, William Morton, gave it to him from a glass ball. Within months, doctors in many countries were using it.")},
+ man(b){done(b);low();say("Asked how it felt, he said, “As if my neck’s been scratched.”","The surgeon turned to the people watching and said, “Gentlemen, this is no humbug.” He meant it wasn’t a trick.")},
+ syr(b){done(b);low();say("A common drug is propofol, a white liquid.","It reaches your brain within seconds. Other drugs are added to block pain and relax your muscles, because one drug doesn’t do all three jobs.")},
+ doc(b){done(b);tink();say("The anaesthetist stays with you the whole time.","Many of these drugs slow your breathing, so they often breathe for you with a machine. They also change the dose from minute to minute.")},
+ mon(b){done(b);for(const i of[0,1,2])tone(880,880,.08,.15,'sine',i*.7);say("The screen shows your heart, breathing and oxygen.","This is a big difference from real sleep. Nobody has to watch you breathe when you’re sleeping at home.")},
+ give(b){done(b);for(const q of['#dr','#ds','#dt'])on(q);low();later(()=>{on('#g1');off('#g0')},450);say("The drug makes the gates stay open for longer.","Tiny particles flow in and hold the cell quiet. With enough cells held down, whole areas of your brain go slow. Propofol and most gases work mainly this way.")},
+ other(b){done(b);tink();say("No. Ketamine works in almost the opposite way.","It blocks a different kind of gate and can make brain activity go up. People still lose awareness. That’s one reason the full answer is so hard to find.")},
+ awake(b){done(b);pick('#s4','awake');high();on('#li');off('#lo');say("A sound reaches one part, and then news of it spreads.","You hear it, know what it is and can act on it. That takes many areas at once.")},
+ under(b){done(b);pick('#s4','under');low();off('#li');on('#lo');say("Under, the links between distant areas break down.","A sound can still reach the part that handles hearing. But the far-apart areas stop sharing it, and slow waves take over.")},
+ hand(b){done(b);tink();buzz(20);say("37 of the 338 squeezed back. That’s about 1 in 10.","So some were aware for a moment. This was soon after the start, when the doctor places a breathing tube. About half of them said it hurt, but only one clearly remembered anything later.")},
+ rem(b){done(b);low();say("Almost nobody. About 1 in 19,000 patients remember being awake.","That comes from a survey across the UK and Ireland. Most of those moments were short, and happened before or after the surgery itself.")},
+ dream(b){done(b);high();say("Some people dream while they’re under.","So your mind isn’t always completely off. Dreaming isn’t the same as being awake, and it’s usually nothing to worry about.")},
+ tell(b){done(b);tink();say("Tell them about any earlier trouble, yours or your family’s.","Some rare bad reactions run in families. Also mention loose teeth or crowns, and every medicine you take, including herbal ones.")},
+ fast(b){done(b);tink();say("Follow the eating and drinking rules exactly.","Food in your stomach can come up and get into your lungs while you’re under. Your hospital will tell you when to stop.")},
+ worry(b){done(b);high();say("Say so before the day. They hear it all the time.","You can ask what drugs they plan to use, and what happens when you wake up. Serious problems are rare in healthy people.")}},
+sources:[
+ "<b>The first operation with ether.</b> <a href=\"https://www.smithsonianmag.com/smart-news/on-this-day-in-1846-180988842/\" target=\"_blank\" rel=\"noopener\">Smithsonian Magazine</a> and <a href=\"https://en.wikipedia.org/wiki/Edward_Gilbert_Abbott\" target=\"_blank\" rel=\"noopener\">Edward Gilbert Abbott</a>, the patient.",
+ "<b>How the drugs work.</b> <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC10539891\" target=\"_blank\" rel=\"noopener\">A 2023 review of anaesthesia and awareness</a>. It lists what is still unknown, including whether people who can’t respond are always unaware. <a href=\"https://picower.mit.edu/discoveries/effects-general-anesthetics-brain\" target=\"_blank\" rel=\"noopener\">MIT on the slow waves</a>.",
+ "<b>The hand squeeze.</b> <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC10375493\" target=\"_blank\" rel=\"noopener\">The study of 338 young adults</a>.",
+ "<b>Remembering it.</b> <a href=\"https://www.eurekalert.org/news-releases/492953\" target=\"_blank\" rel=\"noopener\">The UK and Ireland survey</a>. It counted only people who came forward, so the real number may be higher. In the hand squeeze study, 5 more people possibly remembered something.",
+ "<b>Before your operation.</b> <a href=\"https://rcoa.ac.uk/documents/anaesthesia-explained/preparing-operation\" target=\"_blank\" rel=\"noopener\">Royal College of Anaesthetists</a>. This page is not medical advice. Ask your own hospital."]});
+}</script></body></html>

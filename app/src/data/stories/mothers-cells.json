@@ -1,0 +1,37 @@
+{
+  "topic": 32,
+  "hook": "Some of your cells may still be living inside your mother.",
+  "now": "Cells cross between a mother and her baby, and some stay for decades. Your mother may carry yours, and you may carry hers.",
+  "unsure": "Whether these cells help, harm or do nothing in people.",
+  "leads": {
+    "topic": 31,
+    "why": "Before you were born, you also helped to decide the day it would happen."
+  },
+  "quiz": {
+    "question": "How long after birth were a son’s cells found in his mother’s blood?",
+    "options": [
+      "2 days",
+      "2 months",
+      "27 years"
+    ],
+    "answer": 2
+  },
+  "tell": "Some of your cells may still be living inside your mother, decades after you were born.",
+  "files": [
+    "index.html",
+    "art/border.webp",
+    "art/cell.webp",
+    "art/cellm.webp",
+    "art/heart0.webp",
+    "art/heart1.webp",
+    "art/hero.webp",
+    "art/inhead.webp",
+    "art/joint.webp",
+    "art/mouse.webp",
+    "art/mum.webp",
+    "art/profile.webp",
+    "art/son.webp",
+    "art/tube.webp",
+    "art/young.webp"
+  ]
+}

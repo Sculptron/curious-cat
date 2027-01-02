@@ -183,14 +183,6 @@ p {
   margin-left: -1px;
   height: 100%;
 }
-/* The map's clouds are cut by the edge of their picture, so they fade out before it. */
-.sides .rim {
-  left: 0;
-  width: 100%;
-  margin: 0;
-  -webkit-mask-image: linear-gradient(90deg, #000, transparent 10%, transparent 90%, #000);
-  mask-image: linear-gradient(90deg, #000, transparent 10%, transparent 90%, #000);
-}
 .wide .sides.burst {
   inset: 0 auto auto -150%;
   width: 400%;
@@ -412,53 +404,6 @@ p {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-/* ---------- bottom nav ---------- */
-.nav {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 0 calc(var(--side) + 28px) var(--bottom);
-  display: flex;
-  color: var(--cream);
-}
-.nav button {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  font-size: calc(13 * var(--t));
-  font-weight: 700;
-  opacity: 0.82;
-}
-.nav button[aria-current] {
-  opacity: 1;
-}
-.nav span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 34px;
-  border-radius: 17px;
-}
-.nav [aria-current] span {
-  background: var(--coral);
-  color: var(--ink);
-}
-/* The keyboard is up: give the room to what is being typed. */
-.typing .nav,
-.typing .rows {
-  display: none;
-}
-.typing .has-nav {
-  padding-bottom: 12px;
-}
-.has-nav {
-  padding-bottom: calc(var(--bottom) + 62px + 12 * var(--u));
 }
 
 /* ---------- pictures ---------- */

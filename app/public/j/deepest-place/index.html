@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Down to the deepest place on Earth</title>
+<meta name="claude:search" content="An illustrated story about a dive to Challenger Deep, told in seven places. Every swipe sinks a small submarine further, from the last of the sunlight to 10,935 metres; tapping removes colour from a fish, turns on living lights, crushes a foam cup and looks inside an animal at the bottom.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../journey.css">
+<style>.ctl{border-radius:16px;background:#12081F80;border:2px solid #FFF1D950;font:700 15px/1.15 Pj;transition:.25s;padding:0 34px 0 14px;text-align:left}.ctl.hit{border-radius:16px}.ctl.sel{background:#FFF1D9;color:#3A1B33;border-color:#FFF1D9}.ctl:before{left:calc(100% - 20px)!important}.slow{transition:all 1.2s}.mid{transition:all .6s}
+</style></head><body><div id="scenes">
+ <div class="scene" id="s0"><img class="hero" src="art/hero.webp" alt="A small yellow submarine at the bottom of a deep sea trench, with a plastic bag lying on the sea floor."></div>
+ <div class="scene" id="s1"><div class="viz"><img src="art/p200.webp" alt="" style="left:7px;top:-160px;width:376px">
+  <img id="fr" class="slow" src="art/fish-red.webp" alt="" style="left:118px;top:-104px;width:150px">
+  <img id="fd" class="slow gone" src="art/fish-dark.webp" alt="" style="left:118px;top:-104px;width:150px">
+  <button class="ctl hit hot" data-k="red" style="left:24px;top:74px;width:166px;height:56px">Watch the red fish</button>
+  <button class="ctl hit hot" data-k="plant" style="left:200px;top:74px;width:166px;height:56px">Look for plants</button></div></div>
+ <div class="scene" id="s2"><div class="viz"><img src="art/p1000.webp" alt="" style="left:7px;top:-170px;width:376px">
+  <img id="gl" class="slow gone" src="art/glow.webp" alt="" style="left:11px;top:-164px;width:368px">
+  <img src="art/whale.webp" alt="" style="left:88px;top:66px;width:210px">
+  <button class="hit hot" data-k="dark" aria-label="The dark water" style="left:110px;top:-130px;width:170px;height:120px"></button>
+  <button class="hit hot" data-k="whale" aria-label="The whale" style="left:96px;top:62px;width:196px;height:92px"></button>
+  <span class="tag" style="left:220px;top:168px">Cuvier’s beaked whale</span></div></div>
+ <div class="scene" id="s3"><div class="viz"><img src="art/p3800.webp" alt="" style="left:7px;top:-170px;width:376px">
+  <img id="cup" class="slow" src="art/cup.webp" alt="" style="left:66px;top:44px;width:78px">
+  <i id="gau" class="slow" style="left:200px;top:76px;width:150px;height:18px;border-radius:9px;background:linear-gradient(90deg,#F6C453 38%,#FFF1D92e 38%)"></i>
+  <button class="hit hot" data-k="ship" aria-label="The Titanic" style="left:60px;top:-150px;width:190px;height:130px"></button>
+  <button class="hit hot" data-k="cup" data-n="2" aria-label="The foam cup" style="left:56px;top:40px;width:96px;height:98px"></button>
+  <button class="hit hot" data-k="press" aria-label="The pressure" style="left:200px;top:56px;width:150px;height:58px"></button>
+  <span class="tag" style="left:106px;top:142px">Foam cup</span>
+  <span class="tag" style="left:276px;top:110px">Pressure, 380 times normal</span></div></div>
+ <div class="scene" id="s4"><div class="viz"><img src="art/p8336.webp" alt="" style="left:7px;top:-170px;width:376px">
+  <img id="sn" src="art/snail.webp" alt="" style="left:92px;top:-116px;width:200px">
+  <button class="ctl hit hot" data-k="body" style="left:24px;top:74px;width:166px;height:56px">How it survives</button>
+  <button class="ctl hit hot" data-k="deeper" style="left:200px;top:74px;width:166px;height:56px">Why no fish go deeper</button></div></div>
+ <div class="scene" id="s5"><div class="viz"><img src="art/p10935.webp" alt="" style="left:7px;top:-170px;width:376px">
+  <img src="art/amph.webp" alt="" style="left:70px;top:-90px;width:130px">
+  <img id="bits" class="slow gone" src="art/bits.webp" alt="" style="left:70px;top:-90px;width:130px">
+  <img src="art/bag.webp" alt="" style="left:242px;top:-76px;width:84px">
+  <img src="art/globe.webp" alt="" style="left:66px;top:42px;width:84px">
+  <button class="hit hot" data-k="amph" aria-label="The animal" style="left:70px;top:-96px;width:130px;height:90px"></button>
+  <button class="hit hot" data-k="bag" aria-label="The plastic bag" style="left:236px;top:-84px;width:96px;height:100px"></button>
+  <button class="hit hot" data-k="globe" aria-label="How much we have seen" style="left:60px;top:40px;width:96px;height:90px"></button>
+  <button class="hit hot" data-k="people" aria-label="How many people have been here" style="left:210px;top:52px;width:130px;height:80px"></button>
+  <div class="num" id="ppl" style="left:210px;top:58px;width:130px;pointer-events:none;text-align:center;font:620 44px/1 Fr">27</div>
+  <span class="tag" style="left:108px;top:134px">What we’ve seen</span>
+  <span class="tag" style="left:275px;top:112px">people, by 2022</span></div></div>
+ <div class="scene" id="s6"><img class="hero" src="art/hero.webp" alt="" style="filter:brightness(.55)"></div>
+</div>
+<script src="../journey.js"></script><script>{
+const {$,cl,say,done,hot,later,tone,tink,buzz,noise,thud,link:L}=J,C={},on=(s,c='gone')=>$(s).classList.remove(c),off=(s,c='gone')=>$(s).classList.add(c),css=(s,o)=>Object.assign($(s).style,o),low=()=>tone(300,180,.5,.25),high=()=>tone(300,700,.5,.16);
+const pick=(s,k)=>{for(const b of document.querySelectorAll(s+' .ctl'))b.classList.toggle('sel',b.dataset.k==k)};
+const mixc=(a,b,q)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*q))})`,DC=[[0,[42,134,172]],[200,[31,90,140]],[1000,[20,30,82]],[3800,[16,18,52]],[11000,[8,9,28]]];
+const col=d=>{for(let i=1;i<DC.length;i++)if(d<=DC[i][0])return mixc(DC[i-1][1],DC[i][1],(d-DC[i-1][0])/(DC[i][0]-DC[i-1][0]));return mixc(DC[4][1],DC[4][1],0)};
+let bb='';for(let i=0;i<34;i++)bb+=`<i style="position:absolute;left:${(i*97)%380}px;top:${(i*211)%1400}px;width:${3+i%4*2}px;height:${3+i%4*2}px;border-radius:50%;background:#DFF4FA;opacity:${.2+i%3*.12}"></i>`;
+const dive=(n,a,b)=>({ms:3000,html:`<div style="position:absolute;inset:0"></div><div style="position:absolute;left:0;top:0;width:390px">${bb}</div><img src="art/sub.webp" alt="" style="width:270px;left:60px;top:0">`,
+ draw(q,H){const r=$('#r'+n),d=a+(b-a)*q;r.children[0].style.background=`linear-gradient(${col(Math.max(0,d-300))},${col(Math.min(11000,d+900))})`;r.children[1].style.transform=`translateY(${-q*700}px)`;r.children[2].style.transform=`translateY(${H*.46-60+Math.sin(q*9)*6}px) rotate(${Math.sin(q*7)*2}deg)`},
+ chip:q=>Math.round(a+(b-a)*q).toLocaleString('en-US')+' metres down',cat:(q,H)=>[216,H*.46+2+Math.sin(q*9)*6,.2]});
+J.start({places:[
+ {c:"#1B4F86",h:"The deepest place in the sea is almost 11 km down. An explorer saw a plastic bag there.",p:"It is called Challenger Deep, in the Pacific Ocean. More animals live on the way down than you’d expect. Each swipe takes you deeper.",nav:"down to 200 metres",cat:"amazed",at:[66, 250, 0.6],go:dive(0,0,200)},
+ {c:"#1F6A94",h:"At 200 metres, there’s too little light for plants to grow.",p:"This is where the sunlit part of the ocean ends. Tap to see what changes down here.",nav:"down to 1,000 metres",cat:"listening",box:330,go:dive(1,200,1000)},
+ {c:"#1A2A6A",h:"Below 1,000 metres, no sunlight arrives at all.",p:"It stays dark here, day and night, all year. Tap the dark water, then the whale.",nav:"down to 3,800 metres",cat:"thinking",box:370,go:dive(2,1000,3800)},
+ {c:"#242A5E",h:"The Titanic lies at 3,800 metres. You’re only a third of the way down.",p:"The water above you is now pressing on everything, from every side. Tap the cup twice to see what that does.",nav:"down to the deepest fish",cat:"back",box:340,go:dive(3,3800,8336)},
+ {c:"#242456",h:"This is the deepest fish ever filmed, at 8,336 metres.",p:"It’s a snailfish, filmed near Japan and announced in 2023. It was swimming normally. Tap to see how.",nav:"down to the very bottom",cat:"calm",box:330,go:dive(4,8336,10935)},
+ {c:"#1E1A44",h:"10,935 metres. This is the bottom, and things live here.",p:"The pressure is over 1,000 times what you feel at home, and the water is just above freezing. Tap to look around.",nav:"the short version",cat:"listening",box:340,go:"up"},
+ {c:"#1B4F86",h:"Life reaches the deepest place on Earth, and so does our rubbish.",p:"Our cameras have seen less than 0.001 percent of the deep sea floor. Nobody knows how much is still living there unseen.",cat:"asleep"}],
+tell:"The deepest place on Earth is nearly 11 km under the sea, and an explorer saw a plastic bag there.",
+acts:{
+ red(b){done(b);low();off('#fr');on('#fd');say("A red fish turns black down here.","Water soaks up red light first, so there’s none left to bounce off the fish. Many deep-sea animals are red, which makes them nearly invisible.")},
+ plant(b){done(b);tink();say("There are none. Everything below here lives on leftovers.","Dead plankton, droppings and bodies drift down from above. Most deep-sea animals depend on that falling food.")},
+ dark(b){done(b);high();on('#gl');say("Most animals in open water make their own light.","Researchers went through 17 years of video from off California. About three in four of the animals could glow, to hunt, hide or find a mate.")},
+ whale(b){done(b);tone(160,90,1.6,.3);say("This whale holds its breath and dives to nearly 3,000 metres.","It is the deepest dive recorded for any mammal. It probably goes down to hunt squid. Another one stayed under for 2 hours and 18 minutes.")},
+ ship(b){done(b);low();say("The Titanic’s wreck sits on ordinary sea floor.","The average ocean is about this deep. So the truly deep places are rare cracks in the sea floor, called trenches.")},
+ cup(b){const i=C.cup=(C.cup||0)+1;if(i==2)done(b);if(i==1){tone(300,120,.6,.3);css('#cup',{transform:'scale(.72)'});say("The cup starts to shrink.","Foam is mostly air. The water is squeezing that air out. Tap again.")}if(i==2){tone(200,80,.8,.35);buzz(30);css('#cup',{transform:'scale(.42)'});say("Now it’s about the size of an egg cup, and hard.","Ocean scientists really do this, by tying foam cups to their equipment. Your body is mostly water, which hardly squeezes, but the air in your lungs would.")}},
+ press(b){done(b);low();css('#gau',{background:'linear-gradient(90deg,#F6C453 38%,#FFF1D92e 38%)'});say("The pressure goes up by one atmosphere every 10 metres.","One atmosphere is the weight of air you live under. Here it’s about 380 of them, and at the bottom there are over 1,000.")},
+ body(b){done(b);high();css('#sn',{transition:'.6s',transform:'translateX(-16px)'});say("It has soft bones, no scales, and no air inside.","Most fish use a small bag of gas to float. Down here the gas would be crushed, so this fish has a jelly-like layer instead.")},
+ deeper(b){done(b);low();css('#sn',{transition:'.6s',transform:'translateY(-14px)'});say("Fish probably can’t live much deeper than this.","A chemical in their bodies protects them from the pressure. Scientists think it reaches its limit at about 8,200 to 8,400 metres.")},
+ amph(b){done(b);low();on('#bits');say("This shrimp-like animal has plastic threads in its gut.","Scientists checked animals from nine deep spots, and found threads at all of them. They were most common here, in the deepest one.")},
+ bag(b){done(b);tink();say("In 2019, the explorer Victor Vescovo saw a bag and sweet wrappers.","He was alone in a submarine, about 10,927 metres down. At the time it was the deepest dive anyone had made.")},
+ globe(b){done(b);tink();say("We’ve seen less than 0.001 percent of the deep sea floor.","That’s an area about the size of Rhode Island, the smallest US state. Most of the maps we have are made with sound, not pictures.")},
+ people(b){done(b);high();css('#ppl',{color:'#F6C453'});say("Only 27 people had been here by 2022.","The first two went in 1960 and saw the bottom through a small window. Nobody came back until 2012, when film director James Cameron dived alone.")}},
+sources:[
+ "<b>The depth, the pressure and the visitors.</b> <a href=\"https://www.rmg.co.uk/stories/ocean/challenger-deep-deepest-point-ocean\" target=\"_blank\" rel=\"noopener\">Royal Museums Greenwich</a>. Measured depths differ by a few metres.",
+ "<b>The plastic bag.</b> <a href=\"https://amp.cnn.com/cnn/2023/06/23/world/mariana-trench-challenger-deep-facts-scn\" target=\"_blank\" rel=\"noopener\">CNN, on Victor Vescovo’s dive</a>. Some people have asked whether it was plastic for certain. Plastic has been found in the animals too.",
+ "<b>Plastic in animals.</b> <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8454626\" target=\"_blank\" rel=\"noopener\">A review of deep-trench studies</a>.",
+ "<b>Light and zones.</b> <a href=\"https://oceanexplorer.noaa.gov/facts/light-distributed.html\" target=\"_blank\" rel=\"noopener\">NOAA Ocean Exploration</a>. <a href=\"https://oceanexplorer.noaa.gov/facts/red-color.html\" target=\"_blank\" rel=\"noopener\">Why red animals look black</a>. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC5379559/\" target=\"_blank\" rel=\"noopener\">Animals that glow</a>.",
+ "<b>The whale.</b> <a href=\"https://www.nationalgeographic.com/animals/article/140326-cuvier-beaked-whale-record-dive-depth-ocean-animal-science\" target=\"_blank\" rel=\"noopener\">National Geographic</a>.",
+ "<b>The foam cup.</b> <a href=\"https://oceanexplorer.noaa.gov/explorations/12midatlantic/logs/sept30/media/cups.html\" target=\"_blank\" rel=\"noopener\">NOAA</a>.",
+ "<b>The deepest fish.</b> <a href=\"https://nhm.ac.uk/discover/news/2023/april/deepest-ever-fish-filmed-depth-8336-metres.html\" target=\"_blank\" rel=\"noopener\">Natural History Museum, London</a>. The depth limit is an idea that fits what we’ve seen so far.",
+ "<b>How little we’ve seen.</b> <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC12057672\" target=\"_blank\" rel=\"noopener\">A 2025 study</a>."]});
+}</script></body></html>

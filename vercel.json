@@ -4,7 +4,7 @@
   "installCommand": "npm install",
   "headers": [
     {
-      "source": "/(art|sounds)/(.*)",
+      "source": "/(art|sounds|cab)/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
     }
   ],

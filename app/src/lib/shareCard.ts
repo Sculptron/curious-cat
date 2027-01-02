@@ -39,7 +39,7 @@ function wrap(c: CanvasRenderingContext2D, text: string, width: number): string[
 }
 
 /** The same number of lines, but as even as they go. */
-function balance(c: CanvasRenderingContext2D, text: string, width: number): string[] {
+export function balance(c: CanvasRenderingContext2D, text: string, width: number): string[] {
   const count = wrap(c, text, width).length
   let narrow = width
   while (narrow > width * 0.5 && wrap(c, text, narrow - 12).length === count) narrow -= 12

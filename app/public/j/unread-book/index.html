@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The book nobody can read</title>
+<meta name="claude:search" content="An illustrated story about the Voynich manuscript, told in seven places. Swiping goes into the book, the laboratory, 400 years of owners, the patterns in its words and the newest test of it as a secret code; tapping turns the pages, dates the skin, crosses out false solutions and turns one word into code three ways.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../journey.css">
+<style>.ctl{border-radius:16px;background:#12081F80;border:2px solid #FFF1D950;font:700 15px/1.15 Pj;transition:.25s;padding:0 34px 0 14px;text-align:left}.ctl.hit{border-radius:16px}.ctl.sel{background:#FFF1D9;color:#3A1B33;border-color:#FFF1D9}.ctl:before{left:calc(100% - 20px)!important}.slow{transition:all 1.2s}.mid{transition:all .6s}
+.viz .cl{position:absolute;left:38px;width:262px;font:600 15px/1.25 Pj;color:#4A2030;pointer-events:none}.cl b{display:block;font:650 17px/1.2 Fr}</style></head><body><div id="scenes">
+ <div class="scene" id="s0"><img class="hero" src="art/hero.webp" alt="An old open book on a desk by candlelight, with a strange plant on one page and unknown writing on the other."></div>
+ <div class="scene" id="s1"><div class="viz"><img id="b1" class="mid" src="art/bk-plant.webp" alt="" style="left:19px;top:-150px;width:352px">
+  <img id="b2" class="mid gone" src="art/bk-star.webp" alt="" style="left:19px;top:-150px;width:352px">
+  <img id="b3" class="mid gone" src="art/bk-bath.webp" alt="" style="left:19px;top:-150px;width:352px">
+  <button class="ctl hit hot" data-k="plants" style="left:14px;top:100px;width:116px;height:52px">Plants</button>
+  <button class="ctl hit hot" data-k="stars" style="left:138px;top:100px;width:116px;height:52px">Stars</button>
+  <button class="ctl hit hot" data-k="baths" style="left:262px;top:100px;width:116px;height:52px">Baths</button></div></div>
+ <div class="scene" id="s2"><div class="viz"><img id="l1" class="mid" src="art/leaf.webp" alt="" style="left:24px;top:-150px;width:172px">
+  <img id="l5" class="mid gone" src="art/leaf5.webp" alt="" style="left:24px;top:-150px;width:172px">
+  <img src="art/scope.webp" alt="" style="left:236px;top:-140px;width:124px">
+  <button class="hit hot" data-k="skin" aria-label="Test the page" style="left:232px;top:-140px;width:130px;height:124px"></button>
+  <button class="ctl hit hot" data-k="hands" style="left:214px;top:20px;width:160px;height:60px">Who wrote it?</button>
+  <button class="ctl hit hot" data-k="ink" style="left:214px;top:94px;width:160px;height:60px">When was it written?</button>
+  <div class="num gone fade" id="yr" style="left:20px;width:180px;top:84px;text-align:center;font:620 26px/1 Fr;color:#FFF1D9">1404 to 1438</div></div></div>
+ <div class="scene" id="s3"><div class="viz"><img src="art/letter.webp" alt="" style="left:24px;top:-130px;width:130px">
+  <img src="art/shut.webp" alt="" style="left:226px;top:-150px;width:146px">
+  <img src="art/library.webp" alt="" style="left:52px;top:14px;width:150px">
+  <img src="art/leaf.webp" alt="" style="left:268px;top:24px;width:90px">
+  <button class="hit hot" data-k="let" aria-label="The letter of 1639" style="left:20px;top:-134px;width:138px;height:92px"></button>
+  <button class="hit hot" data-k="buy" aria-label="The bookseller of 1912" style="left:226px;top:-146px;width:146px;height:130px"></button>
+  <button class="hit hot" data-k="yale" aria-label="The library" style="left:48px;top:14px;width:160px;height:122px"></button>
+  <button class="hit hot" data-k="emp" aria-label="The emperor’s price" style="left:250px;top:22px;width:116px;height:126px"></button>
+  <span class="tag" style="left:90px;top:-24px">Prague, 1639</span>
+  <span class="tag" style="left:300px;top:0px">Italy, 1912</span>
+  <span class="tag" style="left:128px;top:138px">Yale, since 1969</span>
+  <span class="tag" style="left:312px;top:148px">A famous rumour</span></div></div>
+ <div class="scene" id="s4"><div class="viz"><img src="art/bars.webp" alt="" style="left:75px;top:-160px;width:240px">
+  <img src="art/words.webp" alt="" style="left:25px;top:36px;width:340px">
+  <button class="hit hot" data-k="freq" aria-label="How often each word is used" style="left:90px;top:-160px;width:210px;height:120px"></button>
+  <button class="hit hot" data-k="rep" aria-label="Repeated words" style="left:20px;top:26px;width:350px;height:64px"></button>
+  <button class="ctl hit hot" data-k="ltr" style="left:110px;top:112px;width:180px;height:54px">Look at the letters</button>
+  <span class="tag" style="left:195px;top:-24px">The six most common words, roughly</span></div></div>
+ <div class="scene" id="s5"><div class="viz"><img src="art/claim.webp" alt="" style="left:21px;top:-160px;width:348px">
+  <img src="art/claim.webp" alt="" style="left:21px;top:-76px;width:348px">
+  <img src="art/claim.webp" alt="" style="left:21px;top:8px;width:348px">
+  <div class="cl" style="top:-148px"><b>1921</b> A medieval scientist’s secret notes</div>
+  <div class="cl" style="top:-64px"><b>1940s</b> The US Army’s best codebreakers</div>
+  <div class="cl" style="top:20px"><b>2019</b> A lost form of Latin</div>
+  <img id="x1" class="gone" src="art/cross.webp" alt="" style="left:306px;top:-156px;width:60px">
+  <img id="x2" class="gone" src="art/cross.webp" alt="" style="left:306px;top:-72px;width:60px">
+  <img id="x3" class="gone" src="art/cross.webp" alt="" style="left:306px;top:12px;width:60px">
+  <button class="hit hot" data-k="c1" aria-label="The 1921 claim" style="left:21px;top:-160px;width:348px;height:68px"></button>
+  <button class="hit hot" data-k="c2" aria-label="The codebreakers" style="left:21px;top:-76px;width:348px;height:68px"></button>
+  <button class="hit hot" data-k="c3" aria-label="The 2019 claim" style="left:21px;top:8px;width:348px;height:68px"></button></div></div>
+ <div class="scene" id="s6"><div class="viz"><img src="art/dice.webp" alt="" style="left:48px;top:-152px;width:124px">
+  <img src="art/cards.webp" alt="" style="left:210px;top:-164px;width:164px">
+  <div class="big" id="wd" style="left:0;width:390px;text-align:center;top:-28px;font-size:38px">THE CAT</div>
+  <img id="k1" class="mid gone" src="art/code1.webp" alt="" style="left:75px;top:22px;width:240px">
+  <img id="k2" class="mid gone" src="art/code2.webp" alt="" style="left:75px;top:66px;width:240px">
+  <img id="k3" class="mid gone" src="art/code3.webp" alt="" style="left:75px;top:110px;width:240px">
+  <button class="hit hot" data-k="enc" data-n="3" aria-label="Draw cards to code the words" style="left:200px;top:-160px;width:170px;height:110px"></button>
+  <button class="hit hot" data-k="dice" aria-label="Roll the dice" style="left:44px;top:-152px;width:130px;height:96px"></button>
+  <span class="tag" style="left:110px;top:-56px">Split the letters</span>
+  <span class="tag" style="left:292px;top:-56px">Pick a code table</span></div></div>
+ <div class="scene" id="s7"><img class="hero" src="art/hero.webp" alt="" style="filter:brightness(.55)"></div>
+</div>
+<script src="../journey.js"></script><script>{
+const {$,cl,say,done,hot,later,tone,tink,buzz,noise,thud,link:L}=J,C={},on=(s,c='gone')=>$(s).classList.remove(c),off=(s,c='gone')=>$(s).classList.add(c),css=(s,o)=>Object.assign($(s).style,o),low=()=>tone(300,180,.5,.25),high=()=>tone(300,700,.5,.16);
+const pick=(s,k)=>{for(const b of document.querySelectorAll(s+' .ctl'))b.classList.toggle('sel',b.dataset.k==k)};
+
+J.start({places:[
+ {c:"#5A3050",h:"This book is about 600 years old, and nobody can read a word of it.",p:"It’s called the Voynich manuscript. The world’s best codebreakers failed, and so have computers. We still don’t know if it says anything.",nav:"open the book",cat:"amazed",at:[300, 88, 0.6],go:"in"},
+ {c:"#5A3A3E",h:"Its 240 pages show plants nobody can name.",p:"The writing uses letters found in no other book. There are about 38,000 words. Tap to turn to a different part.",nav:"test the pages",cat:"thinking",box:330,go:"in"},
+ {c:"#2F4A5E",h:"The pages are real, and they’re from the early 1400s.",p:"They are made of calf skin, which can be dated. So this isn’t a modern fake on modern paper. Tap the microscope first.",nav:"who owned it",cat:"listening",box:334,go:"side"},
+ {c:"#4A3A66",h:"People have asked for help reading it since at least 1637.",p:"Its first known owner was an alchemist in Prague. He couldn’t read it either. Tap to follow the book.",nav:"look at the words",cat:"calm",box:320,go:"in"},
+ {c:"#2A4A5A",h:"The words follow patterns, much like a real language does.",p:"In English, “the” is used about twice as often as the next word. This book’s top word does the same. Tap to see what doesn’t fit.",nav:"the people who said they solved it",cat:"back",box:344,go:"side"},
+ {c:"#5A2F3E",h:"Every few years, someone says they’ve solved it. So far, nobody has.",p:"Tap each famous attempt to see what happened.",nav:"a new test, from 2025",cat:"thinking",box:280,go:"in"},
+ {c:"#2F3A66",h:"In 2025, a new test showed it could be a secret code.",p:"The test used only things people had in the 1400s: pen, paper, dice and playing cards. Tap the dice, then the cards three times.",nav:"the short version",cat:"listening",box:340,go:"out"},
+ {c:"#5A3050",h:"The book is real and old. Whether it says anything is still unknown.",p:"It could be a code, an unknown language, or writing that only looks real. Yale shows every page online, free.",cat:"asleep"}],
+tell:"There’s a 600-year-old book nobody can read, and every page is free to look at online.",
+acts:{
+ plants(b){done(b);pick('#s1','plants');tink();on('#b1');off('#b2');off('#b3');say("More than half the book is about plants.","There are 126 pages of them. Some have roots, leaves and flowers that don’t seem to belong together, so experts can’t match them to real plants.")},
+ stars(b){done(b);pick('#s1','stars');tink();on('#b2');off('#b1');off('#b3');say("Another part has star charts, and some of it we do recognise.","The signs of the zodiac are there, such as the fish and the bull. The labels around them are still unreadable.")},
+ baths(b){done(b);pick('#s1','baths');tink();on('#b3');off('#b1');off('#b2');say("Then come small naked women in connected green pools.","Nobody knows what this part means. Ideas include health baths and the inside of the body, but there’s no proof.")},
+ skin(b){done(b);high();on('#yr');say("The calf skin dates from between 1404 and 1438.","A laboratory in Arizona measured it in 2009, using carbon from different parts of the book. That ruled out several famous suspects, who weren’t born yet or were already dead.")},
+ hands(b){done(b);tink();on('#l5');off('#l1');say("Five different people probably wrote it.","A handwriting expert, Lisa Fagin Davis, compared how the letters are shaped. So a whole group could use this writing, not one lonely joker.")},
+ ink(b){done(b);low();say("We know the age of the skin, not of the writing.","Blank skin could have been kept and used later. The clothes and the style of the drawings also point to the 1400s, so most experts think it was written then.")},
+ let(b){done(b);low();say("A man named Georg Baresch wrote for help in 1639.","He said the book was taking up space in his library for no purpose. He had already sent copied pages to a famous scholar in Rome.")},
+ buy(b){done(b);tink();say("A bookseller named Wilfrid Voynich bought it in 1912.","That’s where the name comes from. He spent the rest of his life trying to have it read, and never sold it.")},
+ yale(b){done(b);tink();say("It now lives at Yale University, in the United States.","Its official name there is MS 408. The whole book has been photographed, and anyone can look at it online.")},
+ emp(b){done(b);low();say("People say an emperor paid 600 gold coins for it. That’s only hearsay.","The story is in one old letter, written long after, by someone who had heard it from someone else.")},
+ freq(b){done(b);high();say("The most common word appears about twice as often as the second.","Real languages do this. Someone writing random nonsense would be unlikely to get it by accident, though some methods can produce it.")},
+ rep(b){done(b);low();say("But sometimes the same word comes up to five times in a row.","You would never write “the the the the the”. This is one reason some experts doubt that it’s ordinary writing.")},
+ ltr(b){done(b);tink();say("The letters are also too easy to guess.","In most languages, one letter gives you only a hint of the next one. Here it often gives it away. No known European language is that predictable.")},
+ c1(b){done(b);low();on('#x1');say("The 1921 answer came from seeing things in cracked ink.","A professor said tiny marks in the letters were hidden code. They were just old ink breaking up.")},
+ c2(b){done(b);low();on('#x2');say("A team that broke Japan’s wartime code couldn’t break this.","William Friedman led them, and he worked on the book for years. He came to think it might be an invented language.")},
+ c3(b){done(b);low();on('#x3');say("The 2019 answer was in the news for days, then fell apart.","Experts said the words and grammar made no sense. The researcher’s own university took its story down.")},
+ dice(b){done(b);noise(.3,.3,1800);css('#wd',{letterSpacing:'.16em'});$('#wd').textContent='T HE C AT';say("The dice split your words into single letters and pairs.","That hides where each word begins and ends. This is an example with made-up signs, to show the idea.")},
+ enc(b){const i=C.enc=(C.enc||0)+1;if(i==3)done(b);if(i==1){tink();on('#k1');say("The card picks one of six tables, and each gives different signs.","Your words now look like this. Tap to code the very same words again.")}if(i==2){tink();on('#k2');say("Same words, and the code looks different.","A single letter can be written in 6 ways. A pair of letters can be written in 36.")}if(i==3){high();on('#k3');say("All three lines say the same thing, and only the writer would know.","Text coded this way looks a lot like the Voynich book, with many of the same patterns. That shows a code is possible. It doesn’t show that it is one.")}}},
+sources:[
+ "<b>The age, the sections, the patterns and the failed answers.</b> <a href=\"https://en.wikipedia.org/wiki/Voynich_manuscript\" target=\"_blank\" rel=\"noopener\">Voynich manuscript</a>, which collects the original studies, and <a href=\"https://ciphermuseum.com/ciphers/voynich.html\" target=\"_blank\" rel=\"noopener\">Cipher Museum</a>.",
+ "<b>The 2025 code test.</b> <a href=\"https://www.schneier.com/blog/archives/2025/12/substitution-cipher-based-on-the-voynich-manuscript.html\" target=\"_blank\" rel=\"noopener\">The Naibbe cipher, described on Schneier on Security</a>. The author says a code is still possible, not that the book is solved.",
+ "<b>What’s still argued about.</b> Whether the text has meaning at all. Some researchers think it was made to look like writing. The five writers are one expert’s finding, and not everyone counts the same number.",
+ "<b>In this story.</b> The signs in the drawings are only in the style of the book. They aren’t copied from it."]});
+}</script></body></html>

@@ -1,0 +1,40 @@
+{
+  "topic": 24,
+  "hook": "You can clearly remember something that never happened.",
+  "now": "Your brain rebuilds a memory each time you use it, and can add things that never happened. Writing it down at once protects it.",
+  "unsure": "How often a whole false event can be planted in someone’s mind.",
+  "leads": {
+    "topic": 30,
+    "why": "Your brain also fills in a hole in your sight, all day long."
+  },
+  "quiz": {
+    "question": "What should you do first if you witness something important?",
+    "options": [
+      "Talk it over with others",
+      "Write it down",
+      "Look it up online"
+    ],
+    "answer": 1
+  },
+  "tell": "People who were asked about cars that “smashed” remembered broken glass that was never there.",
+  "files": [
+    "index.html",
+    "art/car1.webp",
+    "art/car2.webp",
+    "art/crash.webp",
+    "art/glass.webp",
+    "art/hero.webp",
+    "art/kid.webp",
+    "art/mall.webp",
+    "art/mouse.webp",
+    "art/net-off.webp",
+    "art/net-on.webp",
+    "art/pad.webp",
+    "art/ph-balloon.webp",
+    "art/profile.webp",
+    "art/road.webp",
+    "art/sus1.webp",
+    "art/sus2.webp",
+    "art/sus3.webp"
+  ]
+}
