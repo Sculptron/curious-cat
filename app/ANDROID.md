@@ -11,6 +11,7 @@ Needs Node 22+, JDK 21 and the Android SDK (platform 36), with `ANDROID_HOME` se
 ```sh
 npm install
 npm run android:sync
+python3 scripts/slim-art.py   # smaller pictures, for the APK only
 cd android
 CURIOUS_CAT_KEYSTORE_PROPERTIES=/path/to/keystore.properties ./gradlew assembleRelease
 ```
