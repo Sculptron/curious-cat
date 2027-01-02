@@ -114,10 +114,10 @@ export function Today({ first, onStart, onSee, onRecall, onRecallCard, covered, 
         <div className={said ? 'hushed' : ''}>
           <h1>{title}</h1>
           <p>{line}</p>
-          {sides.length > 0 && (
+          {!first && (
             <button type="button" className="about" onClick={() => (tick(), onCat())}>
               {catName || 'Your cat'}
-              {fresh.length ? ` is now ${SIDES[fresh[0]].trait} too` : `: ${character(sides)}`}&nbsp;›
+              {fresh.length ? ` is now ${SIDES[fresh[0]].trait} too` : sides.length ? `: ${character(sides)}` : ''}&nbsp;›
               {fresh.length > 0 && <img src={yarn} alt="" />}
             </button>
           )}

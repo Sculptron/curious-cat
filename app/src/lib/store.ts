@@ -224,6 +224,8 @@ export function openParcel(side: number) {
 }
 /** The cat's page was opened. What it has just started to wear stays on. */
 export function seeSides() {
+  // Before the first parcel there is nothing to have seen.
+  if (!state.met.side) return
   const sides = sidesOf(state.found)
   if (sides.every((i) => state.sidesSeen.includes(i))) return
   save({ wear: wornOf(sides, state.wear, state.sidesSeen), sidesSeen: sides })

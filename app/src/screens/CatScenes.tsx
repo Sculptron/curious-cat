@@ -180,12 +180,12 @@ export function CatPage({ onClose }: { onClose: () => void }) {
           Its name
           <input value={name} maxLength={14} autoComplete="off" enterKeyHint="done" placeholder="Give it a name" onChange={(e) => (setName(e.target.value), nameCat(e.target.value.trim()))} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
         </label>
-        <h1>{character(sides)}</h1>
-        <p>Because you’ve finished {why.join(' and ')}.</p>
+        <h1>{sides.length ? character(sides) : 'Still getting to know you'}</h1>
+        <p>{sides.length ? `Because you’ve finished ${why.join(' and ')}.` : 'What you read decides what it becomes.'}</p>
       </div>
       <section>
         <h2>Its things</h2>
-        <p>It wears up to two. Tap one to put it on or take it off.</p>
+        <p>{sides.length ? 'It wears up to two. Tap one to put it on or take it off.' : 'It gets one of these when you finish three stories from the same shelf.'}</p>
         <div className="things">
           {SIDES.map(({ thing: label, wear, trait }, i) => {
             const has = sides.includes(i)
@@ -195,19 +195,23 @@ export function CatPage({ onClose }: { onClose: () => void }) {
               <button key={wear} type="button" disabled={!has} aria-pressed={has ? on : undefined} onClick={() => (tick(), dressCat(i, !on))}>
                 <img src={pic(`i-${wear}`)} alt="" />
                 {has ? label : SHELVES[i].name}
-                <small>{has ? (on ? 'Wearing it' : trait) : `${left} more ${left === 1 ? 'story' : 'stories'}`}</small>
+                <small>{has ? (on ? 'Wearing it' : trait) : left > 0 ? `${left} more ${left === 1 ? 'story' : 'stories'}` : 'On its way'}</small>
               </button>
             )
           })}
         </div>
-        <h2>Its sides</h2>
-        <ul>
-          {sides.map((i) => (
-            <li key={i}>
-              <b>{SIDES[i].trait}</b> {SIDES[i].about}
-            </li>
-          ))}
-        </ul>
+        {sides.length > 0 && (
+          <>
+            <h2>Its sides</h2>
+            <ul>
+              {sides.map((i) => (
+                <li key={i}>
+                  <b>{SIDES[i].trait}</b> {SIDES[i].about}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
         <h2>Its scarf</h2>
         <div className="bars">
           {SHELVES.map(({ name: label }, i) => (
