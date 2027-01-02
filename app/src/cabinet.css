@@ -133,7 +133,7 @@
   font-size: 15.5px;
   color: #f0dcd6;
 }
-.cc .today header img {
+.cc .today header > img {
   flex: none;
   width: 92px;
   margin: -8px -6px -12px 0;
@@ -324,7 +324,6 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding: 0 max(16px, calc((100% - 620px) / 2)) 4px;
 }
 .cc .shelf h2 span {
   font: 600 14px var(--sans);
@@ -831,6 +830,581 @@
 /* Clear of the button to carry on. */
 .cc .toast.high {
   bottom: 45%;
+}
+
+/* ---------- the cat ---------- */
+.cc .the-cat {
+  position: relative;
+  aspect-ratio: 1;
+}
+.cc .the-cat img,
+.cc .the-cat svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  pointer-events: none;
+}
+.cc .the-cat svg {
+  overflow: visible;
+}
+.cc .the-cat .crown {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 52%;
+  transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+  pointer-events: none;
+}
+.cc .the-cat .swish {
+  transform-origin: 66% 86%;
+  animation: tail-sway 5s ease-in-out infinite;
+}
+.cc .the-cat .neck {
+  transform-origin: 53% 54%;
+}
+.cc .the-cat .hat {
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.cc .the-cat .glasses {
+  transition: transform 0.25s;
+}
+.cc .the-cat .paw {
+  transform-origin: 60% 62%;
+}
+.cc .the-cat .under {
+  position: absolute;
+  width: 30%;
+  left: 37%;
+  top: -9%;
+  transform: translateY(60%) scale(0.3);
+  opacity: 0;
+  transition: 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.cc .the-cat .ring {
+  position: absolute;
+  left: 48%;
+  top: 68%;
+  width: 20%;
+  aspect-ratio: 1;
+  border: 3px solid #9fb8f5;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.cc .zone {
+  position: absolute;
+  border-radius: 50%;
+}
+.cc .zone.at-head {
+  inset: 4% 20% 48% 18%;
+}
+.cc .zone.at-tummy {
+  inset: 53% 30% 5% 28%;
+}
+.cc .zone.at-behind {
+  inset: 38% 0 4% 71%;
+  border-radius: 30%;
+}
+.cc .zone.at-lying {
+  inset: 45% 8% 6% 12%;
+}
+.cc .the-cat.lean .crown {
+  transform: rotate(7deg) translate(2%, 2%);
+}
+.cc .the-cat.nod .crown {
+  transform: rotate(-6deg) translateY(2%);
+}
+.cc .the-cat.flick .swish {
+  animation: flick 0.9s;
+}
+.cc .the-cat.swat .paw {
+  animation: swat 0.9s;
+}
+.cc .the-cat.swing .neck {
+  animation: swing 2.4s ease-in-out;
+}
+.cc .the-cat.beat .neck {
+  transform-origin: 58% 78%;
+  animation: beat 0.85s 3;
+}
+.cc .the-cat.beat .ring {
+  animation: ring 0.85s 3;
+}
+.cc .the-cat.tip .hat {
+  transform: translateY(-21%) rotate(-7deg);
+}
+.cc .the-cat.tip .under {
+  transform: translateY(-4%);
+  opacity: 1;
+}
+.cc .the-cat.over .glasses {
+  transform: translateY(4.5%);
+}
+@keyframes tail-sway {
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes flick {
+  20% {
+    transform: rotate(-14deg);
+  }
+  45% {
+    transform: rotate(12deg);
+  }
+  70% {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes swat {
+  0% {
+    transform: rotate(38deg);
+  }
+  25% {
+    transform: rotate(-16deg);
+  }
+  45% {
+    transform: rotate(22deg);
+  }
+  65% {
+    transform: rotate(-14deg);
+  }
+}
+@keyframes swing {
+  12%,
+  62% {
+    transform: rotate(24deg);
+  }
+  37%,
+  87% {
+    transform: rotate(-24deg);
+  }
+}
+@keyframes beat {
+  10% {
+    transform: scale(1.07);
+  }
+  20% {
+    transform: scale(1);
+  }
+  26% {
+    transform: scale(1.05);
+  }
+}
+@keyframes ring {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* The cat on Today. It talks where the title is. */
+.cc .today header.with-cat {
+  position: relative;
+  z-index: 2;
+  align-items: center;
+  gap: 4px;
+  min-height: clamp(140px, 23dvh, 196px);
+  padding-right: max(4px, calc((100% - 620px) / 2));
+}
+.cc .today header > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.cc .today .hushed {
+  opacity: 0;
+}
+.cc .today .spot {
+  position: relative;
+  flex: none;
+  align-self: flex-end;
+  width: clamp(138px, 21dvh, 186px);
+  margin: -6px 0 -18px;
+}
+.cc .today .spot .ball {
+  position: absolute;
+  left: -20px;
+  bottom: 6%;
+  width: 38px;
+  margin: 0;
+  pointer-events: none;
+  animation: roll-in 0.9s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+@keyframes roll-in {
+  0% {
+    transform: translateX(-150px) rotate(-420deg);
+  }
+}
+.cc .pulse {
+  position: absolute;
+  inset: 8% 24% 40%;
+  border: 3px solid #e9695a;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse {
+  0% {
+    transform: scale(0.8);
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+.cc .about {
+  position: relative;
+  min-height: 44px;
+  margin-top: 2px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.3;
+  color: #ffd36e;
+}
+.cc .today .about img {
+  display: inline-block;
+  width: 24px;
+  margin: 0 0 0 6px;
+  vertical-align: middle;
+}
+.cc .says {
+  position: absolute;
+  left: var(--page);
+  right: calc(max(4px, (100% - 620px) / 2) + clamp(138px, 21dvh, 186px) + 8px);
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+.cc .today .says p {
+  position: relative;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.35;
+  transform-origin: 100% 50%;
+  animation: speak 0.22s;
+}
+.cc .says p::after {
+  content: '';
+  position: absolute;
+  right: -9px;
+  top: calc(50% - 10px);
+  border: 10px solid transparent;
+  border-right: 0;
+  border-left-color: var(--cream);
+}
+.cc .says small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: #a02f2a;
+}
+@keyframes speak {
+  0% {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+}
+/* The head lamp is on. */
+.cc .today::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #0c0418b8;
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.cc .today.lamplit::after {
+  opacity: 1;
+}
+
+/* A new thing, shown once. */
+.cc .scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: calc(var(--head) + 14px) var(--page) calc(var(--low) + 8px);
+  overflow: hidden auto;
+  text-align: center;
+  background: linear-gradient(#5a2a52, #2a1233);
+}
+.cc .scene small {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffd98a;
+}
+.cc .scene small::first-letter,
+.cc .cat-page h1::first-letter,
+.cc .cat-page li b::first-letter {
+  text-transform: uppercase;
+}
+.cc .scene small {
+  display: block;
+}
+.cc .scene p {
+  margin-top: 8px;
+  font-size: 17px;
+}
+.cc .scene > div:last-child {
+  width: 100%;
+}
+.cc .scene .wait {
+  visibility: hidden;
+}
+.cc .desk {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  max-width: 460px;
+  max-height: 340px;
+  margin: auto;
+}
+.cc .desk .plank {
+  position: absolute;
+  inset: auto calc(50% - 50vw) 0;
+  height: 30px;
+  background: center/100% 100%;
+}
+.cc .desk > .thing {
+  position: absolute;
+  left: 0;
+  bottom: 22px;
+  width: 30%;
+}
+.cc .desk > .the-cat {
+  position: absolute;
+  right: -2%;
+  bottom: 12px;
+  width: 64%;
+}
+.cc .desk > .strand {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.cc .desk.knit > .strand {
+  opacity: 0;
+}
+.cc .strand path {
+  stroke-width: 6;
+  stroke-dasharray: 1;
+  animation: run 1.3s 0.5s ease-in-out backwards;
+}
+@keyframes run {
+  0% {
+    stroke-dashoffset: 1;
+  }
+}
+.cc .parcel {
+  position: relative;
+  flex: none;
+  display: block;
+  width: min(300px, 78%, 44dvh);
+  aspect-ratio: 1;
+}
+.cc .parcel > img {
+  width: 100%;
+}
+.cc .parcel .pulse {
+  inset: 42% 12% 18% 48%;
+}
+.cc .parcel.opened {
+  animation: speak 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+/* The cat's own page. */
+.cc .cat-page {
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: var(--cream);
+  color: var(--ink);
+}
+.cc .cat-page .hero {
+  padding: var(--head) var(--page) 22px;
+  overflow: clip;
+  text-align: center;
+  color: var(--cream);
+  background: linear-gradient(#5a2a52, #38183f);
+}
+.cc .big-cat {
+  width: min(250px, 66%);
+  margin: 0 auto 12px;
+}
+.cc .cat-page label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.cc .cat-page input {
+  display: block;
+  width: min(100%, 240px);
+  height: 48px;
+  margin: 6px auto 16px;
+  border: 2px solid #fff1d966;
+  border-radius: 24px;
+  background: #12081f55;
+  color: inherit;
+  font: 600 17px var(--sans);
+  text-align: center;
+}
+.cc .cat-page input::placeholder {
+  color: #e7cfdc;
+}
+.cc .cat-page .hero p {
+  margin-top: 6px;
+  color: #f0dcd6;
+}
+.cc .cat-page section {
+  padding: 4px var(--page) calc(var(--low) + 8px);
+}
+.cc .cat-page h2 {
+  margin-top: 24px;
+  font-size: 21px;
+}
+.cc .cat-page section > p {
+  margin-top: 4px;
+  font-size: 15px;
+}
+.cc .things {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.cc .things button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 132px;
+  padding: 8px 4px 10px;
+  border-radius: 18px;
+  background: #f0dcba;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+}
+.cc .things img {
+  width: 70px;
+  margin-bottom: 4px;
+}
+.cc .things small {
+  margin-top: auto;
+  padding-top: 2px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.cc .things button[aria-pressed='true'] {
+  background: #257a6f;
+  color: #fff;
+}
+.cc .things button:disabled img {
+  filter: brightness(0);
+  opacity: 0.28;
+}
+.cc .cat-page ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cc .cat-page li {
+  padding: 9px 0;
+  border-top: 1.5px solid #e6cda6;
+}
+.cc .cat-page li b {
+  display: block;
+}
+.cc .bars {
+  margin-top: 8px;
+}
+.cc .bars > div {
+  display: grid;
+  grid-template-columns: minmax(0, 11em) 1fr 1.2em;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 14.5px;
+  line-height: 1.2;
+}
+.cc .bars i {
+  height: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ecd8b6;
+}
+.cc .bars b {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--c) 0 8px, color-mix(in srgb, var(--c) 78%, #000) 8px 10px);
+}
+.cc .cat-page .go {
+  margin-top: 26px;
+}
+
+/* Following a shelf, and stories that start from the cabinet. */
+.cc .shelf .name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  padding: 0 max(16px, calc((100% - 620px) / 2)) 4px;
+}
+.cc .shelf .name h2 {
+  flex: 1;
+  padding: 0;
+}
+.cc .shelf .name:has(.follow) h2 {
+  display: block;
+}
+.cc .shelf .name:has(.follow) h2 span {
+  display: block;
+  margin-top: 2px;
+}
+.cc .follow {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid #fff1d9b0;
+  border-radius: 22px;
+  font-weight: 600;
+  font-size: 14.5px;
+}
+.cc .follow[aria-pressed='true'] {
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--ink);
+}
+.cc .board .ready {
+  border-radius: 14px;
+  background: #ffe38a30;
+  box-shadow: 0 0 14px 2px #ffd98a66;
+}
+.cc .board .ready .thing {
+  opacity: 0.9;
+}
+.cc .board .ball {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  width: 30px;
 }
 @media (prefers-reduced-motion: reduce) {
   .cc *,

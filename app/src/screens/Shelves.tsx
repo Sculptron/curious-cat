@@ -1,10 +1,12 @@
 import { type RefObject, useEffect, useRef, useState } from 'react'
 import { shownPicture } from '../lib/art'
+import { mayShow, nextOn } from '../lib/cat'
 import { SHELF_SIZE } from '../lib/daily'
+import { dayKey } from '../lib/days'
 import { tick } from '../lib/native'
 import { press } from '../lib/sound'
-import { useStore } from '../lib/store'
-import { SHELVES, TOPICS, cab, thing } from '../lib/stories'
+import { followShelf, meet, useStore } from '../lib/store'
+import { MADE, SHELVES, TOPICS, cab, thing } from '../lib/stories'
 import type { KeptCard } from '../lib/types'
 import { KeptCardView } from '../ui'
 import { Pose, Thing } from './Bits'
@@ -28,12 +30,15 @@ interface Props {
   onPlace: () => void
   onThing: (n: number) => void
   onDays: () => void
+  /** Something lies on top, such as the doors. */
+  covered: boolean
+  onFollowed: (shelf: number) => void
   onSettings: () => void
   onCard: (c: KeptCard) => void
 }
 
-export function Shelves({ page, slot, dropped, drawerOpen, onPlace, onThing, onDays, onSettings, onCard }: Props) {
-  const { found, days, cards } = useStore()
+export function Shelves({ page, slot, dropped, drawerOpen, onPlace, onThing, onDays, covered, onFollowed, onSettings, onCard }: Props) {
+  const { found, days, cards, now, met, follow, fromShelf } = useStore()
   const [drawer, setDrawer] = useState(drawerOpen)
   const pulled = useRef<HTMLDivElement>(null)
   const have = new Map(found.map((f) => [f.n, f]))
@@ -41,6 +46,16 @@ export function Shelves({ page, slot, dropped, drawerOpen, onPlace, onThing, onD
   useEffect(() => {
     if (drawer) pulled.current?.scrollIntoView({ block: drawerOpen ? 'center' : 'nearest', behavior: 'smooth' })
   }, [drawer, drawerOpen])
+
+  // From the second day on, the next story of each shelf glows. Yarn marks one of them until someone starts from here.
+  const day = dayKey(now)
+  const later = !slot && found.length > 0 && dayKey(found[0].at) !== day
+  const ready = later ? SHELVES.map((_, s) => nextOn(s, MADE, found)) : []
+  const hint = !fromShelf && later && (!!met.shadow || mayShow('shadow', met, day))
+  const marked = hint ? ready.find((n) => n !== null) : undefined
+  useEffect(() => {
+    if (marked && !covered) meet('shadow')
+  }, [marked, covered])
 
   const place = (n: number) => {
     const f = have.get(n)
@@ -51,7 +66,7 @@ export function Shelves({ page, slot, dropped, drawerOpen, onPlace, onThing, onD
         type="button"
         data-n={n}
         aria-label={name}
-        className={n === slot ? 'slot' : n === dropped ? 'drop' : f?.gold ? 'gold' : ''}
+        className={n === slot ? 'slot' : n === dropped ? 'drop' : f?.gold ? 'gold' : ready.includes(n) ? 'ready' : ''}
         onClick={() => {
           if (slot) return n === slot ? onPlace() : lookAt(page, slot)
           tick()
@@ -59,6 +74,7 @@ export function Shelves({ page, slot, dropped, drawerOpen, onPlace, onThing, onD
         }}
       >
         <Thing n={n} shadow={!f} />
+        {n === marked && <img className="ball" src={`${import.meta.env.BASE_URL}cat/yarn.webp`} alt="" />}
       </button>
     )
   }
@@ -69,6 +85,7 @@ export function Shelves({ page, slot, dropped, drawerOpen, onPlace, onThing, onD
         <div>
           <h1>Your cabinet</h1>
           <p>{all ? `All ${TOPICS} found` : `${found.length} of ${TOPICS} found`}</p>
+          {marked && <p>Tap a glowing shadow to start its story.</p>}
         </div>
         <button type="button" className="chip" onClick={onDays} inert={!!slot}>
           <b>{days.length}</b>
@@ -88,12 +105,31 @@ export function Shelves({ page, slot, dropped, drawerOpen, onPlace, onThing, onD
         return (
           <section key={name} className={`shelf ${count > 2 ? 'lit' : ''} ${count === SHELF_SIZE ? 'full' : ''}`} style={{ '--c': colour } as React.CSSProperties}>
             {count === SHELF_SIZE && (!all || s === 0) && <Pose name="asleep" className="resident" />}
-            <h2>
-              {name}
-              <span>
-                {count} of {SHELF_SIZE}
-              </span>
-            </h2>
+            <div className="name">
+              <h2>
+                {name}
+                <span>
+                  {count} of {SHELF_SIZE}
+                </span>
+              </h2>
+              {(met.follow || follow.includes(s)) && count < SHELF_SIZE && (
+                <button
+                  type="button"
+                  className="follow"
+                  aria-pressed={follow.includes(s)}
+                  aria-label={`Follow ${name}`}
+                  inert={!!slot}
+                  onClick={() => {
+                    const on = !follow.includes(s)
+                    tick()
+                    followShelf(s, on)
+                    if (on) onFollowed(s)
+                  }}
+                >
+                  {follow.includes(s) ? 'Following' : 'Follow'}
+                </button>
+              )}
+            </div>
             {[places.slice(0, 5), places.slice(5)].map((half) => (
               <div key={half[0]} className="board" style={{ backgroundImage: `url(${cab('board')})` }}>
                 <div>{half.map(place)}</div>
