@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>When whole kingdoms fell at once</title>
+<meta name="claude:search" content="An illustrated story about the collapse of the Late Bronze Age around 1200 BC, told in eight places. Swiping goes from a burning city to a trade ship, a dried-out farm, the last letters of Ugarit, the suspects, a map of who fell and who survived, and what came after; tapping unloads the cargo, runs three dry years and puts out kingdoms on the map.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../journey.css">
+<style>.ctl{border-radius:16px;background:#12081F80;border:2px solid #FFF1D950;font:700 15px/1.15 Pj;transition:.25s;padding:0 34px 0 14px;text-align:left}.ctl.hit{border-radius:16px}.ctl.sel{background:#FFF1D9;color:#3A1B33;border-color:#FFF1D9}.ctl:before{left:calc(100% - 20px)!important}.slow{transition:all 1.2s}.mid{transition:all .6s}
+</style></head><body><div id="scenes">
+ <div class="scene" id="s0"><img class="hero" src="art/hero.webp" alt="A burning city on a coast at dusk around 1200 BC, with two ships in the water."></div>
+ <div class="scene" id="s1"><div class="viz"><img src="art/ship.webp" alt="" style="left:7px;top:-176px;width:376px">
+  <img src="art/copper.webp" alt="" style="left:2px;top:32px;width:126px">
+  <img src="art/tin.webp" alt="" style="left:132px;top:32px;width:126px">
+  <img src="art/goods.webp" alt="" style="left:262px;top:32px;width:126px">
+  <button class="hit hot" data-k="cu" aria-label="The copper" style="left:6px;top:24px;width:118px;height:92px"></button>
+  <button class="hit hot" data-k="sn" aria-label="The tin" style="left:136px;top:24px;width:118px;height:92px"></button>
+  <button class="hit hot" data-k="go" aria-label="The other goods" style="left:266px;top:24px;width:118px;height:92px"></button>
+  <span class="tag" style="left:65px;top:106px">Copper</span>
+  <span class="tag" style="left:195px;top:106px">Tin</span>
+  <span class="tag" style="left:325px;top:106px">Other goods</span>
+  <button class="ctl hit hot" data-k="mix" style="left:75px;top:136px;width:240px;height:54px">Why did they need both?</button></div></div>
+ <div class="scene" id="s2"><div class="viz"><img src="art/rings.webp" alt="" style="left:10px;top:-140px;width:170px">
+  <img id="j0" src="art/j0.webp" alt="" style="left:226px;top:-146px;width:118px">
+  <img id="j1" class="gone" src="art/j1.webp" alt="" style="left:226px;top:-146px;width:118px">
+  <img id="j2" class="gone" src="art/j2.webp" alt="" style="left:226px;top:-146px;width:118px">
+  <img id="j3" class="gone" src="art/j3.webp" alt="" style="left:226px;top:-146px;width:118px">
+  <button class="hit hot" data-k="ri" aria-label="The tree rings" style="left:10px;top:-140px;width:170px;height:170px"></button>
+  <span class="tag" style="left:95px;top:42px">A tree from that time</span>
+  <span class="tag" style="left:285px;top:26px"><span id="yr">Stored grain</span></span>
+  <button class="ctl hit hot" data-k="yr" data-n="3" style="left:204px;top:52px;width:172px;height:58px">Next dry year</button>
+  <button class="ctl hit hot" data-k="cap" style="left:14px;top:66px;width:172px;height:58px">What did the Hittites do?</button></div></div>
+ <div class="scene" id="s3"><div class="viz"><img src="art/lt1.webp" alt="" style="left:54px;top:-170px;width:116px">
+  <img src="art/lt2.webp" alt="" style="left:220px;top:-170px;width:116px">
+  <button class="hit hot" data-k="l1" aria-label="The letter about ships" style="left:54px;top:-170px;width:116px;height:160px"></button>
+  <button class="hit hot" data-k="l2" aria-label="The letter about hunger" style="left:220px;top:-170px;width:116px;height:160px"></button>
+  <span class="tag" style="left:112px;top:2px">About the ships</span>
+  <span class="tag" style="left:278px;top:2px">About the food</span>
+  <button class="ctl hit hot" data-k="help" style="left:14px;top:32px;width:176px;height:60px">Why couldn’t they fight back?</button>
+  <button class="ctl hit hot" data-k="end" style="left:200px;top:32px;width:176px;height:60px">What happened to the city?</button></div></div>
+ <div class="scene" id="s4"><div class="viz"><img src="art/raid.webp" alt="" style="left:12px;top:-150px;width:176px">
+  <img src="art/quake.webp" alt="" style="left:202px;top:-150px;width:176px">
+  <button class="hit hot" data-k="rd" aria-label="The raiders" style="left:12px;top:-150px;width:176px;height:126px"></button>
+  <button class="hit hot" data-k="qk" aria-label="The earthquakes" style="left:202px;top:-150px;width:176px;height:126px"></button>
+  <span class="tag" style="left:100px;top:-14px">Raiders from the sea</span>
+  <span class="tag" style="left:290px;top:-14px">Earthquakes</span>
+  <button class="ctl hit hot" data-k="who" style="left:14px;top:20px;width:176px;height:60px">Who were the raiders?</button>
+  <button class="ctl hit hot" data-k="one" style="left:200px;top:20px;width:176px;height:60px">Which one did it?</button></div></div>
+ <div class="scene" id="s5"><div class="viz"><img src="art/map2.webp" alt="" style="left:7px;top:-174px;width:376px">
+  <img id="gr1" class="mid" src="art/dot1.webp" alt="" style="left:20px;top:-136px;width:46px">
+  <img id="gr0" class="mid gone" src="art/dot0.webp" alt="" style="left:20px;top:-142px;width:46px">
+  <img id="hi1" class="mid" src="art/dot1.webp" alt="" style="left:196px;top:-140px;width:46px">
+  <img id="hi0" class="mid gone" src="art/dot0.webp" alt="" style="left:196px;top:-146px;width:46px">
+  <img id="ug1" class="mid" src="art/dot1.webp" alt="" style="left:246px;top:-76px;width:46px">
+  <img id="ug0" class="mid gone" src="art/dot0.webp" alt="" style="left:246px;top:-82px;width:46px">
+  <img src="art/dot1.webp" alt="" style="left:170px;top:14px;width:46px">
+  <img src="art/dot1.webp" alt="" style="left:326px;top:-106px;width:46px">
+  <button class="hit hot" data-k="gr" aria-label="Greece" style="left:4px;top:-150px;width:84px;height:84px"></button>
+  <button class="hit hot" data-k="hi" aria-label="The Hittites" style="left:170px;top:-156px;width:92px;height:76px"></button>
+  <button class="hit hot" data-k="ug" aria-label="Ugarit" style="left:228px;top:-84px;width:84px;height:78px"></button>
+  <button class="hit hot" data-k="sv" aria-label="Egypt" style="left:140px;top:0px;width:110px;height:62px"></button>
+  <span class="tag" style="left:52px;top:-88px">Greece</span>
+  <span class="tag" style="left:222px;top:-92px">Hittites</span>
+  <span class="tag" style="left:268px;top:-28px">Ugarit</span>
+  <span class="tag" style="left:196px;top:-2px">Egypt</span>
+  <span class="tag" style="left:342px;top:-62px">Assyria</span>
+  <button class="ctl hit hot" data-k="sz" style="left:75px;top:84px;width:240px;height:56px">How bad was it really?</button></div></div>
+ <div class="scene" id="s6"><div class="viz"><img src="art/iron.webp" alt="" style="left:20px;top:-140px;width:164px">
+  <img src="art/abc.webp" alt="" style="left:204px;top:-140px;width:170px">
+  <button class="hit hot" data-k="ir" aria-label="Iron" style="left:16px;top:-144px;width:172px;height:130px"></button>
+  <button class="hit hot" data-k="ab" aria-label="The alphabet" style="left:202px;top:-144px;width:174px;height:130px"></button>
+  <span class="tag" style="left:102px;top:-4px">Iron</span>
+  <span class="tag" style="left:289px;top:2px">A new way to write</span>
+  <button class="ctl hit hot" data-k="ls" style="left:75px;top:32px;width:240px;height:60px">What can we learn from it?</button></div></div>
+ <div class="scene" id="s7"><img class="hero" src="art/hero.webp" alt="" style="filter:brightness(.55)"></div>
+</div>
+<script src="../journey.js"></script><script>{
+const {$,cl,say,done,hot,later,tone,tink,buzz,noise,thud,link:L}=J,C={},on=(s,c='gone')=>$(s).classList.remove(c),off=(s,c='gone')=>$(s).classList.add(c),css=(s,o)=>Object.assign($(s).style,o),low=()=>tone(300,180,.5,.25),high=()=>tone(300,700,.5,.16);
+const pick=(s,k)=>{for(const b of document.querySelectorAll(s+' .ctl'))b.classList.toggle('sel',b.dataset.k==k)};
+
+J.start({places:[
+ {c:"#5A2F44",h:"Around 1200 BC, several rich kingdoms fell within about 50 years.",p:"Cities burned, trade broke down, and Greece lost its writing for centuries. We still don’t agree on exactly why.",nav:"how they depended on each other",cat:"amazed",at:[46, 70, 0.5],go:"in"},
+ {c:"#1F4F72",h:"These kingdoms needed each other, because bronze needs two metals.",p:"Bronze was used for their tools and weapons. One sunken ship, from about 1320 BC, shows how far the metals travelled. Tap the cargo.",nav:"three dry years",cat:"listening",box:376,go:"side"},
+ {c:"#5E3F2A",h:"In about 1198 BC, a terrible drought began. It lasted three years.",p:"It hit the Hittites, who ruled most of what’s now Turkey. Tap the button to see what three dry years do to a farm’s food.",nav:"a city by the sea",cat:"thinking",box:300,go:"side"},
+ {c:"#2A4A6E",h:"In Ugarit, a rich port in Syria, the king wrote that enemy ships had come.",p:"Letters from the city’s last years were written on clay, so we can still read them. Tap the two letters.",nav:"the suspects",cat:"calm",box:345,go:"out"},
+ {c:"#4A2F5A",h:"For a long time, raiders from the sea got most of the blame.",p:"But earthquakes and hunger hit in the same years. Tap the raiders and the earthquakes.",nav:"who fell and who didn’t",cat:"thinking",box:315,go:"out"},
+ {c:"#1F4A66",h:"The fall of one kingdom made life harder for the next.",p:"They had bought metal, food and help from each other. Tap the lights to see what happened in each place.",nav:"what came after",cat:"back",box:344,go:"in"},
+ {c:"#2F4F4A",h:"What came after was poorer, but two big things changed.",p:"Trade shrank and big palaces stopped being built. Then people found other ways to make tools and to write.",nav:"the short version",cat:"amazed",box:280,go:"out"},
+ {c:"#3A2444",h:"Drought, hunger, raids and lost trade came too close together.",p:"Many experts think it was a mix. How much each part mattered is still argued about.",cat:"asleep"}],
+tell:"Around 1200 BC, several kingdoms fell within about 50 years, and Greece stopped writing for centuries.",
+acts:{
+ cu(b){done(b);low();say("The ship carried about 10 tons of copper, all from Cyprus.","A diver looking for sponges found it off Turkey in 1982. He described the bars as “metal biscuits with ears”, because of their corners.")},
+ sn(b){done(b);high();say("It carried about a ton of tin, and some of it came from very far away.","Part of it came from mines in Turkey. The rest came from in or near Afghanistan, thousands of kilometres to the east.")},
+ go(b){done(b);tink();say("There was also glass, ivory and amber on board.","The goods came from at least seven different regions. The amber came from the Baltic Sea, in northern Europe.")},
+ mix(b){done(b);high();say("Copper alone is soft. Adding tin makes it much harder.","The mix is about nine parts copper to one part tin. So if either one stopped arriving, a kingdom couldn’t make new bronze.")},
+ ri(b){done(b);tink();say("Trees grow thin rings in dry years. Here there are three in a row.","The red lines show where those years would be. Scientists read this in old juniper wood in Turkey. The date could be off by about three years.")},
+ yr(b){const i=C.yr=(C.yr||0)+1;if(i==3)done(b);if(i==1){low();on('#j1');off('#j0');$('#yr').textContent='After year one';say("In the first dry year, families could live on stored food.","Farmers expected a bad year now and then, and kept food for it.")}if(i==2){low();on('#j2');off('#j1');$('#yr').textContent='After year two';say("After the second, there was very little left.","A farm could plan for one bad harvest. Two in a row were much harder to survive.")}if(i==3){low();buzz(30);on('#j3');off('#j2');$('#yr').textContent='After year three';say("After the third, people had to leave or starve.","Hungry people can’t pay taxes either. So the king couldn’t pay or feed his army.")}},
+ cap(b){done(b);low();say("They left their capital city, and their empire ended.","It happened around 1200 BC, close to the drought. The researchers say the drought may have been the last push, and not the only cause.")},
+ l1(b){done(b);low();css('.viz [src*=lt1]',{scale:1.06});say("“The enemy’s ships came here. My cities were burned.”","King Ammurapi wrote this to the ruler of Cyprus. He counted only seven ships, but he had nothing to stop them with.")},
+ l2(b){done(b);low();css('.viz [src*=lt2]',{scale:1.06});say("“In the land of Ugarit there is a severe hunger.”","A king of Ugarit wrote this to the ruler of Egypt some years earlier. So the city was in trouble before the ships came.")},
+ help(b){done(b);tink();say("The army and the ships were away.","The king wrote that his soldiers were in the land of the Hittites, and his ships were off another coast. The city was left to defend itself.")},
+ end(b){done(b);noise(1,.4,600);say("It was burned in about 1190 BC and never became a great city again.","Most people seem to have left before the fire. Its location was forgotten until 1928.")},
+ rd(b){done(b);noise(.8,.3,700);say("Egypt’s king carved the story of their attacks on a temple wall.","He listed the lands that had fallen to them. He also said Egypt beat them, but he had good reason to make himself look strong.")},
+ qk(b){done(b);tone(60,40,1,.5);buzz([60,40,60]);say("Several strong earthquakes hit the region between 1225 and 1175 BC.","Some cities show this kind of damage. Newer research suggests the quakes mattered less than people once thought.")},
+ who(b){done(b);tink();say("Nobody knows for sure. We call them the Sea Peoples.","That name was made up in the 1800s. Some of them may have been running from the same hunger themselves.")},
+ one(b){done(b);high();say("Probably none of them alone.","The historian Eric Cline says a kingdom could survive one of these. Three or four, one after another, left no time to recover.")},
+ hi(b){done(b);low();on('#hi0');off('#hi1');say("The Hittite empire broke up completely.","It had been one of the strongest powers of its time. Small states in the south kept parts of its culture alive.")},
+ gr(b){done(b);low();on('#gr0');off('#gr1');say("In Greece, the palaces were destroyed, and writing disappeared.","Only a few people could write, and they kept the palace records. When the palaces went, nobody needed the skill.")},
+ ug(b){done(b);low();on('#ug0');off('#ug1');say("Ugarit burned, and its people left.","It had been a place where goods from many lands changed hands. Everyone who traded there lost it too.")},
+ sv(b){done(b);high();say("Egypt and Assyria survived, but they were weaker.","Egypt had the Nile, so it suffered less from the drought. But its wars were costly. Later, the men who built the royal tombs weren’t paid, and they stopped work.")},
+ sz(b){done(b);tink();say("Maybe less bad than older books say.","One researcher checked 153 reports of places destroyed around 1200 BC. He found 94 had the wrong date, weak evidence, or never happened.")},
+ ir(b){done(b);high();say("Iron slowly took over from bronze.","It doesn’t need tin from far away. In Cyprus, which had sold copper to everyone, people turned to making iron.")},
+ ab(b){done(b);high();say("Greece began to write again, with letters from the Phoenicians.","They were traders from the coast of what’s now Lebanon. The Greek alphabet grew from theirs, and ours grew from the Greek one.")},
+ ls(b){done(b);tink();say("Trade made them rich. It also spread the damage.","If you depend on one faraway supplier, its bad year becomes yours. Keeping some stored, or a second supplier, is what helps.")}},
+sources:[
+ "<b>The ship and its cargo.</b> <a href=\"https://www.worldhistory.org/Uluburun_Shipwreck/\" target=\"_blank\" rel=\"noopener\">World History Encyclopedia</a> and <a href=\"https://en.wikipedia.org/wiki/Uluburun_shipwreck\" target=\"_blank\" rel=\"noopener\">Uluburun shipwreck</a>.",
+ "<b>The three dry years.</b> <a href=\"https://www.as.cornell.edu/news/rare-drought-coincided-hittite-empire-collapse\" target=\"_blank\" rel=\"noopener\">Cornell University</a>.",
+ "<b>The letters.</b> <a href=\"https://en.wikipedia.org/wiki/Ugarit\" target=\"_blank\" rel=\"noopener\">Ugarit</a> and <a href=\"https://en.wikipedia.org/wiki/Ammurapi\" target=\"_blank\" rel=\"noopener\">King Ammurapi</a>. We shortened the first letter.",
+ "<b>The mix of causes.</b> <a href=\"https://www.history.com/articles/bronze-age-collapse-causes\" target=\"_blank\" rel=\"noopener\">History.com, with historian Eric Cline</a>.",
+ "<b>The raiders and Egypt.</b> <a href=\"https://www.worldhistory.org/Sea_Peoples/\" target=\"_blank\" rel=\"noopener\">World History Encyclopedia</a>.",
+ "<b>How bad it was.</b> <a href=\"https://en.wikipedia.org/wiki/Late_Bronze_Age_collapse\" target=\"_blank\" rel=\"noopener\">Late Bronze Age collapse</a>.",
+ "<b>The lost writing.</b> <a href=\"https://en.wikipedia.org/wiki/Linear_B\" target=\"_blank\" rel=\"noopener\">Linear B</a> and <a href=\"https://www.worldhistory.org/Greek_Alphabet/\" target=\"_blank\" rel=\"noopener\">the Greek alphabet</a>."]});
+}</script></body></html>

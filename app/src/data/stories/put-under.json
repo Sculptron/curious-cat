@@ -1,0 +1,42 @@
+{
+  "topic": 21,
+  "hook": "Being “put under” isn’t sleep. Nobody can just wake you up.",
+  "now": "Anaesthetic drugs quieten brain cells until distant parts of the brain stop working together. It isn’t the same as sleep.",
+  "unsure": "Exactly how awareness is switched off, and how it comes back.",
+  "leads": {
+    "topic": 24,
+    "why": "You can forget what really happened. You can also remember what didn’t."
+  },
+  "quiz": {
+    "question": "How is being put under different from sleep?",
+    "options": [
+      "You can’t be woken until the drug wears off",
+      "Your heart stops",
+      "You always dream"
+    ],
+    "answer": 0
+  },
+  "tell": "Being put under isn’t sleep. Doctors do it millions of times a year and still can’t fully explain it.",
+  "files": [
+    "index.html",
+    "art/anae.webp",
+    "art/dome.webp",
+    "art/drug.webp",
+    "art/flask.webp",
+    "art/form.webp",
+    "art/gate0.webp",
+    "art/gate1.webp",
+    "art/hand.webp",
+    "art/hero.webp",
+    "art/lit.webp",
+    "art/lone.webp",
+    "art/man.webp",
+    "art/monitor.webp",
+    "art/people.webp",
+    "art/profile.webp",
+    "art/saw.webp",
+    "art/surg.webp",
+    "art/syr.webp",
+    "art/table.webp"
+  ]
+}

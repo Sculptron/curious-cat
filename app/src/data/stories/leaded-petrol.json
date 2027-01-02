@@ -1,0 +1,37 @@
+{
+  "topic": 11,
+  "hook": "For decades, cars burned petrol with a poison in it. Its makers knew.",
+  "now": "Lead was added to petrol from 1923, although its makers knew it was poisonous. Proof from old ice helped to get it banned.",
+  "unsure": "How much harm it did in total. The numbers we have are estimates.",
+  "leads": {
+    "topic": 15,
+    "why": "In the same years, another company told its workers that radium was harmless."
+  },
+  "quiz": {
+    "question": "How did a scientist show that the lead came from cars?",
+    "options": [
+      "He followed a car",
+      "He measured old and new ice",
+      "He asked the company"
+    ],
+    "answer": 1
+  },
+  "tell": "For decades, petrol had lead in it, and the man who proved it was everywhere was only trying to date the Earth.",
+  "files": [
+    "index.html",
+    "art/child.webp",
+    "art/curve.webp",
+    "art/engine.webp",
+    "art/factory.webp",
+    "art/hero.webp",
+    "art/ice.webp",
+    "art/lab.webp",
+    "art/pat.webp",
+    "art/plane.webp",
+    "art/pump.webp",
+    "art/rock.webp",
+    "art/silence.webp",
+    "art/tap.webp",
+    "art/wall.webp"
+  ]
+}

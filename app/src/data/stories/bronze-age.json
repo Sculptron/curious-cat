@@ -1,0 +1,42 @@
+{
+  "topic": 3,
+  "hook": "Around 1200 BC, several rich kingdoms fell within about 50 years.",
+  "now": "Around 1200 BC, several linked kingdoms around the eastern Mediterranean fell within about 50 years. Drought, hunger, raids and lost trade came close together.",
+  "unsure": "How much each cause mattered, and who the raiders from the sea were.",
+  "leads": {
+    "topic": 9,
+    "why": "Much of what we know about this time was written on clay. So was the oldest complaint letter we know of."
+  },
+  "quiz": {
+    "question": "What do many experts think ended these kingdoms?",
+    "options": [
+      "One giant earthquake",
+      "Several problems close together",
+      "A single battle"
+    ],
+    "answer": 1
+  },
+  "tell": "Around 1200 BC, several kingdoms fell within about 50 years, and Greece stopped writing for centuries.",
+  "files": [
+    "index.html",
+    "art/abc.webp",
+    "art/copper.webp",
+    "art/dot0.webp",
+    "art/dot1.webp",
+    "art/goods.webp",
+    "art/hero.webp",
+    "art/iron.webp",
+    "art/j0.webp",
+    "art/j1.webp",
+    "art/j2.webp",
+    "art/j3.webp",
+    "art/lt1.webp",
+    "art/lt2.webp",
+    "art/map2.webp",
+    "art/quake.webp",
+    "art/raid.webp",
+    "art/rings.webp",
+    "art/ship.webp",
+    "art/tin.webp"
+  ]
+}

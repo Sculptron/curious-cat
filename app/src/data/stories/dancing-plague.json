@@ -1,0 +1,41 @@
+{
+  "topic": 44,
+  "hook": "In 1518, people in one town started dancing and couldn’t stop.",
+  "now": "In Strasbourg in 1518, up to 400 people danced for weeks. Extreme stress and a shared belief in a dancing curse are the best explanation.",
+  "unsure": "The exact cause, how many danced and whether many died.",
+  "leads": {
+    "topic": 47,
+    "why": "Another illness nobody has explained. This one froze people like statues."
+  },
+  "quiz": {
+    "question": "What did the town do that made the dancing worse?",
+    "options": [
+      "Closed its gates",
+      "Hired musicians",
+      "Burned the bread"
+    ],
+    "answer": 1
+  },
+  "tell": "In 1518 a crowd of people couldn’t stop dancing, so the town hired a band. It got worse.",
+  "files": [
+    "index.html",
+    "art/ban.webp",
+    "art/band.webp",
+    "art/brain.webp",
+    "art/bread.webp",
+    "art/cross.webp",
+    "art/d1.webp",
+    "art/d2.webp",
+    "art/d3.webp",
+    "art/d4.webp",
+    "art/d5.webp",
+    "art/doctor.webp",
+    "art/field.webp",
+    "art/hero.webp",
+    "art/hill.webp",
+    "art/red1.webp",
+    "art/school.webp",
+    "art/shoes.webp",
+    "art/street.webp"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "topic": 1,
+  "hook": "Part of your DNA may come from another kind of human.",
+  "now": "People with family from Europe or Asia carry about 1 to 2 percent Neanderthal DNA. Some of it still affects skin and illness.",
+  "unsure": "Why Neanderthals died out, and what most of the old pieces do.",
+  "leads": {
+    "topic": 3,
+    "why": "Neanderthals aren’t the only ones who vanished. Around 1200 BC, whole kingdoms fell within about 50 years."
+  },
+  "quiz": {
+    "question": "How much Neanderthal DNA do people from Europe and Asia usually have?",
+    "options": [
+      "About 1 to 2 percent",
+      "About 20 percent",
+      "None"
+    ],
+    "answer": 0
+  },
+  "tell": "If your family comes from Europe or Asia, about 1 to 2 percent of your DNA is from Neanderthals.",
+  "files": [
+    "index.html",
+    "art/dna0.webp",
+    "art/dna1.webp",
+    "art/dna2.webp",
+    "art/finger.webp",
+    "art/girl.webp",
+    "art/hero.webp",
+    "art/map.webp",
+    "art/moon.webp",
+    "art/mount.webp",
+    "art/nean.webp",
+    "art/pinB.webp",
+    "art/pinO.webp",
+    "art/pinP.webp",
+    "art/sap.webp",
+    "art/skin.webp",
+    "art/virus.webp"
+  ]
+}

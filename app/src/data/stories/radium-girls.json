@@ -1,0 +1,39 @@
+{
+  "topic": 15,
+  "hook": "Young women were told to lick brushes dipped in radioactive paint.",
+  "now": "Women who painted watches with radium were told it was safe. Their illness and court cases led to safety limits and stronger laws.",
+  "unsure": "How many of them died because of the paint.",
+  "leads": {
+    "topic": 11,
+    "why": "In the same years, petrol companies also knew their product was a poison."
+  },
+  "quiz": {
+    "question": "Why did the dial painters swallow radium?",
+    "options": [
+      "It was in the water",
+      "They licked their brushes to a point",
+      "They took it as medicine"
+    ],
+    "answer": 1
+  },
+  "tell": "In the 1920s, women were told to lick brushes dipped in radioactive paint, and their court cases made work safer.",
+  "files": [
+    "index.html",
+    "art/badge.webp",
+    "art/bone.webp",
+    "art/dial.webp",
+    "art/dial0.webp",
+    "art/g0.webp",
+    "art/gavel.webp",
+    "art/gc.webp",
+    "art/gd.webp",
+    "art/gq.webp",
+    "art/hero.webp",
+    "art/jaw.webp",
+    "art/law.webp",
+    "art/pot.webp",
+    "art/scope.webp",
+    "art/sofa.webp",
+    "art/spots.webp"
+  ]
+}
